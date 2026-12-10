@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { useLocale } from "@/components/locale-provider";
 
@@ -36,7 +37,7 @@ export function CategoryStorefront({
   return (
     <main className={`site-shell category-page category-${safeTheme(category.theme_key)} min-h-screen`}>
       <section className="mx-auto max-w-6xl px-6 pb-28 pt-44 md:px-12">
-        <a href="/shop" className="mb-12 inline-block text-xs tracking-[0.16em] text-[#a99a9d] transition-colors hover:text-[#c9ad82]">← {t("shop")}</a>
+        <Link href="/shop" className="mb-12 inline-block text-xs tracking-[0.16em] text-[#a99a9d] transition-colors hover:text-[#c9ad82]">← {t("shop")}</Link>
         <p className="eyebrow">{t("shopEyebrow")}</p>
         <h1 className="mt-5 font-serif text-5xl font-normal text-[#f0e7e7] md:text-7xl">{category.name}</h1>
         {category.description && <p className="mt-6 max-w-2xl text-sm leading-8 text-[#a99a9d]">{category.description}</p>}
@@ -54,7 +55,9 @@ export function CategoryStorefront({
                     className="flex w-full items-center gap-4 px-5 py-5 text-left md:gap-6 md:px-8 md:py-6"
                   >
                     <span className="text-[0.62rem] tracking-[0.18em] text-[#816d73]">0{index + 1}</span>
-                    {rank.iconUrl ? (\n                    // eslint-disable-next-line @next/next/no-img-element
+                    {rank.iconUrl ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={rank.iconUrl} alt="" className="h-11 w-11 shrink-0 object-contain" />
                     ) : (
                       <span aria-hidden="true" className="h-11 w-11 shrink-0 border border-[#c9ad82]/20 bg-[#6f122d]/10" />
