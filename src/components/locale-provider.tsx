@@ -27,6 +27,7 @@ const messages = {
     loginNote: "Discord sign-in will be connected when the OAuth credentials are configured.",
     backHome: "Back to home", categoryTitle: "A collection in the making",
     categoryDescription: "This category is being prepared. Its ranks and details will appear here soon.",
+    backToShop: "Back to shop", rankDetails: "Rank details", perksPermissions: "Perks & permissions", closeDetails: "Close", showDetails: "Details", requestDiscord: "Request through Discord", ticketNotConfigured: "The Discord ticket destination will be added later.",
   },
   ar: {
     home: "الرئيسية", shop: "المتجر", about: "عن Flower", login: "تسجيل الدخول", logout: "تسجيل الخروج",
@@ -50,6 +51,7 @@ const messages = {
     loginNote: "سيتم ربط تسجيل الدخول عبر Discord بعد إعداد بيانات OAuth.",
     backHome: "العودة للرئيسية", categoryTitle: "مجموعة قيد الإعداد",
     categoryDescription: "نعمل على تجهيز هذا التصنيف. ستظهر الرتب وتفاصيلها هنا قريباً.",
+    backToShop: "العودة إلى المتجر", rankDetails: "تفاصيل الرتبة", perksPermissions: "المميزات والصلاحيات", closeDetails: "إغلاق", showDetails: "التفاصيل", requestDiscord: "اطلب عبر تذكرة Discord", ticketNotConfigured: "سيُضاف رابط تذكرة Discord لاحقاً.",
   },
 } as const;
 

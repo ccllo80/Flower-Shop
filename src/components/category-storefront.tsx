@@ -37,7 +37,7 @@ export function CategoryStorefront({
   return (
     <main className={`site-shell category-page category-${safeTheme(category.theme_key)} min-h-screen`}>
       <section className="mx-auto max-w-6xl px-6 pb-28 pt-44 md:px-12">
-        <Link href="/shop" className="mb-12 inline-block text-xs tracking-[0.16em] text-[#a99a9d] transition-colors hover:text-[#c9ad82]">← {t("shop")}</Link>
+        <Link href="/shop" className="mb-12 inline-block text-xs tracking-[0.16em] text-[#a99a9d] transition-colors hover:text-[#c9ad82]">← {t("backToShop")}</Link>
         <p className="eyebrow">{t("shopEyebrow")}</p>
         <h1 className="mt-5 font-serif text-5xl font-normal text-[#f0e7e7] md:text-7xl">{category.name}</h1>
         {category.description && <p className="mt-6 max-w-2xl text-sm leading-8 text-[#a99a9d]">{category.description}</p>}
@@ -71,7 +71,7 @@ export function CategoryStorefront({
                     </span>
                     <span className="shrink-0 text-right">
                       <span className="block text-sm text-[#c9ad82]">{formatPrice(rank.price_amount, rank.currency_code, locale)}</span>
-                      <span className="mt-1 block text-[0.58rem] tracking-[0.15em] text-[#78696e] uppercase">{expanded ? "Close" : "Details"}</span>
+                      <span className="mt-1 block text-[0.58rem] tracking-[0.15em] text-[#78696e] uppercase">{expanded ? t("closeDetails") : t("showDetails")}</span>
                     </span>
                     {expanded ? <ChevronUp size={17} className="shrink-0 text-[#c9ad82]" /> : <ChevronDown size={17} className="shrink-0 text-[#8d7a80]" />}
                   </button>
@@ -80,12 +80,12 @@ export function CategoryStorefront({
                     <div className="rank-details border-t border-[#c9ad82]/10 px-6 py-7 md:px-8 md:py-8">
                       <div className="grid gap-8 md:grid-cols-[1fr_0.8fr]">
                         <div>
-                          <p className="eyebrow mb-4">Rank details</p>
+                          <p className="eyebrow mb-4">{t("rankDetails")}</p>
                           <p className="whitespace-pre-line text-sm leading-8 text-[#b5a5a9]">{rank.description || rank.short_description}</p>
                         </div>
                         {rank.perks.length > 0 && (
                           <div>
-                            <p className="eyebrow mb-4">Perks & permissions</p>
+                            <p className="eyebrow mb-4">{t("perksPermissions")}</p>
                             <ul className="space-y-3">
                               {rank.perks.map((perk, perkIndex) => (
                                 <li key={perkIndex} className="flex gap-3 text-sm leading-6 text-[#b5a5a9]">
@@ -99,10 +99,10 @@ export function CategoryStorefront({
                       </div>
                       {ticketUrl ? (
                         <a href={ticketUrl} target="_blank" rel="noreferrer" className="gold-outline mt-8 inline-flex items-center justify-center px-7 py-3 text-[0.65rem] tracking-[0.18em] uppercase">
-                          {locale === "ar" ? "اطلب عبر تذكرة Discord" : "Request through Discord"}
+                          {t("requestDiscord")}
                         </a>
                       ) : (
-                        <p className="mt-8 text-xs text-[#8b7b80]">{locale === "ar" ? "رابط تذكرة Discord سيُضاف لاحقاً." : "The Discord ticket destination will be added later."}</p>
+                        <p className="mt-8 text-xs text-[#8b7b80]">{t("ticketNotConfigured")}</p>
                       )}
                     </div>
                   )}
