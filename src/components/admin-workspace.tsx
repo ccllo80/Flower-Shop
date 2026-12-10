@@ -59,6 +59,7 @@ export function AdminWorkspace() {
     if (!response.ok) throw new Error(await readError(response));
     const result = await response.json() as { categories: Category[] };
     setCategories(result.categories);
+    if (result.categories.length === 0) setRanks([]);
     setSelectedCategoryId((current) =>
       current && result.categories.some((category) => category.id === current)
         ? current
@@ -87,6 +88,7 @@ export function AdminWorkspace() {
       .then((result) => {
         if (!active) return;
         setCategories(result.categories);
+        if (result.categories.length === 0) setRanks([]);
         setSelectedCategoryId(result.categories[0]?.id ?? "");
       })
       .catch((cause: unknown) => {
@@ -100,10 +102,7 @@ export function AdminWorkspace() {
 
   useEffect(() => {
     let active = true;
-    if (!selectedCategoryId) {
-      setRanks([]);
-      return () => { active = false; };
-    }
+    if (!selectedCategoryId) return () => { active = false; };
     fetch(`/api/admin/ranks?category_id=${encodeURIComponent(selectedCategoryId)}`, { cache: "no-store" })
       .then(async (response) => {
         if (!response.ok) throw new Error(await readError(response));
@@ -368,7 +367,10 @@ export function AdminWorkspace() {
                   className="flex items-center gap-3 border border-white/[0.07] bg-[#110d0f]/70 px-4 py-3"
                 >
                   <span className="text-xs text-[#7f6c72]" aria-hidden="true">⠿</span>
-                  {rank.icon_path ? <img src={`/api/rank-icons?path=${encodeURIComponent(rank.icon_path)}`} alt="" className="h-9 w-9 rounded object-contain" /> : <span className="h-9 w-9 border border-white/10" />}
+                  {rank.icon_path ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={`/api/rank-icons?path=${encodeURIComponent(rank.icon_path)}`} alt="" className="h-9 w-9 rounded object-contain" />
+                  ) : <span className="h-9 w-9 border border-white/10" />}
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm text-[#e7dadd]">{rank.name}</p>
                     <p className="mt-1 text-[0.68rem] text-[#85777b]">{rank.price_amount.toLocaleString()} {rank.currency_code ?? ""}</p>
