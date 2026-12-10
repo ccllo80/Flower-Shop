@@ -4,21 +4,56 @@ import { getAdminClient } from "@/lib/admin-context";
 
 const allowedTypes = new Set(["image/png", "image/jpeg", "image/webp"]);
 
+function matchesImageType(bytes: Uint8Array, type: string) {
+  if (type === "image/png") {
+    return bytes.length >= 8 &&
+      bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e &&
+      bytes[3] === 0x47 && bytes[4] === 0x0d && bytes[5] === 0x0a &&
+      bytes[6] === 0x1a && bytes[7] === 0x0a;
+  }
+
+  if (type === "image/jpeg") {
+    return bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
+  }
+
+  if (type === "image/webp") {
+    return bytes.length >= 12 &&
+      String.fromCharCode(...bytes.subarray(0, 4)) === "RIFF" &&
+      String.fromCharCode(...bytes.subarray(8, 12)) === "WEBP";
+  }
+
+  return false;
+}
+
 export async function POST(request: Request) {
   const supabase = await getAdminClient();
   if (!supabase) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
-  const formData = await request.formData();
+  let formData: FormData;
+  try {
+    formData = await request.formData();
+  } catch {
+    return NextResponse.json({ error: "Invalid upload form." }, { status: 400 });
+  }
+
   const file = formData.get("file");
   if (!(file instanceof File)) return NextResponse.json({ error: "Choose an image file." }, { status: 400 });
-  if (!allowedTypes.has(file.type)) return NextResponse.json({ error: "Use PNG, JPG, WebP, or SVG." }, { status: 400 });
+  if (!allowedTypes.has(file.type)) {
+    return NextResponse.json({ error: "Use PNG, JPG, or WebP." }, { status: 400 });
+  }
   if (file.size === 0 || file.size > 5 * 1024 * 1024) {
     return NextResponse.json({ error: "The image must be smaller than 5 MB." }, { status: 400 });
   }
 
+  const buffer = await file.arrayBuffer();
+  const bytes = new Uint8Array(buffer);
+  if (!matchesImageType(bytes, file.type)) {
+    return NextResponse.json({ error: "The file contents do not match its image type." }, { status: 400 });
+  }
+
   const extension = file.type === "image/jpeg" ? "jpg" : file.type.split("/")[1];
   const path = `ranks/${randomUUID()}.${extension}`;
-  const { error } = await supabase.storage.from("rank-icons").upload(path, await file.arrayBuffer(), {
+  const { error } = await supabase.storage.from("rank-icons").upload(path, buffer, {
     contentType: file.type,
     upsert: false,
   });

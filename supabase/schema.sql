@@ -114,7 +114,17 @@ drop policy if exists "Authenticated visitors can read rank icons" on storage.ob
 create policy "Authenticated visitors can read rank icons"
 on storage.objects for select
 to authenticated
-using (bucket_id = 'rank-icons');
+using (
+  bucket_id = 'rank-icons'
+  and exists (
+    select 1
+    from public.ranks
+    join public.categories on categories.id = ranks.category_id
+    where ranks.icon_path = storage.objects.name
+      and ranks.is_active = true
+      and categories.is_active = true
+  )
+);
 
 -- Atomic manual ordering. These functions are invoker-rights and callable only
 -- by the server-side service role used after Discord admin verification.
