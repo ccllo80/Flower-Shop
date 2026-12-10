@@ -1,0 +1,68 @@
+import { createServerClient } from "@supabase/ssr";
+import { NextResponse, type NextRequest } from "next/server";
+import { isFlowerAdmin } from "@/lib/auth";
+
+export async function updateSession(request: NextRequest) {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  const pathname = request.nextUrl.pathname;
+  const isPublicRoute = pathname === "/login" || pathname.startsWith("/auth/");
+
+  if (!url || !key) {
+    if (isPublicRoute) return NextResponse.next({ request });
+
+    const loginUrl = request.nextUrl.clone();
+    loginUrl.pathname = "/login";
+    loginUrl.searchParams.set("next", pathname + request.nextUrl.search);
+    return NextResponse.redirect(loginUrl);
+  }
+
+  let response = NextResponse.next({ request });
+  const supabase = createServerClient(url, key, {
+    cookies: {
+      getAll() {
+        return request.cookies.getAll();
+      },
+      setAll(cookiesToSet, headers) {
+        cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
+        response = NextResponse.next({ request });
+        cookiesToSet.forEach(({ name, value, options }) => {
+          response.cookies.set(name, value, options);
+        });
+        Object.entries(headers).forEach(([name, value]) => {
+          response.headers.set(name, value);
+        });
+      },
+    },
+  });
+
+  const { data } = await supabase.auth.getClaims();
+  const claims = data?.claims;
+
+  if (!claims && !isPublicRoute) {
+    const loginUrl = request.nextUrl.clone();
+    loginUrl.pathname = "/login";
+    loginUrl.searchParams.set("next", pathname + request.nextUrl.search);
+    return NextResponse.redirect(loginUrl);
+  }
+
+  if (claims && pathname === "/login") {
+    const shopUrl = request.nextUrl.clone();
+    shopUrl.pathname = "/shop";
+    shopUrl.search = "";
+    return NextResponse.redirect(shopUrl);
+  }
+
+  if (claims && pathname.startsWith("/admin")) {
+    const { data: userData } = await supabase.auth.getUser();
+    if (!userData.user || !isFlowerAdmin(userData.user)) {
+      const shopUrl = request.nextUrl.clone();
+      shopUrl.pathname = "/shop";
+      shopUrl.search = "";
+      return NextResponse.redirect(shopUrl);
+    }
+  }
+
+  response.headers.set("Cache-Control", "private, no-store");
+  return response;
+}
