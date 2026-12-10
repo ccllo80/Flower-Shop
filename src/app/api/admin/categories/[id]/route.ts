@@ -1,0 +1,41 @@
+import { NextResponse } from "next/server";
+import { getAdminClient } from "@/lib/admin-context";
+
+type RouteContext = { params: Promise<{ id: string }> };
+
+export async function PATCH(request: Request, context: RouteContext) {
+  const supabase = await getAdminClient();
+  if (!supabase) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+
+  const { id } = await context.params;
+  const body = await request.json().catch(() => null);
+  if (!body || typeof body !== "object") {
+    return NextResponse.json({ error: "Invalid category data." }, { status: 400 });
+  }
+
+  const updates: Record<string, unknown> = {};
+  if (typeof body.name === "string" && body.name.trim()) updates.name = body.name.trim();
+  if (typeof body.slug === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(body.slug)) updates.slug = body.slug;
+  if (typeof body.description === "string") updates.description = body.description.trim();
+  if (typeof body.theme_key === "string") updates.theme_key = body.theme_key;
+  if (typeof body.is_active === "boolean") updates.is_active = body.is_active;
+  if (Number.isInteger(body.sort_order)) updates.sort_order = body.sort_order;
+
+  if (Object.keys(updates).length === 0) {
+    return NextResponse.json({ error: "No valid changes were provided." }, { status: 400 });
+  }
+
+  const { data, error } = await supabase.from("categories").update(updates).eq("id", id).select("*").single();
+  if (error) return NextResponse.json({ error: "Unable to update category." }, { status: 400 });
+  return NextResponse.json({ category: data });
+}
+
+export async function DELETE(_request: Request, context: RouteContext) {
+  const supabase = await getAdminClient();
+  if (!supabase) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+
+  const { id } = await context.params;
+  const { error } = await supabase.from("categories").delete().eq("id", id);
+  if (error) return NextResponse.json({ error: "Unable to delete category." }, { status: 400 });
+  return NextResponse.json({ success: true });
+}

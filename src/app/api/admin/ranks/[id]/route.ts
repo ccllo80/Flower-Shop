@@ -1,0 +1,47 @@
+import { NextResponse } from "next/server";
+import { getAdminClient } from "@/lib/admin-context";
+
+type RouteContext = { params: Promise<{ id: string }> };
+
+export async function PATCH(request: Request, context: RouteContext) {
+  const supabase = await getAdminClient();
+  if (!supabase) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+
+  const { id } = await context.params;
+  const body = await request.json().catch(() => null);
+  if (!body || typeof body !== "object") {
+    return NextResponse.json({ error: "Invalid rank data." }, { status: 400 });
+  }
+
+  const updates: Record<string, unknown> = {};
+  if (typeof body.category_id === "string") updates.category_id = body.category_id;
+  if (typeof body.name === "string" && body.name.trim()) updates.name = body.name.trim();
+  if (typeof body.slug === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(body.slug)) updates.slug = body.slug;
+  if (typeof body.price_amount === "number" && body.price_amount >= 0) updates.price_amount = body.price_amount;
+  if (typeof body.currency_code === "string" && /^[A-Z]{3}$/.test(body.currency_code)) updates.currency_code = body.currency_code;
+  if (body.currency_code === null) updates.currency_code = null;
+  if (typeof body.icon_path === "string" || body.icon_path === null) updates.icon_path = body.icon_path;
+  if (typeof body.short_description === "string") updates.short_description = body.short_description.trim();
+  if (typeof body.description === "string") updates.description = body.description.trim();
+  if (Array.isArray(body.perks) && body.perks.every((item: unknown) => typeof item === "string")) updates.perks = body.perks;
+  if (typeof body.is_active === "boolean") updates.is_active = body.is_active;
+  if (Number.isInteger(body.sort_order)) updates.sort_order = body.sort_order;
+
+  if (Object.keys(updates).length === 0) {
+    return NextResponse.json({ error: "No valid changes were provided." }, { status: 400 });
+  }
+
+  const { data, error } = await supabase.from("ranks").update(updates).eq("id", id).select("*").single();
+  if (error) return NextResponse.json({ error: "Unable to update rank." }, { status: 400 });
+  return NextResponse.json({ rank: data });
+}
+
+export async function DELETE(_request: Request, context: RouteContext) {
+  const supabase = await getAdminClient();
+  if (!supabase) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+
+  const { id } = await context.params;
+  const { error } = await supabase.from("ranks").delete().eq("id", id);
+  if (error) return NextResponse.json({ error: "Unable to delete rank." }, { status: 400 });
+  return NextResponse.json({ success: true });
+}
