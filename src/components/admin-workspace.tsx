@@ -402,7 +402,7 @@ export function AdminWorkspace() {
               {rankForm.icon_path && <p className="text-[0.68rem] text-[#817377]">{text.currentIcon}: {rankForm.icon_path}</p>}
               <div className="flex gap-3">
                 <button disabled={saving || !selectedCategoryId} className="gold-outline px-5 py-3 text-xs tracking-widest uppercase disabled:opacity-50">{saving ? text.saving : text.saveRank}</button>
-                {editingRankId && <button type="button" className="px-4 py-3 text-xs text-[#9b8b8f]" onClick={() => { setEditingRankId(null); setRankForm(emptyRank); setIconFile(null); }}>Cancel</button>}
+                {editingRankId && <button type="button" className="px-4 py-3 text-xs text-[#9b8b8f]" onClick={() => { setEditingRankId(null); setRankForm(emptyRank); setIconFile(null); }}>{tr("Cancel", "إلغاء")}</button>}
               </div>
             </form>
           </section>
