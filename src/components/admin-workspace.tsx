@@ -40,6 +40,46 @@ async function readError(response: Response) {
 }
 
 export function AdminWorkspace() {
+  const { locale } = useLocale();
+  const text = {
+    savedCategory: locale === "ar" ? "تم حفظ التصنيف." : "Category saved.",
+    deletedCategory: locale === "ar" ? "تم حذف التصنيف." : "Category deleted.",
+    savedRank: locale === "ar" ? "تم حفظ الرتبة." : "Rank saved.",
+    deletedRank: locale === "ar" ? "تم حذف الرتبة." : "Rank deleted.",
+    eyebrow: locale === "ar" ? "مركز تحكم Flower" : "Flower control room",
+    title: locale === "ar" ? "لوحة الإدارة" : "Admin dashboard",
+    intro: locale === "ar" ? "إدارة التصنيفات والرتب والأوصاف والأسعار والأيقونات وترتيب العرض." : "Manage categories, ranks, descriptions, prices, icons, and manual display order.",
+    loading: locale === "ar" ? "جارٍ تحميل المتجر..." : "Loading your store…",
+    categories: locale === "ar" ? "التصنيفات" : "Categories",
+    total: locale === "ar" ? "إجمالي" : "total",
+    noCategories: locale === "ar" ? "لا توجد تصنيفات بعد. أنشئ أول تصنيف أدناه." : "No categories yet. Create the first one below.",
+    editCategory: locale === "ar" ? "تعديل التصنيف" : "Edit category",
+    addCategory: locale === "ar" ? "إضافة تصنيف" : "Add category",
+    categoryName: locale === "ar" ? "اسم التصنيف" : "Category name",
+    categorySlug: locale === "ar" ? "الرابط المختصر (مثال: crimson)" : "URL slug (e.g. crimson)",
+    description: locale === "ar" ? "الوصف" : "Description",
+    themeKey: locale === "ar" ? "مفتاح اللون" : "Theme key",
+    saving: locale === "ar" ? "جارٍ الحفظ..." : "Saving…",
+    saveCategory: locale === "ar" ? "حفظ التصنيف" : "Save category",
+    cancel: locale === "ar" ? "إلغاء" : "Cancel",
+    ranks: locale === "ar" ? "الرتب" : "Ranks",
+    selectCategory: locale === "ar" ? "اختر تصنيفاً" : "Select a category",
+    noRanks: locale === "ar" ? "لا توجد رتب في هذا التصنيف بعد." : "No ranks in this category yet.",
+    selectFirst: locale === "ar" ? "أنشئ تصنيفاً أو اختر تصنيفاً أولاً." : "Create or select a category first.",
+    editRank: locale === "ar" ? "تعديل الرتبة" : "Edit rank",
+    addRank: locale === "ar" ? "إضافة رتبة" : "Add rank",
+    rankName: locale === "ar" ? "اسم الرتبة" : "Rank name",
+    rankSlug: locale === "ar" ? "الرابط المختصر" : "URL slug",
+    price: locale === "ar" ? "السعر" : "Price amount",
+    currency: locale === "ar" ? "رمز العملة (اختياري)" : "Currency code (optional)",
+    shortDescription: locale === "ar" ? "وصف مختصر" : "Short description",
+    fullDescription: locale === "ar" ? "الوصف الكامل" : "Full description",
+    perks: locale === "ar" ? "المميزات والصلاحيات (ميزة في كل سطر)" : "Perks / permissions (one per line)",
+    icon: locale === "ar" ? "أيقونة الرتبة (PNG أو JPG أو WebP · حد 5 MB)" : "Rank icon (PNG, JPG, WebP · max 5 MB)",
+    currentIcon: locale === "ar" ? "الأيقونة الحالية" : "Current icon",
+    saveRank: locale === "ar" ? "حفظ الرتبة" : "Save rank",
+  };
+
   const [categories, setCategories] = useState<Category[]>([]);
   const [ranks, setRanks] = useState<Rank[]>([]);
   const [selectedCategoryId, setSelectedCategoryId] = useState("");
