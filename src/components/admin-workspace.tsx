@@ -192,7 +192,7 @@ export function AdminWorkspace() {
   }
 
   async function deleteCategory(category: Category) {
-    if (!window.confirm(ar ? `حذف «${category.name}» وجميع الرتب الموجودة داخله؟` : `Delete “${category.name}” and all ranks inside it?`)) return;
+    if (!window.confirm(locale === "ar" ? `حذف «${category.name}» وجميع الرتب الموجودة داخله؟` : `Delete “${category.name}” and all ranks inside it?`)) return;
     setError("");
     try {
       const response = await fetch(`/api/admin/categories/${category.id}`, { method: "DELETE" });
@@ -271,7 +271,7 @@ export function AdminWorkspace() {
   }
 
   async function deleteRank(rank: Rank) {
-    if (!window.confirm(ar ? `حذف «${rank.name}»؟` : `Delete “${rank.name}”?`)) return;
+    if (!window.confirm(locale === "ar" ? `حذف «${rank.name}»؟` : `Delete “${rank.name}”?`)) return;
     setError("");
     try {
       const response = await fetch(`/api/admin/ranks/${rank.id}`, { method: "DELETE" });
@@ -442,7 +442,7 @@ export function AdminWorkspace() {
               {rankForm.icon_path && <p className="text-[0.68rem] text-[#817377]">{text.currentIcon}: {rankForm.icon_path}</p>}
               <div className="flex gap-3">
                 <button disabled={saving || !selectedCategoryId} className="gold-outline px-5 py-3 text-xs tracking-widest uppercase disabled:opacity-50">{saving ? text.saving : text.saveRank}</button>
-                {editingRankId && <button type="button" className="px-4 py-3 text-xs text-[#9b8b8f]" onClick={() => { setEditingRankId(null); setRankForm(emptyRank); setIconFile(null); }}>{tr("Cancel", "إلغاء")}</button>}
+                {editingRankId && <button type="button" className="px-4 py-3 text-xs text-[#9b8b8f]" onClick={() => { setEditingRankId(null); setRankForm(emptyRank); setIconFile(null); }}>{text.cancel}</button>}
               </div>
             </form>
           </section>
