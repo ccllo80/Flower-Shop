@@ -18,7 +18,11 @@ export function SiteFooter() {
           <Link className="transition-colors hover:text-[#c9ad82]" href="/">{t("home")}</Link>
           <Link className="transition-colors hover:text-[#c9ad82]" href="/shop">{t("shop")}</Link>
           <Link className="transition-colors hover:text-[#c9ad82]" href="/about">{t("about")}</Link>
-          <a className="transition-colors hover:text-[#c9ad82]" href="#" aria-label={t("discord")}>{t("discord")}</a>
+          {process.env.NEXT_PUBLIC_DISCORD_INVITE_URL ? (
+            <a className="transition-colors hover:text-[#c9ad82]" href={process.env.NEXT_PUBLIC_DISCORD_INVITE_URL} target="_blank" rel="noreferrer" aria-label={t("discord")}>{t("discord")}</a>
+          ) : (
+            <span className="text-[#65595d]" aria-disabled="true">{t("discord")}</span>
+          )}
         </div>
         <p className="text-[0.68rem] tracking-wide text-[#827477]">{t("created")}</p>
       </div>
