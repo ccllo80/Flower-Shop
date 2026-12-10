@@ -5,7 +5,7 @@ import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLocale } from "./locale-provider";
 
-export function SiteHeader() {
+export function SiteHeader({ minimal = false }: { minimal?: boolean }) {
   const { locale, setLocale, t } = useLocale();
   const [menuOpen, setMenuOpen] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
@@ -41,10 +41,10 @@ export function SiteHeader() {
           Flower<span className="text-[#a32647]">.</span>
         </Link>
 
-        <div className="hidden items-center gap-10 md:flex">
+        {!minimal && <div className="hidden items-center gap-10 md:flex">
           {links.map((link) => <Link className="nav-link" href={link.href} key={link.href}>{link.label}</Link>)}
           {isAdmin && <Link className="nav-link" href="/admin">Admin</Link>}
-        </div>
+        </div>}
 
         <div className="flex items-center gap-3">
           <button
@@ -55,14 +55,14 @@ export function SiteHeader() {
           >
             {locale === "en" ? "AR" : "EN"}
           </button>
-          {isAuthenticated ? (
+          {!minimal && (isAuthenticated ? (
             <form action="/auth/signout" method="post">
               <button className="gold-outline rounded-sm px-5 py-2.5 text-[0.68rem] tracking-[0.16em] uppercase">{t("logout")}</button>
             </form>
           ) : (
             <Link href="/login" className="gold-outline rounded-sm px-5 py-2.5 text-[0.68rem] tracking-[0.2em] uppercase">{t("login")}</Link>
-          )}
-          <button
+          ))}
+          {!minimal && <button
             type="button"
             className="ml-1 rounded-sm p-2 text-[#c9ad82] transition-colors hover:bg-white/5 md:hidden"
             onClick={() => setMenuOpen((open) => !open)}
@@ -70,11 +70,11 @@ export function SiteHeader() {
             aria-expanded={menuOpen}
           >
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
+          </button>}
         </div>
       </nav>
 
-      {menuOpen && (
+      {!minimal && menuOpen && (
         <div className="border-t border-white/[0.06] bg-[#0b0809]/95 px-6 py-5 backdrop-blur-xl md:hidden">
           <div className="mx-auto flex max-w-[1440px] flex-col gap-5">
             {links.map((link) => (

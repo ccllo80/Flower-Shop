@@ -6,6 +6,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Flower — A Place for Exclusivity",
   description: "Discover the Flower rank collection.",
+  robots: { index: false, follow: false },
 };
 
 export default async function RootLayout({
