@@ -6,7 +6,7 @@ export type Locale = "en" | "ar";
 
 const messages = {
   en: {
-    home: "Home", shop: "Shop", about: "About", login: "Login",
+    home: "Home", shop: "Shop", about: "About", login: "Login", logout: "Sign out",
     tagline: "A place where elegance meets exclusivity.",
     eyebrow: "A world of distinction",
     heroDescription: "A curated collection of exclusive ranks, crafted to make your presence unmistakable.",
@@ -29,7 +29,7 @@ const messages = {
     categoryDescription: "This category is being prepared. Its ranks and details will appear here soon.",
   },
   ar: {
-    home: "الرئيسية", shop: "المتجر", about: "عن Flower", login: "تسجيل الدخول",
+    home: "الرئيسية", shop: "المتجر", about: "عن Flower", login: "تسجيل الدخول", logout: "تسجيل الخروج",
     tagline: "حيث تلتقي الأناقة بالتميّز.",
     eyebrow: "عالم من التميّز",
     heroDescription: "مجموعة مختارة من الرتب الحصرية، صُممت لتمنح حضورك هوية لا تُنسى.",

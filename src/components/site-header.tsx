@@ -9,13 +9,17 @@ export function SiteHeader() {
   const { locale, setLocale, t } = useLocale();
   const [menuOpen, setMenuOpen] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   useEffect(() => {
     let active = true;
     fetch("/api/auth/me", { cache: "no-store" })
-      .then((response) => response.ok ? response.json() as Promise<{ isAdmin?: boolean }> : { isAdmin: false })
+      .then((response) => response.ok ? response.json() as Promise<{ isAdmin?: boolean; isAuthenticated?: boolean }> : { isAdmin: false, isAuthenticated: false })
       .then((result) => {
-        if (active) setIsAdmin(result.isAdmin === true);
+        if (active) {
+          setIsAdmin(result.isAdmin === true);
+          setIsAuthenticated(result.isAuthenticated === true);
+        }
       })
       .catch(() => {
         if (active) setIsAdmin(false);
@@ -51,9 +55,13 @@ export function SiteHeader() {
           >
             {locale === "en" ? "AR" : "EN"}
           </button>
-          <Link href="/login" className="gold-outline rounded-sm px-5 py-2.5 text-[0.68rem] tracking-[0.2em] uppercase">
-            {t("login")}
-          </Link>
+          {isAuthenticated ? (
+            <form action="/auth/signout" method="post">
+              <button className="gold-outline rounded-sm px-5 py-2.5 text-[0.68rem] tracking-[0.16em] uppercase">{t("logout")}</button>
+            </form>
+          ) : (
+            <Link href="/login" className="gold-outline rounded-sm px-5 py-2.5 text-[0.68rem] tracking-[0.2em] uppercase">{t("login")}</Link>
+          )}
           <button
             type="button"
             className="ml-1 rounded-sm p-2 text-[#c9ad82] transition-colors hover:bg-white/5 md:hidden"
@@ -75,6 +83,8 @@ export function SiteHeader() {
               </Link>
             ))}
             {isAdmin && <Link className="nav-link py-1" href="/admin" onClick={() => setMenuOpen(false)}>Admin</Link>}
+            {isAuthenticated && <form action="/auth/signout" method="post"><button className="nav-link py-1">{t("logout")}</button></form>}
+            {!isAuthenticated && <Link className="nav-link py-1" href="/login" onClick={() => setMenuOpen(false)}>{t("login")}</Link>}
           </div>
         </div>
       )}

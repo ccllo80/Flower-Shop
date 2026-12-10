@@ -5,9 +5,13 @@ import { isFlowerAdmin } from "@/lib/auth";
 export async function GET() {
   const supabase = await createClient();
   const { data } = await supabase.auth.getUser();
+  const user = data.user;
 
   return NextResponse.json(
-    { isAdmin: Boolean(data.user && isFlowerAdmin(data.user)) },
+    {
+      isAuthenticated: Boolean(user),
+      isAdmin: Boolean(user && isFlowerAdmin(user)),
+    },
     { headers: { "Cache-Control": "private, no-store" } }
   );
 }
