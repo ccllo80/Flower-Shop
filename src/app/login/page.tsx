@@ -18,7 +18,6 @@ export default function LoginPage() {
           <h1 className="mt-6 font-serif text-4xl font-normal text-[#f0e7e7] md:text-5xl">{t("loginTitle")}</h1>
           <p className="mx-auto mt-6 max-w-sm text-sm leading-8 text-[#a99a9d]">{t("loginDescription")}</p>
           <DiscordLoginButton />
-          <p className="mt-5 text-xs leading-6 text-[#76696d]">{t("loginNote")}</p>
           <Link href="/" className="mt-8 inline-block text-xs text-[#a99a9d] transition-colors hover:text-[#c9ad82]">{t("backHome")}</Link>
         </div>
       </section>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type DragEvent, type FormEvent } from "react";
+import { useLocale } from "@/components/locale-provider";
 
 type Category = {
   id: string;
@@ -131,7 +132,7 @@ export function AdminWorkspace() {
       setSelectedCategoryId(result.category.id);
       setEditingCategoryId(null);
       setCategoryForm(emptyCategory);
-      setNotice("Category saved.");
+      setNotice(text.savedCategory);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Unable to save category.");
     } finally {
@@ -151,7 +152,7 @@ export function AdminWorkspace() {
   }
 
   async function deleteCategory(category: Category) {
-    if (!window.confirm(`Delete “${category.name}” and all ranks inside it?`)) return;
+    if (!window.confirm(ar ? `حذف «${category.name}» وجميع الرتب الموجودة داخله؟` : `Delete “${category.name}” and all ranks inside it?`)) return;
     setError("");
     try {
       const response = await fetch(`/api/admin/categories/${category.id}`, { method: "DELETE" });
@@ -161,7 +162,7 @@ export function AdminWorkspace() {
         setCategoryForm(emptyCategory);
       }
       await loadCategories();
-      setNotice("Category deleted.");
+      setNotice(text.deletedCategory);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Unable to delete category.");
     }
@@ -206,7 +207,7 @@ export function AdminWorkspace() {
       setEditingRankId(null);
       setRankForm(emptyRank);
       setIconFile(null);
-      setNotice("Rank saved.");
+      setNotice(text.savedRank);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Unable to save rank.");
     } finally {
@@ -230,7 +231,7 @@ export function AdminWorkspace() {
   }
 
   async function deleteRank(rank: Rank) {
-    if (!window.confirm(`Delete “${rank.name}”?`)) return;
+    if (!window.confirm(ar ? `حذف «${rank.name}»؟` : `Delete “${rank.name}”?`)) return;
     setError("");
     try {
       const response = await fetch(`/api/admin/ranks/${rank.id}`, { method: "DELETE" });
@@ -240,7 +241,7 @@ export function AdminWorkspace() {
         setEditingRankId(null);
         setRankForm(emptyRank);
       }
-      setNotice("Rank deleted.");
+      setNotice(text.deletedRank);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Unable to delete rank.");
     }
@@ -298,20 +299,20 @@ export function AdminWorkspace() {
 
   return (
     <div className="mx-auto max-w-6xl">
-      <p className="eyebrow">Flower control room</p>
-      <h1 className="mt-5 font-serif text-5xl text-[#f0e7e7] md:text-7xl">Admin dashboard</h1>
+      <p className="eyebrow">{text.eyebrow}</p>
+      <h1 className="mt-5 font-serif text-5xl text-[#f0e7e7] md:text-7xl">{text.title}</h1>
       <p className="mt-6 max-w-2xl text-sm leading-8 text-[#a99a9d]">
-        Manage categories, ranks, descriptions, prices, icons, and manual display order.
+        {text.intro}
       </p>
 
       {error && <p role="alert" className="mt-8 border border-[#9b2948]/40 bg-[#6f122d]/15 px-5 py-3 text-sm text-[#e3a7b5]">{error}</p>}
       {notice && <p role="status" className="mt-8 border border-[#c9ad82]/20 bg-[#c9ad82]/[0.05] px-5 py-3 text-sm text-[#c9ad82]">{notice}</p>}
-      {loading ? <p className="mt-12 text-sm text-[#9b8b8f]">Loading your store…</p> : (
+      {loading ? <p className="mt-12 text-sm text-[#9b8b8f]">{text.loading}</p> : (
         <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
           <section>
             <div className="mb-5 flex items-center justify-between">
-              <h2 className="font-serif text-2xl text-[#eadfdf]">Categories</h2>
-              <span className="text-xs text-[#817377]">{categories.length} total</span>
+              <h2 className="font-serif text-2xl text-[#eadfdf]">{text.categories}</h2>
+              <span className="text-xs text-[#817377]">{categories.length} {text.total}</span>
             </div>
 
             <div className="space-y-2">
@@ -334,26 +335,26 @@ export function AdminWorkspace() {
                   <button type="button" className="text-xs text-[#b97888] hover:text-white" onClick={(event) => { event.stopPropagation(); void deleteCategory(category); }}>Delete</button>
                 </div>
               ))}
-              {categories.length === 0 && <p className="border border-dashed border-white/10 px-5 py-8 text-sm text-[#85777b]">No categories yet. Create the first one below.</p>}
+              {categories.length === 0 && <p className="border border-dashed border-white/10 px-5 py-8 text-sm text-[#85777b]">{text.noCategories}</p>}
             </div>
 
             <form onSubmit={saveCategory} className="mt-7 space-y-4 border border-[#c9ad82]/15 bg-[#110d0f]/70 p-5">
-              <h3 className="font-serif text-xl text-[#eadfdf]">{editingCategoryId ? "Edit category" : "Add category"}</h3>
-              <Field label="Category name" value={categoryForm.name} onChange={(value) => setCategoryForm((form) => ({ ...form, name: value }))} required />
-              <Field label="URL slug (e.g. crimson)" value={categoryForm.slug} onChange={(value) => setCategoryForm((form) => ({ ...form, slug: value.toLowerCase().replace(/\s+/g, "-") }))} required />
-              <Field label="Description" value={categoryForm.description} onChange={(value) => setCategoryForm((form) => ({ ...form, description: value }))} multiline />
-              <Field label="Theme key" value={categoryForm.theme_key} onChange={(value) => setCategoryForm((form) => ({ ...form, theme_key: value }))} />
+              <h3 className="font-serif text-xl text-[#eadfdf]">{editingCategoryId ? text.editCategory : text.addCategory}</h3>
+              <Field label={text.categoryName} value={categoryForm.name} onChange={(value) => setCategoryForm((form) => ({ ...form, name: value }))} required />
+              <Field label={text.categorySlug} value={categoryForm.slug} onChange={(value) => setCategoryForm((form) => ({ ...form, slug: value.toLowerCase().replace(/\s+/g, "-") }))} required />
+              <Field label={text.description} value={categoryForm.description} onChange={(value) => setCategoryForm((form) => ({ ...form, description: value }))} multiline />
+              <Field label={text.themeKey} value={categoryForm.theme_key} onChange={(value) => setCategoryForm((form) => ({ ...form, theme_key: value }))} />
               <div className="flex gap-3">
-                <button disabled={saving} className="gold-outline px-5 py-3 text-xs tracking-widest uppercase disabled:opacity-50">{saving ? "Saving…" : "Save category"}</button>
-                {editingCategoryId && <button type="button" className="px-4 py-3 text-xs text-[#9b8b8f]" onClick={() => { setEditingCategoryId(null); setCategoryForm(emptyCategory); }}>Cancel</button>}
+                <button disabled={saving} className="gold-outline px-5 py-3 text-xs tracking-widest uppercase disabled:opacity-50">{saving ? text.saving : text.saveCategory}</button>
+                {editingCategoryId && <button type="button" className="px-4 py-3 text-xs text-[#9b8b8f]" onClick={() => { setEditingCategoryId(null); setCategoryForm(emptyCategory); }}>{text.cancel}</button>}
               </div>
             </form>
           </section>
 
           <section>
             <div className="mb-5 flex items-center justify-between gap-4">
-              <h2 className="font-serif text-2xl text-[#eadfdf]">Ranks</h2>
-              <span className="truncate text-xs text-[#817377]">{categories.find((item) => item.id === selectedCategoryId)?.name ?? "Select a category"}</span>
+              <h2 className="font-serif text-2xl text-[#eadfdf]">{text.ranks}</h2>
+              <span className="truncate text-xs text-[#817377]">{categories.find((item) => item.id === selectedCategoryId)?.name ?? text.selectCategory}</span>
             </div>
 
             <div className="space-y-2">
@@ -379,28 +380,28 @@ export function AdminWorkspace() {
                   <button type="button" className="text-xs text-[#b97888] hover:text-white" onClick={() => void deleteRank(rank)}>Delete</button>
                 </div>
               ))}
-              {selectedCategoryId && ranks.length === 0 && <p className="border border-dashed border-white/10 px-5 py-8 text-sm text-[#85777b]">No ranks in this category yet.</p>}
-              {!selectedCategoryId && <p className="border border-dashed border-white/10 px-5 py-8 text-sm text-[#85777b]">Create or select a category first.</p>}
+              {selectedCategoryId && ranks.length === 0 && <p className="border border-dashed border-white/10 px-5 py-8 text-sm text-[#85777b]">{text.noRanks}</p>}
+              {!selectedCategoryId && <p className="border border-dashed border-white/10 px-5 py-8 text-sm text-[#85777b]">{text.selectFirst}</p>}
             </div>
 
             <form onSubmit={saveRank} className="mt-7 space-y-4 border border-[#c9ad82]/15 bg-[#110d0f]/70 p-5">
-              <h3 className="font-serif text-xl text-[#eadfdf]">{editingRankId ? "Edit rank" : "Add rank"}</h3>
-              <Field label="Rank name" value={rankForm.name} onChange={(value) => setRankForm((form) => ({ ...form, name: value }))} required />
-              <Field label="URL slug" value={rankForm.slug} onChange={(value) => setRankForm((form) => ({ ...form, slug: value.toLowerCase().replace(/\s+/g, "-") }))} required />
+              <h3 className="font-serif text-xl text-[#eadfdf]">{editingRankId ? text.editRank : text.addRank}</h3>
+              <Field label={text.rankName} value={rankForm.name} onChange={(value) => setRankForm((form) => ({ ...form, name: value }))} required />
+              <Field label={text.rankSlug} value={rankForm.slug} onChange={(value) => setRankForm((form) => ({ ...form, slug: value.toLowerCase().replace(/\s+/g, "-") }))} required />
               <div className="grid gap-4 sm:grid-cols-2">
-                <Field label="Price amount" type="number" value={rankForm.price_amount} onChange={(value) => setRankForm((form) => ({ ...form, price_amount: value }))} required />
-                <Field label="Currency code (optional)" value={rankForm.currency_code} onChange={(value) => setRankForm((form) => ({ ...form, currency_code: value.toUpperCase().slice(0, 3) }))} />
+                <Field label={text.price} type="number" value={rankForm.price_amount} onChange={(value) => setRankForm((form) => ({ ...form, price_amount: value }))} required />
+                <Field label={text.currency} value={rankForm.currency_code} onChange={(value) => setRankForm((form) => ({ ...form, currency_code: value.toUpperCase().slice(0, 3) }))} />
               </div>
-              <Field label="Short description" value={rankForm.short_description} onChange={(value) => setRankForm((form) => ({ ...form, short_description: value }))} />
-              <Field label="Full description" value={rankForm.description} onChange={(value) => setRankForm((form) => ({ ...form, description: value }))} multiline />
-              <Field label="Perks / permissions (one per line)" value={rankForm.perks} onChange={(value) => setRankForm((form) => ({ ...form, perks: value }))} multiline />
+              <Field label={text.shortDescription} value={rankForm.short_description} onChange={(value) => setRankForm((form) => ({ ...form, short_description: value }))} />
+              <Field label={text.fullDescription} value={rankForm.description} onChange={(value) => setRankForm((form) => ({ ...form, description: value }))} multiline />
+              <Field label={text.perks} value={rankForm.perks} onChange={(value) => setRankForm((form) => ({ ...form, perks: value }))} multiline />
               <label className="block text-xs tracking-wide text-[#b8a7ac]">
-                Rank icon (PNG, JPG, WebP · max 5 MB)
+                {text.icon}
                 <input type="file" accept="image/png,image/jpeg,image/webp" onChange={(event) => setIconFile(event.target.files?.[0] ?? null)} className="mt-2 block w-full text-xs text-[#9b8b8f] file:mr-3 file:border file:border-[#c9ad82]/30 file:bg-transparent file:px-3 file:py-2 file:text-[#c9ad82]" />
               </label>
-              {rankForm.icon_path && <p className="text-[0.68rem] text-[#817377]">Current icon: {rankForm.icon_path}</p>}
+              {rankForm.icon_path && <p className="text-[0.68rem] text-[#817377]">{text.currentIcon}: {rankForm.icon_path}</p>}
               <div className="flex gap-3">
-                <button disabled={saving || !selectedCategoryId} className="gold-outline px-5 py-3 text-xs tracking-widest uppercase disabled:opacity-50">{saving ? "Saving…" : "Save rank"}</button>
+                <button disabled={saving || !selectedCategoryId} className="gold-outline px-5 py-3 text-xs tracking-widest uppercase disabled:opacity-50">{saving ? text.saving : text.saveRank}</button>
                 {editingRankId && <button type="button" className="px-4 py-3 text-xs text-[#9b8b8f]" onClick={() => { setEditingRankId(null); setRankForm(emptyRank); setIconFile(null); }}>Cancel</button>}
               </div>
             </form>
