@@ -78,6 +78,8 @@ export function AdminWorkspace() {
     icon: locale === "ar" ? "أيقونة الرتبة (PNG أو JPG أو WebP · حد 5 MB)" : "Rank icon (PNG, JPG, WebP · max 5 MB)",
     currentIcon: locale === "ar" ? "الأيقونة الحالية" : "Current icon",
     saveRank: locale === "ar" ? "حفظ الرتبة" : "Save rank",
+    edit: locale === "ar" ? "تعديل" : "Edit",
+    delete: locale === "ar" ? "حذف" : "Delete",
   };
 
   const [categories, setCategories] = useState<Category[]>([]);
@@ -375,8 +377,8 @@ export function AdminWorkspace() {
                     <span className="block truncate text-sm text-[#e7dadd]">{category.name}</span>
                     <span className="mt-1 block truncate text-[0.68rem] text-[#85777b]">{category.slug}</span>
                   </button>
-                  <button type="button" className="text-xs text-[#c9ad82] hover:text-white" onClick={(event) => { event.stopPropagation(); startCategoryEdit(category); }}>Edit</button>
-                  <button type="button" className="text-xs text-[#b97888] hover:text-white" onClick={(event) => { event.stopPropagation(); void deleteCategory(category); }}>Delete</button>
+                  <button type="button" className="text-xs text-[#c9ad82] hover:text-white" onClick={(event) => { event.stopPropagation(); startCategoryEdit(category); }}>{text.edit}</button>
+                  <button type="button" className="text-xs text-[#b97888] hover:text-white" onClick={(event) => { event.stopPropagation(); void deleteCategory(category); }}>{text.delete}</button>
                 </div>
               ))}
               {categories.length === 0 && <p className="border border-dashed border-white/10 px-5 py-8 text-sm text-[#85777b]">{text.noCategories}</p>}
@@ -424,8 +426,8 @@ export function AdminWorkspace() {
                     <p className="truncate text-sm text-[#e7dadd]">{rank.name}</p>
                     <p className="mt-1 text-[0.68rem] text-[#85777b]">{rank.price_amount.toLocaleString()} {rank.currency_code ?? ""}</p>
                   </div>
-                  <button type="button" className="text-xs text-[#c9ad82] hover:text-white" onClick={() => startRankEdit(rank)}>Edit</button>
-                  <button type="button" className="text-xs text-[#b97888] hover:text-white" onClick={() => void deleteRank(rank)}>Delete</button>
+                  <button type="button" className="text-xs text-[#c9ad82] hover:text-white" onClick={() => startRankEdit(rank)}>{text.edit}</button>
+                  <button type="button" className="text-xs text-[#b97888] hover:text-white" onClick={() => void deleteRank(rank)}>{text.delete}</button>
                 </div>
               ))}
               {selectedCategoryId && ranks.length === 0 && <p className="border border-dashed border-white/10 px-5 py-8 text-sm text-[#85777b]">{text.noRanks}</p>}

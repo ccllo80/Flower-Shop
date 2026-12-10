@@ -43,7 +43,7 @@ export function SiteHeader({ minimal = false }: { minimal?: boolean }) {
 
         {!minimal && <div className="hidden items-center gap-10 md:flex">
           {links.map((link) => <Link className="nav-link" href={link.href} key={link.href}>{link.label}</Link>)}
-          {isAdmin && <Link className="nav-link" href="/admin">Admin</Link>}
+          {isAdmin && <Link className="nav-link" href="/admin">{t("admin")}</Link>}
         </div>}
 
         <div className="flex items-center gap-3">
@@ -82,7 +82,7 @@ export function SiteHeader({ minimal = false }: { minimal?: boolean }) {
                 {link.label}
               </Link>
             ))}
-            {isAdmin && <Link className="nav-link py-1" href="/admin" onClick={() => setMenuOpen(false)}>Admin</Link>}
+            {isAdmin && <Link className="nav-link py-1" href="/admin" onClick={() => setMenuOpen(false)}>{t("admin")}</Link>}
             {isAuthenticated && <form action="/auth/signout" method="post"><button className="nav-link py-1">{t("logout")}</button></form>}
             {!isAuthenticated && <Link className="nav-link py-1" href="/login" onClick={() => setMenuOpen(false)}>{t("login")}</Link>}
           </div>
