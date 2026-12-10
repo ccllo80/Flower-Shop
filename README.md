@@ -22,6 +22,17 @@ npm run dev
 
 The Supabase environment values and Discord provider setup are required before sign-in, catalog data, or admin operations can work.
 
+## Cloudflare Workers setup
+
+The repository includes the OpenNext adapter and Wrangler configuration. Before deploying:
+
+1. Sign in to Cloudflare with Wrangler (`npx wrangler login`).
+2. Configure the required runtime secrets in the Worker environment: `SUPABASE_SECRET_KEY`, `DISCORD_ADMIN_USER_ID`, and `DISCORD_TICKET_URL`.
+3. Configure `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` as build-time public variables so Next.js can include them in the browser bundle.
+4. Preview with `npm run preview`; deploy only after the preview and auth flow have been tested.
+
+No R2 bucket is configured, so the initial setup avoids adding an extra paid resource. The storefront uses request-time data and private Supabase Storage for rank icons.
+
 ## Supabase setup
 
 1. Create a dedicated Supabase project for Flower Shop. Do not reuse the unrelated Lk Up project.
