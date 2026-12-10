@@ -15,7 +15,7 @@ A bilingual (English / Arabic) rank storefront for the Flower Discord community.
 ## Local development
 
 ```bash
-npm install
+npm ci
 cp .env.example .env.local
 npm run dev
 ```
