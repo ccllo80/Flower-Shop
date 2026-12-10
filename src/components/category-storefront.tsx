@@ -77,7 +77,7 @@ export function CategoryStorefront({
                   </button>
 
                   {expanded && (
-                    <div className="border-t border-[#c9ad82]/10 px-6 py-7 md:px-8 md:py-8">
+                    <div className="rank-details border-t border-[#c9ad82]/10 px-6 py-7 md:px-8 md:py-8">
                       <div className="grid gap-8 md:grid-cols-[1fr_0.8fr]">
                         <div>
                           <p className="eyebrow mb-4">Rank details</p>
