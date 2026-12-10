@@ -14,10 +14,10 @@ export default function HomePage() {
       <SiteHeader />
       <section className="relative flex min-h-[780px] items-center justify-center px-6 pb-20 pt-32 md:min-h-[900px]">
         <div aria-hidden="true" className="hero-glow pointer-events-none absolute left-1/2 top-[42%] h-[620px] w-[min(100%,1000px)] -translate-x-1/2 -translate-y-1/2" />
-        <div aria-hidden="true" className="pointer-events-none absolute left-[-8%] top-[27%] hidden h-[470px] w-[360px] rotate-[-18deg] opacity-[0.12] md:block"><FloralOrnament /></div>
-        <div aria-hidden="true" className="pointer-events-none absolute right-[-8%] top-[27%] hidden h-[470px] w-[360px] rotate-[18deg] scale-x-[-1] opacity-[0.12] md:block"><FloralOrnament /></div>
+        <div aria-hidden="true" className="floral-drift pointer-events-none absolute left-[-8%] top-[27%] hidden h-[470px] w-[360px] rotate-[-18deg] opacity-[0.12] md:block"><FloralOrnament /></div>
+        <div aria-hidden="true" className="floral-drift pointer-events-none absolute right-[-8%] top-[27%] hidden h-[470px] w-[360px] rotate-[18deg] scale-x-[-1] opacity-[0.12] md:block"><FloralOrnament /></div>
 
-        <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center text-center">
+        <div className="hero-content relative z-10 mx-auto flex max-w-4xl flex-col items-center text-center">
           <p className="eyebrow mb-8">{t("eyebrow")}</p>
           <h1 className="hero-title text-[clamp(4.8rem,14vw,10.8rem)] leading-[0.92] text-[#f2e9e8]">Flower</h1>
           <div className="fine-line mt-10 w-40" />
