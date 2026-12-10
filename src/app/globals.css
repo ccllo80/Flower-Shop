@@ -95,6 +95,63 @@ button, a { -webkit-tap-highlight-color: transparent; }
   to { opacity: 1; }
 }
 
+.category-card {
+  isolation: isolate;
+}
+.category-art {
+  opacity: .92;
+  transition: opacity 500ms ease, transform 700ms cubic-bezier(.2,.7,.2,1);
+}
+.category-art::before,
+.category-art::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.category-art::before {
+  width: 250px;
+  height: 250px;
+  right: -60px;
+  top: -65px;
+  border: 1px solid rgba(201, 173, 130, .16);
+  border-radius: 50%;
+  box-shadow: 0 0 0 24px rgba(201, 173, 130, .025), 0 0 0 48px rgba(201, 173, 130, .02);
+}
+.category-art::after {
+  width: 180px;
+  height: 180px;
+  right: 20px;
+  top: 15px;
+  border: 1px solid rgba(181, 38, 73, .22);
+  border-radius: 48% 52% 60% 40%;
+  transform: rotate(32deg);
+}
+.category-card:hover .category-art {
+  opacity: 1;
+  transform: scale(1.045);
+}
+.category-crimson .category-art {
+  background: radial-gradient(ellipse at 82% 18%, rgba(143, 24, 53, .32), transparent 62%);
+}
+.category-burgundy .category-art {
+  background: radial-gradient(ellipse at 82% 18%, rgba(93, 20, 47, .42), transparent 62%);
+}
+.category-wine .category-art {
+  background: radial-gradient(ellipse at 82% 18%, rgba(111, 28, 52, .34), transparent 62%);
+}
+.category-dark-rose .category-art {
+  background: radial-gradient(ellipse at 82% 18%, rgba(142, 49, 72, .28), transparent 62%);
+}
+.category-page.category-burgundy {
+  background-image: radial-gradient(ellipse at 82% 16%, rgba(87, 15, 42, .18), transparent 48%);
+}
+.category-page.category-wine {
+  background-image: radial-gradient(ellipse at 82% 16%, rgba(104, 26, 49, .16), transparent 48%);
+}
+.category-page.category-dark-rose {
+  background-image: radial-gradient(ellipse at 82% 16%, rgba(139, 44, 67, .14), transparent 48%);
+}
+
 .fine-line {
   height: 1px;
   background: linear-gradient(90deg, transparent, rgba(201, 173, 130, 0.45), transparent);
