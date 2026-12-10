@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { LocaleProvider } from "@/components/locale-provider";
+import { cookies } from "next/headers";
+import { LocaleProvider, type Locale } from "@/components/locale-provider";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -7,13 +8,17 @@ export const metadata: Metadata = {
   description: "Discover the Flower rank collection.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const cookieStore = await cookies();
+  const savedLocale = cookieStore.get("flower-locale")?.value;
+  const initialLocale: Locale = savedLocale === "ar" ? "ar" : "en";
+
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={initialLocale} dir={initialLocale === "ar" ? "rtl" : "ltr"}>
       <body>
-        <LocaleProvider>{children}</LocaleProvider>
+        <LocaleProvider initialLocale={initialLocale}>{children}</LocaleProvider>
       </body>
     </html>
   );
