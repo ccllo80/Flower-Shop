@@ -40,6 +40,7 @@ export async function POST(request: Request) {
     ? body.perks
     : [];
 
+  const { count } = await supabase.from("ranks").select("id", { count: "exact", head: true }).eq("category_id", body.category_id);
   const { data, error } = await supabase.from("ranks").insert({
     category_id: body.category_id,
     name: body.name.trim(),
@@ -50,7 +51,7 @@ export async function POST(request: Request) {
     short_description: typeof body.short_description === "string" ? body.short_description.trim() : "",
     description: typeof body.description === "string" ? body.description.trim() : "",
     perks,
-    sort_order: Number.isInteger(body.sort_order) ? body.sort_order : 0,
+    sort_order: Number.isInteger(body.sort_order) ? body.sort_order : count ?? 0,
     is_active: body.is_active !== false,
   }).select("*").single();
 

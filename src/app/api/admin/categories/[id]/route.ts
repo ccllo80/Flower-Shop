@@ -35,7 +35,11 @@ export async function DELETE(_request: Request, context: RouteContext) {
   if (!supabase) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
   const { id } = await context.params;
+  const { data: ranks } = await supabase.from("ranks").select("icon_path").eq("category_id", id);
   const { error } = await supabase.from("categories").delete().eq("id", id);
   if (error) return NextResponse.json({ error: "Unable to delete category." }, { status: 400 });
+
+  const iconPaths = (ranks ?? []).map((rank) => rank.icon_path).filter((path): path is string => Boolean(path));
+  if (iconPaths.length > 0) await supabase.storage.from("rank-icons").remove(iconPaths);
   return NextResponse.json({ success: true });
 }

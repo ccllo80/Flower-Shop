@@ -31,8 +31,13 @@ export async function PATCH(request: Request, context: RouteContext) {
     return NextResponse.json({ error: "No valid changes were provided." }, { status: 400 });
   }
 
+  const { data: previous } = await supabase.from("ranks").select("icon_path").eq("id", id).maybeSingle();
   const { data, error } = await supabase.from("ranks").update(updates).eq("id", id).select("*").single();
   if (error) return NextResponse.json({ error: "Unable to update rank." }, { status: 400 });
+
+  if (previous?.icon_path && data.icon_path !== previous.icon_path) {
+    await supabase.storage.from("rank-icons").remove([previous.icon_path]);
+  }
   return NextResponse.json({ rank: data });
 }
 
@@ -41,7 +46,10 @@ export async function DELETE(_request: Request, context: RouteContext) {
   if (!supabase) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
   const { id } = await context.params;
+  const { data: rank } = await supabase.from("ranks").select("icon_path").eq("id", id).maybeSingle();
   const { error } = await supabase.from("ranks").delete().eq("id", id);
   if (error) return NextResponse.json({ error: "Unable to delete rank." }, { status: 400 });
+
+  if (rank?.icon_path) await supabase.storage.from("rank-icons").remove([rank.icon_path]);
   return NextResponse.json({ success: true });
 }

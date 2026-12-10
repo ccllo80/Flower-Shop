@@ -30,12 +30,13 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Enter a valid name and URL slug." }, { status: 400 });
   }
 
+  const { count } = await supabase.from("categories").select("id", { count: "exact", head: true });
   const { data, error } = await supabase.from("categories").insert({
     name,
     slug,
     description: typeof body.description === "string" ? body.description.trim() : "",
     theme_key: typeof body.theme_key === "string" ? body.theme_key : "crimson",
-    sort_order: Number.isInteger(body.sort_order) ? body.sort_order : 0,
+    sort_order: Number.isInteger(body.sort_order) ? body.sort_order : count ?? 0,
     is_active: body.is_active !== false,
   }).select("*").single();
 
