@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
 import { getAdminClient } from "@/lib/admin-context";
 
-const allowedTypes = new Set(["image/png", "image/jpeg", "image/webp", "image/svg+xml"]);
+const allowedTypes = new Set(["image/png", "image/jpeg", "image/webp"]);
 
 export async function POST(request: Request) {
   const supabase = await getAdminClient();

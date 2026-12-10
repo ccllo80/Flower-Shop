@@ -8,7 +8,7 @@ export async function GET(request: Request) {
   if (authError || !data.user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const path = new URL(request.url).searchParams.get("path");
-  if (!path || !/^ranks\/[a-zA-Z0-9-]+\.(?:png|jpg|webp|svg)$/.test(path)) {
+  if (!path || !/^ranks\/[a-zA-Z0-9-]+\.(?:png|jpg|webp)$/.test(path)) {
     return NextResponse.json({ error: "Invalid image path." }, { status: 400 });
   }
 

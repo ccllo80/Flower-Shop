@@ -54,7 +54,7 @@ export function CategoryStorefront({
                     className="flex w-full items-center gap-4 px-5 py-5 text-left md:gap-6 md:px-8 md:py-6"
                   >
                     <span className="text-[0.62rem] tracking-[0.18em] text-[#816d73]">0{index + 1}</span>
-                    {rank.iconUrl ? (
+                    {rank.iconUrl ? (\n                    // eslint-disable-next-line @next/next/no-img-element
                       <img src={rank.iconUrl} alt="" className="h-11 w-11 shrink-0 object-contain" />
                     ) : (
                       <span aria-hidden="true" className="h-11 w-11 shrink-0 border border-[#c9ad82]/20 bg-[#6f122d]/10" />

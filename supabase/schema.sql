@@ -103,7 +103,7 @@ values (
   'rank-icons',
   false,
   5242880,
-  array['image/png', 'image/jpeg', 'image/webp', 'image/svg+xml']
+  array['image/png', 'image/jpeg', 'image/webp']
 )
 on conflict (id) do update
 set public = excluded.public,

@@ -395,8 +395,8 @@ export function AdminWorkspace() {
               <Field label="Full description" value={rankForm.description} onChange={(value) => setRankForm((form) => ({ ...form, description: value }))} multiline />
               <Field label="Perks / permissions (one per line)" value={rankForm.perks} onChange={(value) => setRankForm((form) => ({ ...form, perks: value }))} multiline />
               <label className="block text-xs tracking-wide text-[#b8a7ac]">
-                Rank icon (PNG, JPG, WebP, SVG · max 5 MB)
-                <input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" onChange={(event) => setIconFile(event.target.files?.[0] ?? null)} className="mt-2 block w-full text-xs text-[#9b8b8f] file:mr-3 file:border file:border-[#c9ad82]/30 file:bg-transparent file:px-3 file:py-2 file:text-[#c9ad82]" />
+                Rank icon (PNG, JPG, WebP · max 5 MB)
+                <input type="file" accept="image/png,image/jpeg,image/webp" onChange={(event) => setIconFile(event.target.files?.[0] ?? null)} className="mt-2 block w-full text-xs text-[#9b8b8f] file:mr-3 file:border file:border-[#c9ad82]/30 file:bg-transparent file:px-3 file:py-2 file:text-[#c9ad82]" />
               </label>
               {rankForm.icon_path && <p className="text-[0.68rem] text-[#817377]">Current icon: {rankForm.icon_path}</p>}
               <div className="flex gap-3">
