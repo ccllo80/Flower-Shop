@@ -92,7 +92,7 @@ using (
 
 -- No client-side INSERT, UPDATE, or DELETE policies are granted.
 -- Admin mutations go through server routes after checking the Discord user ID.
-revoke all on public.categories, public.ranks, public.store_settings from anon;
+revoke all on public.categories, public.ranks, public.store_settings from anon, authenticated;
 grant usage on schema public to authenticated;
 grant select on public.categories, public.ranks to authenticated;
 revoke all on public.store_settings from anon, authenticated;
