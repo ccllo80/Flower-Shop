@@ -31,7 +31,7 @@ const messages = {
     backToShop: "Back to shop", rankDetails: "Rank details", perksPermissions: "Perks & permissions", closeDetails: "Close", showDetails: "Details", requestDiscord: "Request through Discord", ticketNotConfigured: "The Discord ticket destination will be added later.",
   },
   ar: {
-    home: "الرئيسية", shop: "المتجر", about: "عن Flower", login: "تسجيل الدخول", logout: "تسجيل الخروج", admin: "الإدارة", connecting: "جارٍ الاتصال..."
+    home: "الرئيسية", shop: "المتجر", about: "عن Flower", login: "تسجيل الدخول", logout: "تسجيل الخروج", admin: "الإدارة", connecting: "جارٍ الاتصال...",
     tagline: "حيث تلتقي الأناقة بالتميّز.",
     eyebrow: "عالم من التميّز",
     heroDescription: "مجموعة مختارة من الرتب الحصرية، صُممت لتمنح حضورك هوية لا تُنسى.",
