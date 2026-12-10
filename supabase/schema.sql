@@ -115,3 +115,65 @@ create policy "Authenticated visitors can read rank icons"
 on storage.objects for select
 to authenticated
 using (bucket_id = 'rank-icons');
+
+-- Atomic manual ordering. These functions are invoker-rights and callable only
+-- by the server-side service role used after Discord admin verification.
+
+create or replace function public.reorder_categories(p_ids uuid[])
+returns void
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if p_ids is null then
+    raise exception 'Category ID list is required';
+  end if;
+
+  if cardinality(p_ids) = 0 then
+    return;
+  end if;
+
+  if (
+    select count(*) from public.categories
+    where id = any(p_ids)
+  ) <> cardinality(p_ids) then
+    raise exception 'Category IDs must be unique and belong to this store';
+  end if;
+
+  update public.categories as category
+  set sort_order = array_position(p_ids, category.id) - 1
+  where category.id = any(p_ids);
+end;
+$$;
+
+create or replace function public.reorder_ranks(p_category_id uuid, p_ids uuid[])
+returns void
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if p_category_id is null or p_ids is null then
+    raise exception 'Category ID and rank ID list are required';
+  end if;
+
+  if cardinality(p_ids) = 0 then
+    return;
+  end if;
+
+  if (
+    select count(*) from public.ranks
+    where category_id = p_category_id and id = any(p_ids)
+  ) <> cardinality(p_ids) then
+    raise exception 'Rank IDs must be unique and belong to the selected category';
+  end if;
+
+  update public.ranks as rank
+  set sort_order = array_position(p_ids, rank.id) - 1
+  where rank.category_id = p_category_id and rank.id = any(p_ids);
+end;
+$$;
+
+revoke all on function public.reorder_categories(uuid[]) from public, anon, authenticated;
+revoke all on function public.reorder_ranks(uuid, uuid[]) from public, anon, authenticated;
+grant execute on function public.reorder_categories(uuid[]) to service_role;
+grant execute on function public.reorder_ranks(uuid, uuid[]) to service_role;

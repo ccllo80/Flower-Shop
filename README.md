@@ -30,7 +30,7 @@ The Supabase environment values and Discord provider setup are required before s
 4. Add the Discord application's Client ID and Client Secret in Supabase. Supabase displays the provider callback URL; add that exact URL to the Discord application's OAuth2 redirect list.
 5. Add the website's `/auth/callback` URL to Supabase's redirect URL allowlist.
 6. Copy the project URL and publishable key into `.env.local`.
-7. Add the server-only service role key and the owner's Discord numeric user ID to the server environment. Never expose either in client-side code.
+7. Add the server-only Supabase secret key and the owner's Discord numeric user ID to the server environment. Never expose either in client-side code.
 8. Set `DISCORD_TICKET_URL` to the Flower ticket destination when it is available.
 
 ## Security model
