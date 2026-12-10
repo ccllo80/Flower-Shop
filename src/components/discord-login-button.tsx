@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { useLocale } from "@/components/locale-provider";
 
@@ -12,7 +11,6 @@ const configured = Boolean(
 
 export function DiscordLoginButton() {
   const { t } = useLocale();
-  const searchParams = useSearchParams();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
 
@@ -21,14 +19,15 @@ export function DiscordLoginButton() {
     setPending(true);
 
     try {
-      const supabase = createClient();
-      const requestedNext = searchParams.get("next");
+      const params = new URLSearchParams(window.location.search);
+      const requestedNext = params.get("next");
       const next = requestedNext && requestedNext.startsWith("/") && !requestedNext.startsWith("//")
         ? requestedNext
         : "/shop";
       const redirectTo = new URL("/auth/callback", window.location.origin);
       redirectTo.searchParams.set("next", next);
 
+      const supabase = createClient();
       const { error: authError } = await supabase.auth.signInWithOAuth({
         provider: "discord",
         options: { redirectTo: redirectTo.toString() },
@@ -51,11 +50,7 @@ export function DiscordLoginButton() {
       >
         {pending ? "Connecting…" : t("continueDiscord")}
       </button>
-      {(!configured || error) && (
-        <p role="status" className="mt-4 text-xs leading-6 text-[#9b858c]">
-          {error || t("loginNote")}
-        </p>
-      )}
+      {error && <p role="alert" className="mt-4 text-xs leading-6 text-[#d48b9c]">{error}</p>}
     </>
   );
 }

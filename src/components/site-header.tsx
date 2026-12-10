@@ -2,12 +2,27 @@
 
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocale } from "./locale-provider";
 
 export function SiteHeader() {
   const { locale, setLocale, t } = useLocale();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/auth/me", { cache: "no-store" })
+      .then((response) => response.ok ? response.json() as Promise<{ isAdmin?: boolean }> : { isAdmin: false })
+      .then((result) => {
+        if (active) setIsAdmin(result.isAdmin === true);
+      })
+      .catch(() => {
+        if (active) setIsAdmin(false);
+      });
+
+    return () => { active = false; };
+  }, []);
 
   const links = [
     { href: "/", label: t("home") },
@@ -24,6 +39,7 @@ export function SiteHeader() {
 
         <div className="hidden items-center gap-10 md:flex">
           {links.map((link) => <Link className="nav-link" href={link.href} key={link.href}>{link.label}</Link>)}
+          {isAdmin && <Link className="nav-link" href="/admin">Admin</Link>}
         </div>
 
         <div className="flex items-center gap-3">
@@ -58,6 +74,7 @@ export function SiteHeader() {
                 {link.label}
               </Link>
             ))}
+            {isAdmin && <Link className="nav-link py-1" href="/admin" onClick={() => setMenuOpen(false)}>Admin</Link>}
           </div>
         </div>
       )}
