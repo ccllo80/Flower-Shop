@@ -10,3 +10,9 @@ build
 !.env.example
 .DS_Store
 *.log
+
+# Cloudflare / OpenNext build artifacts
+.open-next/
+.wrangler/
+.dev.vars
+cloudflare-env.d.ts

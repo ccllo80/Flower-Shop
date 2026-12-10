@@ -10,7 +10,7 @@ A bilingual (English / Arabic) rank storefront for the Flower Discord community.
 - Motion-ready CSS transitions and animation
 - Supabase Auth, Postgres and private Storage
 - Discord OAuth through Supabase Auth
-- Cloudflare Workers deployment target (OpenNext adapter to be configured and verified before production)
+- Cloudflare Workers deployment through the OpenNext adapter
 
 ## Local development
 
@@ -50,8 +50,11 @@ Categories and ranks have explicit `sort_order` fields so the admin dashboard ca
 - `npm run dev` — local development
 - `npm run typecheck` — TypeScript validation
 - `npm run lint` — ESLint
-- `npm run build` — production build
+- `npm run build` — Next.js production build
+- `npm run cf-build` — Cloudflare/OpenNext production build
+- `npm run preview` — preview the Worker locally
+- `npm run deploy` — deploy to Cloudflare Workers (requires Cloudflare login)
 
 ## Current setup boundary
 
-The repository contains the storefront UI and database schema blueprint. Live Supabase connectivity and Discord OAuth require a dedicated project plus its provider configuration and environment values. The Cloudflare production adapter and deployment secrets must be configured only after the app passes CI.
+The repository contains the storefront UI and database schema blueprint. Live Supabase connectivity and Discord OAuth require a dedicated project plus its provider configuration and environment values. The Cloudflare Worker configuration is checked in. A live deployment still requires Cloudflare account authorization and the required environment secrets.
