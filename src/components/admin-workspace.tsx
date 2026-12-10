@@ -367,6 +367,10 @@ export function AdminWorkspace() {
                   className={`flex cursor-grab items-center gap-3 border px-4 py-3 transition-colors ${selectedCategoryId === category.id ? "border-[#c9ad82]/45 bg-[#c9ad82]/[0.07]" : "border-white/[0.07] bg-[#110d0f]/70 hover:border-white/15"}`}
                 >
                   <span className="text-xs text-[#7f6c72]" aria-hidden="true">⠿</span>
+                  <div className="flex flex-col gap-1">
+                    <button type="button" aria-label="Move category up" disabled={index === 0} className="text-[0.62rem] text-[#9b8b8f] hover:text-[#c9ad82] disabled:opacity-25" onClick={(event) => { event.stopPropagation(); void saveCategoryOrder(moveItem(categories, index, index - 1)); }}>↑</button>
+                    <button type="button" aria-label="Move category down" disabled={index === categories.length - 1} className="text-[0.62rem] text-[#9b8b8f] hover:text-[#c9ad82] disabled:opacity-25" onClick={(event) => { event.stopPropagation(); void saveCategoryOrder(moveItem(categories, index, index + 1)); }}>↓</button>
+                  </div>
                   <button type="button" className="min-w-0 flex-1 text-left" onClick={(event) => { event.stopPropagation(); setSelectedCategoryId(category.id); }}>
                     <span className="block truncate text-sm text-[#e7dadd]">{category.name}</span>
                     <span className="mt-1 block truncate text-[0.68rem] text-[#85777b]">{category.slug}</span>
@@ -408,6 +412,10 @@ export function AdminWorkspace() {
                   className="flex items-center gap-3 border border-white/[0.07] bg-[#110d0f]/70 px-4 py-3"
                 >
                   <span className="text-xs text-[#7f6c72]" aria-hidden="true">⠿</span>
+                  <div className="flex flex-col gap-1">
+                    <button type="button" aria-label="Move rank up" disabled={index === 0} className="text-[0.62rem] text-[#9b8b8f] hover:text-[#c9ad82] disabled:opacity-25" onClick={() => void saveRankOrder(moveItem(ranks, index, index - 1))}>↑</button>
+                    <button type="button" aria-label="Move rank down" disabled={index === ranks.length - 1} className="text-[0.62rem] text-[#9b8b8f] hover:text-[#c9ad82] disabled:opacity-25" onClick={() => void saveRankOrder(moveItem(ranks, index, index + 1))}>↓</button>
+                  </div>
                   {rank.icon_path ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={`/api/rank-icons?path=${encodeURIComponent(rank.icon_path)}`} alt="" className="h-9 w-9 rounded object-contain" />
