@@ -74,7 +74,28 @@ button, a { -webkit-tap-highlight-color: transparent; }
   text-transform: uppercase;
 }
 
-.hero-content { animation: hero-enter 900ms cubic-bezier(.2,.7,.2,1) both; }\n\n.floral-drift { animation: floral-drift 16s ease-in-out infinite alternate; }\n\n@keyframes hero-enter {\n  from { opacity: 0; transform: translateY(22px); }\n  to { opacity: 1; transform: translateY(0); }\n}\n\n@keyframes floral-drift {\n  from { transform: translateY(-7px) rotate(-1deg); }\n  to { transform: translateY(9px) rotate(1deg); }\n}\n\n.hero-glow { animation: glow-breathe 9s ease-in-out infinite alternate; }\n\n@keyframes glow-breathe {\n  from { opacity: .68; }\n  to { opacity: 1; }\n}\n\n.fine-line {
+.hero-content { animation: hero-enter 900ms cubic-bezier(.2,.7,.2,1) both; }
+
+.floral-drift { animation: floral-drift 16s ease-in-out infinite alternate; }
+
+@keyframes hero-enter {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floral-drift {
+  from { transform: translateY(-7px) rotate(-1deg); }
+  to { transform: translateY(9px) rotate(1deg); }
+}
+
+.hero-glow { animation: glow-breathe 9s ease-in-out infinite alternate; }
+
+@keyframes glow-breathe {
+  from { opacity: .68; }
+  to { opacity: 1; }
+}
+
+.fine-line {
   height: 1px;
   background: linear-gradient(90deg, transparent, rgba(201, 173, 130, 0.45), transparent);
 }
@@ -83,6 +104,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   *, *::before, *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;\n    animation-iteration-count: 1 !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
