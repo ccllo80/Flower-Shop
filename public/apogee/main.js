@@ -6,6 +6,7 @@ import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js"
 import { AfterimagePass } from "three/addons/postprocessing/AfterimagePass.js";
 import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { GPUComputationRenderer } from "three/addons/misc/GPUComputationRenderer.js";
 
 const mobile = matchMedia("(max-width: 700px)").matches;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -37,9 +38,32 @@ const moon = new THREE.DirectionalLight(0xdce9d8,1.6); moon.position.set(-7,13,5
 const warm = new THREE.PointLight(0xeaa66a,18,34,2); warm.position.set(2,5,1); scene.add(warm);
 
 const uniforms={uTime:{value:0},uGust:{value:0},uPointer:{value:new THREE.Vector2()}};
+const WIND_RESOLUTION=128;
+const windCompute=new GPUComputationRenderer(WIND_RESOLUTION,WIND_RESOLUTION,renderer);
+const windSeed=windCompute.createTexture();
+for(let i=0;i<windSeed.image.data.length;i+=4){windSeed.image.data[i]=0;windSeed.image.data[i+1]=0;windSeed.image.data[i+2]=0;windSeed.image.data[i+3]=1;}
+const windVariable=windCompute.addVariable("textureVelocity",`
+ uniform float uTime; uniform float uGust; uniform vec2 uPointer;
+ void main(){
+  vec2 uv=gl_FragCoord.xy/resolution.xy;
+  vec2 velocity=texture2D(textureVelocity,uv).xy*.985;
+  vec2 delta=uv-uPointer;
+  float impulse=exp(-dot(delta,delta)*260.0)*uGust;
+  vec2 swirl=normalize(vec2(-delta.y,delta.x)+vec2(.0001));
+  velocity+=swirl*impulse*.006;
+  velocity+=vec2(sin(uTime*.23+uv.y*8.0),cos(uTime*.21+uv.x*7.0))*.00012;
+  gl_FragColor=vec4(velocity,0.0,1.0);
+ }`,windSeed);
+windCompute.setVariableDependencies(windVariable,[windVariable]);
+windVariable.material.uniforms.uTime={value:0};
+windVariable.material.uniforms.uGust={value:0};
+windVariable.material.uniforms.uPointer={value:new THREE.Vector2(.5,.5)};
+const windInitError=windCompute.init();
+if(windInitError) console.warn("Wind simulation unavailable:",windInitError);
+const windShaders=[];
 function windMaterial(material,amount=.16){
  material.onBeforeCompile=(shader)=>{
-  shader.uniforms.uTime=uniforms.uTime; shader.uniforms.uGust=uniforms.uGust; shader.uniforms.uPointer=uniforms.uPointer;
+  shader.uniforms.uTime=uniforms.uTime; shader.uniforms.uGust=uniforms.uGust; shader.uniforms.uPointer=uniforms.uPointer;\n  shader.uniforms.uWindField={value:windCompute.getCurrentRenderTarget(windVariable).texture}; windShaders.push(shader);
   shader.vertexShader="uniform float uTime; uniform float uGust; uniform vec2 uPointer;\n"+shader.vertexShader;
   shader.vertexShader=shader.vertexShader.replace("#include <begin_vertex>",`#include <begin_vertex>
     float breeze=sin(uTime*1.15+instanceMatrix[3].x*.22+instanceMatrix[3].z*.18)*${amount.toFixed(3)};
@@ -136,7 +160,7 @@ const composer=new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene,camera));
 composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),mobile?.72:.9,.55,.18));
 const afterimage=new AfterimagePass(); afterimage.uniforms.damp.value=reduced?0:mobile?.88:.91; composer.addPass(afterimage);
-const vignette=new ShaderPass({uniforms:{tDiffuse:{value:null}},vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`uniform sampler2D tDiffuse;varying vec2 vUv;void main(){vec4 c=texture2D(tDiffuse,vUv);vec2 q=vUv-.5;float v=smoothstep(.82,.18,length(q*vec2(1.05,1.0)));c.rgb*=mix(.66,1.0,v);gl_FragColor=c;}`});
+const vignette=new ShaderPass({uniforms:{tDiffuse:{value:null}},vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`uniform sampler2D tDiffuse;varying vec2 vUv;void main(){vec4 c=texture2D(tDiffuse,vUv);vec2 q=vUv-.5;float v=1.0-smoothstep(.18,.82,length(q*vec2(1.05,1.0)));c.rgb*=mix(.66,1.0,v);gl_FragColor=c;}`});
 composer.addPass(vignette); composer.addPass(new OutputPass());
 
 let gust=0, pointer=new THREE.Vector2();
