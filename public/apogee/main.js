@@ -63,13 +63,16 @@ if(windInitError) console.warn("Wind simulation unavailable:",windInitError);
 const windShaders=[];
 function windMaterial(material,amount=.16){
  material.onBeforeCompile=(shader)=>{
-  shader.uniforms.uTime=uniforms.uTime; shader.uniforms.uGust=uniforms.uGust; shader.uniforms.uPointer=uniforms.uPointer;\n  shader.uniforms.uWindField={value:windCompute.getCurrentRenderTarget(windVariable).texture}; windShaders.push(shader);
-  shader.vertexShader="uniform float uTime; uniform float uGust; uniform vec2 uPointer;\n"+shader.vertexShader;
+  shader.uniforms.uTime=uniforms.uTime; shader.uniforms.uGust=uniforms.uGust; shader.uniforms.uPointer=uniforms.uPointer;
+  shader.uniforms.uWindField={value:windCompute.getCurrentRenderTarget(windVariable).texture}; windShaders.push(shader);
+  shader.vertexShader="uniform float uTime; uniform float uGust; uniform vec2 uPointer; uniform sampler2D uWindField;\\n"+shader.vertexShader;
   shader.vertexShader=shader.vertexShader.replace("#include <begin_vertex>",`#include <begin_vertex>
     float breeze=sin(uTime*1.15+instanceMatrix[3].x*.22+instanceMatrix[3].z*.18)*${amount.toFixed(3)};
     float localGust=exp(-distance(instanceMatrix[3].xz,uPointer*18.0)*.22)*uGust;
-    transformed.x += (breeze+localGust*.24)*position.y;
-    transformed.z += cos(uTime*.8+instanceMatrix[3].x*.15)*${(amount*.45).toFixed(3)}*position.y;`);
+    vec2 windUV=clamp(instanceMatrix[3].xz/56.0+.5,vec2(.01),vec2(.99));
+    vec2 fluidWind=texture2D(uWindField,windUV).xy;
+    transformed.x += (breeze+localGust*.24+fluidWind.x*8.0)*position.y;
+    transformed.z += (cos(uTime*.8+instanceMatrix[3].x*.15)*.15)+fluidWind.y*8.0)*position.y;
  };
  material.customProgramCacheKey=()=> "flower-wind-"+amount;
  return material;
@@ -167,6 +170,7 @@ let gust=0, pointer=new THREE.Vector2();
 canvas.addEventListener("pointermove",(e)=>{
  pointer.set((e.clientX/innerWidth-.5)*2,(.5-e.clientY/innerHeight)*2);
  uniforms.uPointer.value.copy(pointer);
+ windVariable.material.uniforms.uPointer.value.set(pointer.x*.22+.5,pointer.y*.22+.5);
  if(e.buttons===1){gust=Math.min(1.8,gust+.018);}
 });
 canvas.addEventListener("pointerdown",()=>{gust=1.5;});
@@ -179,7 +183,10 @@ function animate(){
  requestAnimationFrame(animate);
  const dt=Math.min(clock.getDelta(),.04);
  uniforms.uTime.value+=dt;
+ windVariable.material.uniforms.uTime.value=uniforms.uTime.value;
  gust=Math.max(0,gust-dt*.42); uniforms.uGust.value=gust;
+ windVariable.material.uniforms.uGust.value=gust;
+ if(!windInitError){windCompute.compute();const texture=windCompute.getCurrentRenderTarget(windVariable).texture;for(const shader of windShaders)shader.uniforms.uWindField.value=texture;}
  controls.update(); warm.position.x=Math.sin(uniforms.uTime.value*.22)*4;
  composer.render();
 }
