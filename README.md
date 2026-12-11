@@ -22,39 +22,40 @@ npm run dev
 
 The Supabase environment values and Discord provider setup are required before sign-in, catalog data, or admin operations can work.
 
+## Supabase project status
+
+A dedicated Supabase project named `flower-shop` has been created on the free quoted monthly tier in `ap-southeast-1`. The initial schema in `supabase/schema.sql` has been applied and verified.
+
+Remaining Supabase/Auth setup:
+1. Enable Discord under Authentication → Sign In / Providers.
+2. Add the Discord application's Client ID and Client Secret in Supabase. Supabase displays the provider callback URL; add that exact URL to the Discord application's OAuth2 redirect list.
+3. Add the deployed website's `/auth/callback` URL to Supabase's redirect URL allowlist.
+4. Configure the project URL and publishable key as public build-time variables.
+5. Configure the server-only Supabase secret key, the owner's Discord numeric user ID, and the Flower ticket URL as server-side secrets. Never expose the secret key or admin ID in client-side code.
+
+Do not reuse the unrelated Lk Up project.
+
 ## Cloudflare Workers setup
 
 The repository includes the OpenNext adapter and Wrangler configuration. Before deploying:
-
 1. Sign in to Cloudflare with Wrangler (`npx wrangler login`).
-2. Configure the required runtime secrets in the Worker environment: `SUPABASE_SECRET_KEY`, `DISCORD_ADMIN_USER_ID`, and `DISCORD_TICKET_URL`.
-3. Configure `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` as build-time public variables so Next.js can include them in the browser bundle.
+2. Configure `SUPABASE_SECRET_KEY`, `DISCORD_ADMIN_USER_ID`, and `DISCORD_TICKET_URL` as Worker secrets.
+3. Configure `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` as build-time public variables.
 4. Preview with `npm run preview`; deploy only after the preview and auth flow have been tested.
 
-No R2 bucket is configured, so the initial setup avoids adding an extra paid resource. The storefront uses request-time data and private Supabase Storage for rank icons.
-
-## Supabase setup
-
-1. Create a dedicated Supabase project for Flower Shop. Do not reuse the unrelated Lk Up project.
-2. Apply `supabase/schema.sql` in the new project's SQL Editor.
-3. Enable Discord under Authentication → Sign In / Providers.
-4. Add the Discord application's Client ID and Client Secret in Supabase. Supabase displays the provider callback URL; add that exact URL to the Discord application's OAuth2 redirect list.
-5. Add the website's `/auth/callback` URL to Supabase's redirect URL allowlist.
-6. Copy the project URL and publishable key into `.env.local`.
-7. Add the server-only Supabase secret key and the owner's Discord numeric user ID to the server environment. Never expose either in client-side code.
-8. Set `DISCORD_TICKET_URL` to the Flower ticket destination and `NEXT_PUBLIC_DISCORD_INVITE_URL` to the server invite when they are available.
+No R2 bucket is configured, avoiding an extra paid resource. The storefront uses private Supabase Storage for rank icons.
 
 ## Security model
 
 - Every storefront route requires a valid Supabase session established through Discord OAuth.
 - Catalog reads are restricted to authenticated users by RLS.
 - Database writes and Storage uploads are server-side only.
-- Admin routes must verify the authenticated Discord identity against `DISCORD_ADMIN_USER_ID` on the server. Hiding admin controls in the browser is not authorization.
+- Admin routes verify the authenticated Discord identity against `DISCORD_ADMIN_USER_ID` on the server. Hiding admin controls in the browser is not authorization.
 - Never commit `.env.local`, OAuth secrets, service-role keys, or other credentials.
 
 ## Catalog model
 
-Categories and ranks have explicit `sort_order` fields so the admin dashboard can provide manual ordering. Rank perks are stored as JSON arrays. No sample categories, ranks, icons, prices, or currency have been invented.
+Categories and ranks have explicit `sort_order` fields for manual ordering. Rank perks are stored as JSON arrays. No sample categories, ranks, icons, prices, or currency have been invented.
 
 ## Scripts
 
@@ -66,6 +67,6 @@ Categories and ranks have explicit `sort_order` fields so the admin dashboard ca
 - `npm run preview` — preview the Worker locally
 - `npm run deploy` — deploy to Cloudflare Workers (requires Cloudflare login)
 
-## Current setup boundary
+## Deployment boundary
 
-The repository contains the storefront UI and database schema blueprint. Live Supabase connectivity and Discord OAuth require a dedicated project plus its provider configuration and environment values. The Cloudflare Worker configuration is checked in. A live deployment still requires Cloudflare account authorization and the required environment secrets.
+The application and database schema are prepared, but live sign-in and deployment still require Discord OAuth credentials, the owner's Discord user ID, the Flower ticket destination, and Cloudflare account authorization/secrets.
