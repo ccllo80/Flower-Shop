@@ -6,10 +6,10 @@ export async function updateSession(request: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   const pathname = request.nextUrl.pathname;
-  const isPublicRoute = pathname === "/login" || pathname.startsWith("/auth/");
+  const isAdminRoute = pathname === "/admin" || pathname.startsWith("/admin/");
 
   if (!url || !key) {
-    if (isPublicRoute) return NextResponse.next({ request });
+    if (!isAdminRoute) return NextResponse.next({ request });
 
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = "/login";
@@ -39,7 +39,7 @@ export async function updateSession(request: NextRequest) {
   const { data } = await supabase.auth.getClaims();
   const claims = data?.claims;
 
-  if (!claims && !isPublicRoute) {
+  if (!claims && isAdminRoute) {
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = "/login";
     loginUrl.searchParams.set("next", pathname + request.nextUrl.search);
