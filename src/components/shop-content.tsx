@@ -28,7 +28,6 @@ export function ShopContent({ categories }: { categories: Category[] }) {
             {categories.map((category, index) => (
               <ScrollReveal key={category.id} delay={index * 100}>
               <Link
-                key={category.id}
                 href={`/shop/${category.slug}`}
                 className={`category-card group category-${safeTheme(category.theme_key)} relative flex min-h-[280px] flex-col justify-between overflow-hidden border border-white/[0.08] bg-[#110d0f] p-7 transition-all duration-500 hover:-translate-y-1 hover:border-[#c9ad82]/40 md:min-h-[320px] md:p-9`}
               >
