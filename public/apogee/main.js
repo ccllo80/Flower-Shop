@@ -72,7 +72,7 @@ function windMaterial(material,amount=.16){
     vec2 windUV=clamp(instanceMatrix[3].xz/56.0+.5,vec2(.01),vec2(.99));
     vec2 fluidWind=texture2D(uWindField,windUV).xy;
     transformed.x += (breeze+localGust*.24+fluidWind.x*8.0)*position.y;
-    transformed.z += (cos(uTime*.8+instanceMatrix[3].x*.15)*${(amount*.45).toFixed(3)}+fluidWind.y*8.0)*position.y;
+    transformed.z += (cos(uTime*.8+instanceMatrix[3].x*.15)*${(amount*.45).toFixed(3)}+fluidWind.y*8.0)*position.y;`
   );
  };
  material.customProgramCacheKey=()=> "flower-wind-"+amount;
