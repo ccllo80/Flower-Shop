@@ -65,14 +65,15 @@ function windMaterial(material,amount=.16){
  material.onBeforeCompile=(shader)=>{
   shader.uniforms.uTime=uniforms.uTime; shader.uniforms.uGust=uniforms.uGust; shader.uniforms.uPointer=uniforms.uPointer;
   shader.uniforms.uWindField={value:windCompute.getCurrentRenderTarget(windVariable).texture}; windShaders.push(shader);
-  shader.vertexShader="uniform float uTime; uniform float uGust; uniform vec2 uPointer; uniform sampler2D uWindField;\\n"+shader.vertexShader;
+  shader.vertexShader="uniform float uTime; uniform float uGust; uniform vec2 uPointer; uniform sampler2D uWindField;\n"+shader.vertexShader;
   shader.vertexShader=shader.vertexShader.replace("#include <begin_vertex>",`#include <begin_vertex>
     float breeze=sin(uTime*1.15+instanceMatrix[3].x*.22+instanceMatrix[3].z*.18)*${amount.toFixed(3)};
     float localGust=exp(-distance(instanceMatrix[3].xz,uPointer*18.0)*.22)*uGust;
     vec2 windUV=clamp(instanceMatrix[3].xz/56.0+.5,vec2(.01),vec2(.99));
     vec2 fluidWind=texture2D(uWindField,windUV).xy;
     transformed.x += (breeze+localGust*.24+fluidWind.x*8.0)*position.y;
-    transformed.z += (cos(uTime*.8+instanceMatrix[3].x*.15)*.15)+fluidWind.y*8.0)*position.y;
+    transformed.z += (cos(uTime*.8+instanceMatrix[3].x*.15)*${(amount*.45).toFixed(3)}+fluidWind.y*8.0)*position.y;
+  );
  };
  material.customProgramCacheKey=()=> "flower-wind-"+amount;
  return material;
