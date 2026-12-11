@@ -5,11 +5,13 @@ import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { useLocale } from "@/components/locale-provider";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
+import { ScrollReveal } from "@/components/scroll-reveal";
 import { CinematicEffects } from "@/components/cinematic-effects";
 
 export default function HomePage() {
   const { t } = useLocale();
+  const shouldReduceMotion = useReducedMotion();
 
   return (
     <main className="site-shell">
@@ -20,12 +22,12 @@ export default function HomePage() {
         <div aria-hidden="true" className="floral-drift pointer-events-none absolute left-[-8%] top-[27%] hidden h-[470px] w-[360px] rotate-[-18deg] opacity-[0.12] md:block"><FloralOrnament /></div>
         <div aria-hidden="true" className="floral-drift pointer-events-none absolute right-[-8%] top-[27%] hidden h-[470px] w-[360px] rotate-[18deg] scale-x-[-1] opacity-[0.12] md:block"><FloralOrnament /></div>
 
-        <motion.div className="hero-content relative z-10 mx-auto flex max-w-4xl flex-col items-center text-center" initial="hidden" animate="visible" variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.16, delayChildren: 0.18 } } }}>
-          <motion.p className="eyebrow mb-8" variants={rise}> {t("eyebrow")} </motion.p>
+        <motion.div className="hero-content relative z-10 mx-auto flex max-w-4xl flex-col items-center text-center" initial={shouldReduceMotion ? false : "hidden"} animate="visible" variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.16, delayChildren: 0.18 } } }}>
+          <motion.p className="eyebrow mb-8" variants={rise}>{t("eyebrow")}</motion.p>
           <motion.h1 className="hero-title text-[clamp(4.8rem,14vw,10.8rem)] leading-[0.92] text-[#f2e9e8]" variants={titleRise}>Flower</motion.h1>
           <div className="fine-line mt-10 w-40" />
           <motion.p className="mt-9 max-w-xl text-sm leading-8 text-[#b8aaad] md:text-base" variants={rise}>{t("heroDescription")}</motion.p>
-          <motion.div variants={rise}><Link href="/shop" className="hero-cta group mt-12 inline-flex items-center gap-5 border border-[#9b2948]/70 bg-[#6f122d]/20 px-8 py-4 text-[0.7rem] tracking-[0.22em] text-[#f1dfe3] uppercase transition-all duration-300 hover:border-[#c9ad82]/70 hover:bg-[#76152f]/35">
+          <motion.div variants={rise} whileHover={shouldReduceMotion ? undefined : { y: -4 }} whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}><Link href="/shop" className="hero-cta group mt-12 inline-flex items-center gap-5 border border-[#9b2948]/70 bg-[#6f122d]/20 px-8 py-4 text-[0.7rem] tracking-[0.22em] text-[#f1dfe3] uppercase transition-all duration-300 hover:border-[#c9ad82]/70 hover:bg-[#76152f]/35">
             {t("explore")}
             <ArrowUpRight size={15} className="text-[#c9ad82] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
           </Link></motion.div>
