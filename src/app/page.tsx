@@ -5,6 +5,7 @@ import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { useLocale } from "@/components/locale-provider";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { ScrollReveal } from "@/components/scroll-reveal";
 
 export default function HomePage() {
   const { t } = useLocale();
@@ -18,14 +19,14 @@ export default function HomePage() {
         <div aria-hidden="true" className="floral-drift pointer-events-none absolute right-[-8%] top-[27%] hidden h-[470px] w-[360px] rotate-[18deg] scale-x-[-1] opacity-[0.12] md:block"><FloralOrnament /></div>
 
         <div className="hero-content relative z-10 mx-auto flex max-w-4xl flex-col items-center text-center">
-          <p className="eyebrow mb-8">{t("eyebrow")}</p>
-          <h1 className="hero-title text-[clamp(4.8rem,14vw,10.8rem)] leading-[0.92] text-[#f2e9e8]">Flower</h1>
+          <ScrollReveal delay={80}><p className="eyebrow mb-8">{t("eyebrow")}</p></ScrollReveal>
+          <ScrollReveal delay={180}><h1 className="hero-title text-[clamp(4.8rem,14vw,10.8rem)] leading-[0.92] text-[#f2e9e8]">Flower</h1></ScrollReveal>
           <div className="fine-line mt-10 w-40" />
-          <p className="mt-9 max-w-xl text-sm leading-8 text-[#b8aaad] md:text-base">{t("heroDescription")}</p>
-          <Link href="/shop" className="group mt-12 inline-flex items-center gap-5 border border-[#9b2948]/70 bg-[#6f122d]/20 px-8 py-4 text-[0.7rem] tracking-[0.22em] text-[#f1dfe3] uppercase transition-all duration-300 hover:border-[#c9ad82]/70 hover:bg-[#76152f]/35">
+          <ScrollReveal delay={320}><p className="mt-9 max-w-xl text-sm leading-8 text-[#b8aaad] md:text-base">{t("heroDescription")}</p></ScrollReveal>
+          <ScrollReveal delay={440}><Link href="/shop" className="group mt-12 inline-flex items-center gap-5 border border-[#9b2948]/70 bg-[#6f122d]/20 px-8 py-4 text-[0.7rem] tracking-[0.22em] text-[#f1dfe3] uppercase transition-all duration-300 hover:border-[#c9ad82]/70 hover:bg-[#76152f]/35">
             {t("explore")}
             <ArrowUpRight size={15} className="text-[#c9ad82] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
-          </Link>
+          </Link></ScrollReveal>
           <div className="mt-24 flex items-center gap-3 text-[0.62rem] tracking-[0.2em] text-[#827477] uppercase">
             <ArrowDownRight size={13} className="text-[#a32647]" />{t("discover")}
           </div>
@@ -34,9 +35,11 @@ export default function HomePage() {
       </section>
 
       <section className="mx-auto max-w-5xl px-6 py-24 text-center md:py-32">
+        <ScrollReveal>
         <p className="eyebrow mb-5">{t("experience")}</p>
         <h2 className="font-serif text-3xl font-normal text-[#eadfdf] md:text-5xl">{t("elegance")}</h2>
         <p className="mx-auto mt-7 max-w-2xl text-sm leading-8 text-[#9f9094]">{t("experienceDescription")}</p>
+        </ScrollReveal>
       </section>
       <SiteFooter />
     </main>
