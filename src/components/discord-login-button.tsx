@@ -30,7 +30,7 @@ export function DiscordLoginButton() {
       });
 
       if (authError) throw authError;
-    } catch (cause) {
+    } catch {
       setError(t("loginError"));
       setPending(false);
     }
