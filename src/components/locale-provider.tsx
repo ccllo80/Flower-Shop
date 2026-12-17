@@ -74,7 +74,7 @@ export function LocaleProvider({ children, initialLocale = "ar" }: { children: R
   useEffect(() => {
     document.documentElement.lang = locale;
     document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
-    document.cookie = `flower-locale=${locale}; Path=/; Max-Age=31536000; SameSite=Lax`;
+    document.cookie = `flower-locale-v2=${locale}; Path=/; Max-Age=31536000; SameSite=Lax`;
   }, [locale]);
 
   const value = useMemo<LocaleContextValue>(() => ({
