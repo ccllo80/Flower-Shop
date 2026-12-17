@@ -7,9 +7,12 @@ export async function updateSession(request: NextRequest) {
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   const pathname = request.nextUrl.pathname;
   const isAdminRoute = pathname === "/admin" || pathname.startsWith("/admin/");
+  const isShopRoute = pathname === "/shop" || pathname.startsWith("/shop/");
+  const isAboutRoute = pathname === "/about" || pathname.startsWith("/about/");
+  const requiresAuthentication = isAdminRoute || isShopRoute || isAboutRoute;
 
   if (!url || !key) {
-    if (!isAdminRoute) return NextResponse.next({ request });
+    if (!requiresAuthentication) return NextResponse.next({ request });
 
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = "/login";
@@ -39,7 +42,7 @@ export async function updateSession(request: NextRequest) {
   const { data } = await supabase.auth.getClaims();
   const claims = data?.claims;
 
-  if (!claims && isAdminRoute) {
+  if (!claims && requiresAuthentication) {
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = "/login";
     loginUrl.searchParams.set("next", pathname + request.nextUrl.search);
@@ -53,7 +56,7 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.redirect(shopUrl);
   }
 
-  if (claims && pathname.startsWith("/admin")) {
+  if (claims && isAdminRoute) {
     const { data: userData } = await supabase.auth.getUser();
     if (!userData.user || !isFlowerAdmin(userData.user)) {
       const shopUrl = request.nextUrl.clone();
