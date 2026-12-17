@@ -8,7 +8,8 @@ export async function updateSession(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
   const isAdminRoute = pathname === "/admin" || pathname.startsWith("/admin/");
   const isShopRoute = pathname === "/shop" || pathname.startsWith("/shop/");
-  const requiresAuthentication = isAdminRoute || isShopRoute;
+  const isAboutRoute = pathname === "/about" || pathname.startsWith("/about/");
+  const requiresAuthentication = isAdminRoute || isShopRoute || isAboutRoute;
 
   if (!url || !key) {
     if (!requiresAuthentication) return NextResponse.next({ request });
