@@ -250,3 +250,33 @@ main.site-shell {
 @media (prefers-reduced-motion: reduce) {
   .hero-cta, .hero-cta::before { transition: none; }
 }
+
+
+/* Arabic-first layout and readable mixed-direction content */
+html[dir="rtl"] body {
+  font-family: "Noto Sans Arabic", "Noto Naskh Arabic", Tahoma, Arial, sans-serif;
+  letter-spacing: normal;
+}
+html[dir="rtl"] .nav-link,
+html[dir="rtl"] .eyebrow {
+  letter-spacing: normal;
+}
+html[dir="rtl"] .text-left { text-align: right !important; }
+html[dir="rtl"] .text-right { text-align: left !important; }
+html[dir="rtl"] input[type="number"],
+html[dir="rtl"] input[inputmode="decimal"] {
+  direction: ltr;
+  text-align: right;
+  unicode-bidi: plaintext;
+}
+html[dir="rtl"] input,
+html[dir="rtl"] textarea,
+html[dir="rtl"] select {
+  text-align: start;
+}
+html[dir="rtl"] code,
+html[dir="rtl"] .font-mono,
+html[dir="rtl"] [dir="ltr"] {
+  unicode-bidi: isolate;
+}
+html[dir="rtl"] .eyebrow { line-height: 1.8; }
