@@ -370,8 +370,8 @@ export function AdminWorkspace() {
                 >
                   <span className="text-xs text-[#7f6c72]" aria-hidden="true">⠿</span>
                   <div className="flex flex-col gap-1">
-                    <button type="button" aria-label="Move category up" disabled={index === 0} className="text-[0.62rem] text-[#9b8b8f] hover:text-[#c9ad82] disabled:opacity-25" onClick={(event) => { event.stopPropagation(); void saveCategoryOrder(moveItem(categories, index, index - 1)); }}>↑</button>
-                    <button type="button" aria-label="Move category down" disabled={index === categories.length - 1} className="text-[0.62rem] text-[#9b8b8f] hover:text-[#c9ad82] disabled:opacity-25" onClick={(event) => { event.stopPropagation(); void saveCategoryOrder(moveItem(categories, index, index + 1)); }}>↓</button>
+                    <button type="button" aria-label={locale === "ar" ? "نقل التصنيف إلى الأعلى" : "Move category up"} disabled={index === 0} className="text-[0.62rem] text-[#9b8b8f] hover:text-[#c9ad82] disabled:opacity-25" onClick={(event) => { event.stopPropagation(); void saveCategoryOrder(moveItem(categories, index, index - 1)); }}>↑</button>
+                    <button type="button" aria-label={locale === "ar" ? "نقل التصنيف إلى الأسفل" : "Move category down"} disabled={index === categories.length - 1} className="text-[0.62rem] text-[#9b8b8f] hover:text-[#c9ad82] disabled:opacity-25" onClick={(event) => { event.stopPropagation(); void saveCategoryOrder(moveItem(categories, index, index + 1)); }}>↓</button>
                   </div>
                   <button type="button" className="min-w-0 flex-1 text-left" onClick={(event) => { event.stopPropagation(); setSelectedCategoryId(category.id); }}>
                     <span className="block truncate text-sm text-[#e7dadd]">{category.name}</span>
@@ -415,8 +415,8 @@ export function AdminWorkspace() {
                 >
                   <span className="text-xs text-[#7f6c72]" aria-hidden="true">⠿</span>
                   <div className="flex flex-col gap-1">
-                    <button type="button" aria-label="Move rank up" disabled={index === 0} className="text-[0.62rem] text-[#9b8b8f] hover:text-[#c9ad82] disabled:opacity-25" onClick={() => void saveRankOrder(moveItem(ranks, index, index - 1))}>↑</button>
-                    <button type="button" aria-label="Move rank down" disabled={index === ranks.length - 1} className="text-[0.62rem] text-[#9b8b8f] hover:text-[#c9ad82] disabled:opacity-25" onClick={() => void saveRankOrder(moveItem(ranks, index, index + 1))}>↓</button>
+                    <button type="button" aria-label={locale === "ar" ? "نقل الرتبة إلى الأعلى" : "Move rank up"} disabled={index === 0} className="text-[0.62rem] text-[#9b8b8f] hover:text-[#c9ad82] disabled:opacity-25" onClick={() => void saveRankOrder(moveItem(ranks, index, index - 1))}>↑</button>
+                    <button type="button" aria-label={locale === "ar" ? "نقل الرتبة إلى الأسفل" : "Move rank down"} disabled={index === ranks.length - 1} className="text-[0.62rem] text-[#9b8b8f] hover:text-[#c9ad82] disabled:opacity-25" onClick={() => void saveRankOrder(moveItem(ranks, index, index + 1))}>↓</button>
                   </div>
                   {rank.icon_path ? (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -424,7 +424,7 @@ export function AdminWorkspace() {
                   ) : <span className="h-9 w-9 border border-white/10" />}
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm text-[#e7dadd]">{rank.name}</p>
-                    <p className="mt-1 text-[0.68rem] text-[#85777b]">{rank.price_amount.toLocaleString()} {rank.currency_code ?? ""}</p>
+                    <p className="mt-1 text-[0.68rem] text-[#85777b]" dir="ltr">{new Intl.NumberFormat(locale === "ar" ? "ar-IQ" : "en-US").format(rank.price_amount)} {rank.currency_code ?? ""}</p>
                   </div>
                   <button type="button" className="text-xs text-[#c9ad82] hover:text-white" onClick={() => startRankEdit(rank)}>{text.edit}</button>
                   <button type="button" className="text-xs text-[#b97888] hover:text-white" onClick={() => void deleteRank(rank)}>{text.delete}</button>

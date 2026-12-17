@@ -36,7 +36,7 @@ export function SiteHeader({ minimal = false }: { minimal?: boolean }) {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.06] bg-[#090708]/80 backdrop-blur-xl">
-      <nav className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between px-6 md:px-12" aria-label="Main navigation">
+      <nav className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between px-6 md:px-12" aria-label={locale === "ar" ? "التنقل الرئيسي" : "Main navigation"}>
         <Link href="/" aria-label="Flower home" className="font-serif text-[1.7rem] tracking-[0.12em] text-[#c9ad82]">
           Flower<span className="text-[#a32647]">.</span>
         </Link>
@@ -51,7 +51,7 @@ export function SiteHeader({ minimal = false }: { minimal?: boolean }) {
             className="nav-link rounded-sm px-2 py-2 text-[0.68rem]"
             type="button"
             onClick={() => setLocale(locale === "en" ? "ar" : "en")}
-            aria-label={locale === "en" ? "Switch to Arabic" : "Switch to English"}
+            aria-label={locale === "en" ? "التبديل إلى العربية" : "التبديل إلى الإنجليزية"}
           >
             {locale === "en" ? "AR" : "EN"}
           </button>
@@ -66,7 +66,7 @@ export function SiteHeader({ minimal = false }: { minimal?: boolean }) {
             type="button"
             className="ml-1 rounded-sm p-2 text-[#c9ad82] transition-colors hover:bg-white/5 md:hidden"
             onClick={() => setMenuOpen((open) => !open)}
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-label={menuOpen ? (locale === "ar" ? "إغلاق القائمة" : "Close menu") : (locale === "ar" ? "فتح القائمة" : "Open menu")}
             aria-expanded={menuOpen}
           >
             {menuOpen ? <X size={20} /> : <Menu size={20} />}

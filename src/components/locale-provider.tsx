@@ -23,7 +23,7 @@ const messages = {
     aboutNote: "The collection is currently being prepared. More details will be revealed here soon.",
     loginEyebrow: "Your Flower identity", loginTitle: "Welcome to Flower.",
     loginDescription: "Sign in with Discord to enter the store and explore the collection.",
-    continueDiscord: "Continue with Discord",
+    continueDiscord: "Continue with Discord", loginError: "Unable to start Discord sign-in. Please try again.",
     loginNote: "Discord sign-in will be connected when the OAuth credentials are configured.",
     backHome: "Back to home", categoryTitle: "A collection in the making",
     categoryDescription: "This category is being prepared. Its ranks and details will appear here soon.",
@@ -38,7 +38,7 @@ const messages = {
     explore: "استكشف المجموعة", discover: "اكتشف Flower",
     experience: "تجربة Flower", elegance: "الأناقة في كل تفصيل.",
     experienceDescription: "ليست مجرد مجموعة، بل هوية صُممت بعناية لمن يقدّرون التميّز.",
-    discord: "سيرفر Discord", created: "تم الإنشاء بواسطة: Elireth", rights: "جميع الحقوق محفوظة.",
+    discord: "سيرفر Discord", created: "تنفيذ: Elireth", rights: "جميع الحقوق محفوظة.",
     shopEyebrow: "المجموعة", shopTitle: "اختر ما يميّزك.",
     shopDescription: "استكشف المجموعات المختارة لمجتمع Flower.",
     emptyTitle: "نعمل على تجهيز المجموعة.",
@@ -48,12 +48,12 @@ const messages = {
     aboutNote: "نعمل حالياً على تجهيز المجموعة، وستُضاف التفاصيل هنا قريباً.",
     loginEyebrow: "هويتك في Flower", loginTitle: "أهلاً بك في Flower.",
     loginDescription: "سجّل الدخول عبر Discord للدخول إلى المتجر واستكشاف المجموعة.",
-    continueDiscord: "المتابعة عبر Discord",
-    loginNote: "سيتم ربط تسجيل الدخول عبر Discord بعد إعداد بيانات OAuth.",
+    continueDiscord: "المتابعة عبر Discord", loginError: "تعذّر بدء تسجيل الدخول عبر Discord. حاول مرة أخرى.",
+    loginNote: "سيتم نقلك إلى Discord لإتمام تسجيل الدخول بأمان.",
     backHome: "العودة للرئيسية", categoryTitle: "مجموعة قيد الإعداد",
     categoryDescription: "نعمل على تجهيز هذا التصنيف. ستظهر الرتب وتفاصيلها هنا قريباً.",
     notFoundTitle: "لم نتمكن من العثور على الصفحة.", notFoundDescription: "ربما تغيّر مكان الصفحة أو أن العنوان غير صحيح.", goShop: "استكشف المتجر",
-    backToShop: "العودة إلى المتجر", rankDetails: "تفاصيل الرتبة", perksPermissions: "المميزات والصلاحيات", closeDetails: "إغلاق", showDetails: "التفاصيل", requestDiscord: "اطلب عبر تذكرة Discord", ticketNotConfigured: "سيُضاف رابط تذكرة Discord لاحقاً.",
+    backToShop: "العودة إلى المتجر", rankDetails: "تفاصيل الرتبة", perksPermissions: "المزايا والصلاحيات", closeDetails: "إغلاق", showDetails: "التفاصيل", requestDiscord: "متابعة الطلب عبر Discord", ticketNotConfigured: "سيُضاف رابط تذكرة Discord لاحقاً.",
   },
 } as const;
 
@@ -68,13 +68,13 @@ type LocaleContextValue = {
 
 const LocaleContext = createContext<LocaleContextValue | null>(null);
 
-export function LocaleProvider({ children, initialLocale = "en" }: { children: React.ReactNode; initialLocale?: Locale }) {
+export function LocaleProvider({ children, initialLocale = "ar" }: { children: React.ReactNode; initialLocale?: Locale }) {
   const [locale, setLocaleState] = useState<Locale>(initialLocale);
 
   useEffect(() => {
     document.documentElement.lang = locale;
     document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
-    document.cookie = `flower-locale=${locale}; Path=/; Max-Age=31536000; SameSite=Lax`;
+    document.cookie = `flower-locale-v2=${locale}; Path=/; Max-Age=31536000; SameSite=Lax`;
   }, [locale]);
 
   const value = useMemo<LocaleContextValue>(() => ({

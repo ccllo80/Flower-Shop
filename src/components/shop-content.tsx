@@ -14,7 +14,7 @@ type Category = {
 };
 
 export function ShopContent({ categories }: { categories: Category[] }) {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
 
   return (
     <main className="site-shell flex min-h-screen flex-col">
@@ -33,7 +33,7 @@ export function ShopContent({ categories }: { categories: Category[] }) {
               >
                 <div aria-hidden="true" className="category-art pointer-events-none absolute inset-0" />
                 <div className="relative z-10 flex items-start justify-between">
-                  <span className="text-[0.62rem] tracking-[0.22em] text-[#c9ad82]/70">0{index + 1}</span>
+                  <span className="text-[0.62rem] tracking-[0.22em] text-[#c9ad82]/70" dir="ltr">{new Intl.NumberFormat(locale === "ar" ? "ar-IQ" : "en-US", { minimumIntegerDigits: 2, useGrouping: false }).format(index + 1)}</span>
                   <ArrowUpRight size={17} className="text-[#c9ad82]/70 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
                 </div>
                 <div className="relative z-10">

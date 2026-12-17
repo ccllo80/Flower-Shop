@@ -30,8 +30,8 @@ export function DiscordLoginButton() {
       });
 
       if (authError) throw authError;
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Unable to start Discord sign-in.");
+    } catch {
+      setError(t("loginError"));
       setPending(false);
     }
   }

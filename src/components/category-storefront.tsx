@@ -54,7 +54,7 @@ export function CategoryStorefront({
                     onClick={() => setExpandedId(expanded ? null : rank.id)}
                     className="flex w-full items-center gap-4 px-5 py-5 text-left md:gap-6 md:px-8 md:py-6"
                   >
-                    <span className="text-[0.62rem] tracking-[0.18em] text-[#816d73]">0{index + 1}</span>
+                    <span className="text-[0.62rem] tracking-[0.18em] text-[#816d73]" dir="ltr">{new Intl.NumberFormat(locale === "ar" ? "ar-IQ" : "en-US", { minimumIntegerDigits: 2, useGrouping: false }).format(index + 1)}</span>
                     {rank.iconUrl ? (
                       <span
                         role="img"
@@ -70,7 +70,7 @@ export function CategoryStorefront({
                       {rank.short_description && <span className="mt-1 block truncate text-xs text-[#8e7e83]">{rank.short_description}</span>}
                     </span>
                     <span className="shrink-0 text-right">
-                      <span className="block text-sm text-[#c9ad82]">{formatPrice(rank.price_amount, rank.currency_code, locale)}</span>
+                      <span className="block text-sm text-[#c9ad82]" dir="ltr">{formatPrice(rank.price_amount, rank.currency_code, locale)}</span>
                       <span className="mt-1 block text-[0.58rem] tracking-[0.15em] text-[#78696e] uppercase">{expanded ? t("closeDetails") : t("showDetails")}</span>
                     </span>
                     {expanded ? <ChevronUp size={17} className="shrink-0 text-[#c9ad82]" /> : <ChevronDown size={17} className="shrink-0 text-[#8d7a80]" />}
