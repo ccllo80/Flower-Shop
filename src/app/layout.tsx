@@ -13,7 +13,7 @@ export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   const cookieStore = await cookies();
-  const savedLocale = cookieStore.get("flower-locale")?.value;
+  const savedLocale = cookieStore.get("flower-locale-v2" )?.value;
   const initialLocale: Locale = savedLocale === "en" ? "en" : "ar";
 
   return (
