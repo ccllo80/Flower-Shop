@@ -11,7 +11,7 @@ import { GPUComputationRenderer } from "three/addons/misc/GPUComputationRenderer
 const mobile = matchMedia("(max-width: 700px)").matches;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const GRASS_COUNT = mobile ? 4200 : 15000;
-const FLOWER_COUNT = mobile ? 220 : 720;
+const FLOWER_COUNT = mobile ? 340 : 1050;
 const FIREFLY_COUNT = mobile ? 30 : 85;
 const PARTICLE_COUNT = mobile ? 120 : 420;
 const canvas = document.querySelector("#c");
@@ -20,11 +20,11 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.25 : 1.8));
 renderer.setSize(innerWidth, innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.05;
-renderer.setClearColor(0x020403,1);
+renderer.toneMappingExposure = 1.28;
+renderer.setClearColor(0xe9bd91,1);
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.FogExp2(0x030806,0.035);
+scene.fog = new THREE.FogExp2(0xe8c59f,0.018);
 const camera = new THREE.PerspectiveCamera(52,innerWidth/innerHeight,.1,120);
 camera.position.set(0,5.4,14.8);
 const controls = new OrbitControls(camera,canvas);
@@ -33,9 +33,9 @@ controls.enablePan=false; controls.minDistance=7; controls.maxDistance=22;
 controls.minPolarAngle=1.05; controls.maxPolarAngle=1.62;
 controls.autoRotate=!reduced; controls.autoRotateSpeed=.23;
 
-scene.add(new THREE.HemisphereLight(0x9db6a0,0x10100d,1.05));
-const moon = new THREE.DirectionalLight(0xdce9d8,1.6); moon.position.set(-7,13,5); scene.add(moon);
-const warm = new THREE.PointLight(0xeaa66a,18,34,2); warm.position.set(2,5,1); scene.add(warm);
+scene.add(new THREE.HemisphereLight(0xffe2c2,0x4b5837,2.05));
+const sun = new THREE.DirectionalLight(0xffdfad,3.4); sun.position.set(-5,19,4); scene.add(sun);
+const warm = new THREE.PointLight(0xffc078,26,42,2); warm.position.set(2,7,1); scene.add(warm);
 
 const uniforms={uTime:{value:0},uGust:{value:0},uPointer:{value:new THREE.Vector2()}};
 const WIND_RESOLUTION=128;
@@ -80,9 +80,9 @@ function windMaterial(material,amount=.16){
 }
 
 // Dark, softly lit ground.
-const ground=new THREE.Mesh(new THREE.CircleGeometry(42,96),new THREE.MeshStandardMaterial({color:0x07110a,roughness:1}));
+const ground=new THREE.Mesh(new THREE.CircleGeometry(42,96),new THREE.MeshStandardMaterial({color:0x34452a,roughness:1}));
 ground.rotation.x=-Math.PI/2; ground.position.y=-.06; scene.add(ground);
-const groundGlow=new THREE.Mesh(new THREE.CircleGeometry(24,80),new THREE.MeshBasicMaterial({color:0x102014,transparent:true,opacity:.24,depthWrite:false}));
+const groundGlow=new THREE.Mesh(new THREE.CircleGeometry(24,80),new THREE.MeshBasicMaterial({color:0x9c8052,transparent:true,opacity:.2,depthWrite:false}));
 groundGlow.rotation.x=-Math.PI/2; groundGlow.position.y=-.045; scene.add(groundGlow);
 
 // One tapered grass blade, instanced thousands of times.
@@ -146,7 +146,7 @@ const thornGeo=new THREE.ConeGeometry(.035,.16,5);
 const thornMat=new THREE.MeshStandardMaterial({color:0x78905a,roughness:.9});
 const thorns=new THREE.InstancedMesh(thornGeo,thornMat,FLOWER_COUNT*2);
 thorns.frustumCulled=false;
-const rosePalette=[0x8f1738,0xb51f43,0xd12d50,0x6f102b,0xe04a65,0x9f294c];
+const rosePalette=[0xb51f43,0xe84d72,0xf28aa5,0xffd9df,0xfff0d0,0xf2bd42,0xff8b45,0x9b72c8,0x7553a6,0xe45a9a,0x8f1738,0xffffff];
 let petalIndex=0,leafIndex=0,thornIndex=0;
 for(let i=0;i<FLOWER_COUNT;i++){
  const r=2.2+Math.sqrt(Math.random())*23,a=Math.random()*Math.PI*2;
