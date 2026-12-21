@@ -20,11 +20,11 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.25 : 1.8));
 renderer.setSize(innerWidth, innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.28;
-renderer.setClearColor(0xe9bd91,1);
+renderer.toneMappingExposure = 1.12;
+renderer.setClearColor(0x020403,1);
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.FogExp2(0xe8c59f,0.018);
+scene.fog = new THREE.FogExp2(0x030806,0.035);
 const camera = new THREE.PerspectiveCamera(52,innerWidth/innerHeight,.1,120);
 camera.position.set(0,5.4,14.8);
 const controls = new OrbitControls(camera,canvas);
@@ -33,9 +33,9 @@ controls.enablePan=false; controls.minDistance=7; controls.maxDistance=22;
 controls.minPolarAngle=1.05; controls.maxPolarAngle=1.62;
 controls.autoRotate=!reduced; controls.autoRotateSpeed=.23;
 
-scene.add(new THREE.HemisphereLight(0xffe2c2,0x4b5837,2.05));
-const sun = new THREE.DirectionalLight(0xffdfad,3.4); sun.position.set(-5,19,4); scene.add(sun);
-const warm = new THREE.PointLight(0xffc078,26,42,2); warm.position.set(2,7,1); scene.add(warm);
+scene.add(new THREE.HemisphereLight(0x9db6a0,0x10100d,1.2));
+const sun = new THREE.DirectionalLight(0xdce9d8,1.9); sun.position.set(-7,13,5); scene.add(sun);
+const warm = new THREE.PointLight(0xeaa66a,20,34,2); warm.position.set(2,5,1); scene.add(warm);
 
 const uniforms={uTime:{value:0},uGust:{value:0},uPointer:{value:new THREE.Vector2()}};
 const WIND_RESOLUTION=128;
@@ -80,9 +80,9 @@ function windMaterial(material,amount=.16){
 }
 
 // Dark, softly lit ground.
-const ground=new THREE.Mesh(new THREE.CircleGeometry(42,96),new THREE.MeshStandardMaterial({color:0x34452a,roughness:1}));
+const ground=new THREE.Mesh(new THREE.CircleGeometry(42,96),new THREE.MeshStandardMaterial({color:0x07110a,roughness:1}));
 ground.rotation.x=-Math.PI/2; ground.position.y=-.06; scene.add(ground);
-const groundGlow=new THREE.Mesh(new THREE.CircleGeometry(24,80),new THREE.MeshBasicMaterial({color:0x9c8052,transparent:true,opacity:.2,depthWrite:false}));
+const groundGlow=new THREE.Mesh(new THREE.CircleGeometry(24,80),new THREE.MeshBasicMaterial({color:0x102014,transparent:true,opacity:.24,depthWrite:false}));
 groundGlow.rotation.x=-Math.PI/2; groundGlow.position.y=-.045; scene.add(groundGlow);
 
 // One tapered grass blade, instanced thousands of times.
