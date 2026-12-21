@@ -14,10 +14,10 @@ export default function AboutPage() {
         <div aria-hidden="true" className="hero-glow pointer-events-none absolute left-1/2 top-1/2 h-[520px] w-full -translate-x-1/2 -translate-y-1/2" />
         <ScrollReveal className="relative max-w-3xl">
           <p className="eyebrow">{t("aboutEyebrow")}</p>
-          <h1 className="mt-6 font-serif text-5xl font-normal leading-tight text-[#f0e7e7] md:text-7xl">{t("aboutTitle")}</h1>
-          <p className="mt-8 max-w-2xl text-base leading-9 text-[#b1a1a5]">{t("aboutDescription")}</p>
+          <h1 className="mt-6 font-serif text-5xl font-normal leading-tight text-[#f1efe9] md:text-7xl">{t("aboutTitle")}</h1>
+          <p className="mt-8 max-w-2xl text-base leading-9 text-[#b8b5aa]">{t("aboutDescription")}</p>
           <div className="fine-line mt-12 w-40" />
-          <p className="mt-8 text-sm leading-8 text-[#897a7e]">{t("aboutNote")}</p>
+          <p className="mt-8 text-sm leading-8 text-[#93938a]">{t("aboutNote")}</p>
         </ScrollReveal>
       </section>
       <SiteFooter />
