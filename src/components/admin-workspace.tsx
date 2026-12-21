@@ -28,7 +28,7 @@ type Rank = {
   is_active: boolean;
 };
 
-const emptyCategory = { name: "", slug: "", description: "", theme_key: "crimson" };
+const emptyCategory = { name: "", slug: "", description: "", theme_key: "neutral" };
 const emptyRank = {
   name: "", slug: "", price_amount: "", currency_code: "", short_description: "",
   description: "", perks: "", icon_path: "",
@@ -342,19 +342,19 @@ export function AdminWorkspace() {
   return (
     <div className="mx-auto max-w-6xl">
       <p className="eyebrow">{text.eyebrow}</p>
-      <h1 className="mt-5 font-serif text-5xl text-[#f0e7e7] md:text-7xl">{text.title}</h1>
-      <p className="mt-6 max-w-2xl text-sm leading-8 text-[#a99a9d]">
+      <h1 className="mt-5 font-serif text-5xl text-[#f1efe9] md:text-7xl">{text.title}</h1>
+      <p className="mt-6 max-w-2xl text-sm leading-8 text-[#aaa99f]">
         {text.intro}
       </p>
 
-      {error && <p role="alert" className="mt-8 border border-[#9b2948]/40 bg-[#6f122d]/15 px-5 py-3 text-sm text-[#e3a7b5]">{error}</p>}
-      {notice && <p role="status" className="mt-8 border border-[#c9ad82]/20 bg-[#c9ad82]/[0.05] px-5 py-3 text-sm text-[#c9ad82]">{notice}</p>}
-      {loading ? <p className="mt-12 text-sm text-[#9b8b8f]">{text.loading}</p> : (
+      {error && <p role="alert" className="mt-8 border border-[#aaa18d]/40 bg-[#b9aa87]/15 px-5 py-3 text-sm text-[#ddd2b8]">{error}</p>}
+      {notice && <p role="status" className="mt-8 border border-[#c9b88e]/20 bg-[#c9b88e]/[0.05] px-5 py-3 text-sm text-[#c9b88e]">{notice}</p>}
+      {loading ? <p className="mt-12 text-sm text-[#99988e]">{text.loading}</p> : (
         <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
           <section>
             <div className="mb-5 flex items-center justify-between">
-              <h2 className="font-serif text-2xl text-[#eadfdf]">{text.categories}</h2>
-              <span className="text-xs text-[#817377]">{categories.length} {text.total}</span>
+              <h2 className="font-serif text-2xl text-[#f1efe9]">{text.categories}</h2>
+              <span className="text-xs text-[#929188]">{categories.length} {text.total}</span>
             </div>
 
             <div className="space-y-2">
@@ -366,41 +366,41 @@ export function AdminWorkspace() {
                   onDragOver={(event) => event.preventDefault()}
                   onDrop={(event) => handleCategoryDrop(event, index)}
                   onClick={() => setSelectedCategoryId(category.id)}
-                  className={`flex cursor-grab items-center gap-3 border px-4 py-3 transition-colors ${selectedCategoryId === category.id ? "border-[#c9ad82]/45 bg-[#c9ad82]/[0.07]" : "border-white/[0.07] bg-[#110d0f]/70 hover:border-white/15"}`}
+                  className={`flex cursor-grab items-center gap-3 border px-4 py-3 transition-colors ${selectedCategoryId === category.id ? "border-[#c9b88e]/45 bg-[#c9b88e]/[0.07]" : "border-white/[0.07] bg-[#151716]/70 hover:border-white/15"}`}
                 >
-                  <span className="text-xs text-[#7f6c72]" aria-hidden="true">⠿</span>
+                  <span className="text-xs text-[#929188]" aria-hidden="true">⠿</span>
                   <div className="flex flex-col gap-1">
-                    <button type="button" aria-label="Move category up" disabled={index === 0} className="text-[0.62rem] text-[#9b8b8f] hover:text-[#c9ad82] disabled:opacity-25" onClick={(event) => { event.stopPropagation(); void saveCategoryOrder(moveItem(categories, index, index - 1)); }}>↑</button>
-                    <button type="button" aria-label="Move category down" disabled={index === categories.length - 1} className="text-[0.62rem] text-[#9b8b8f] hover:text-[#c9ad82] disabled:opacity-25" onClick={(event) => { event.stopPropagation(); void saveCategoryOrder(moveItem(categories, index, index + 1)); }}>↓</button>
+                    <button type="button" aria-label="Move category up" disabled={index === 0} className="text-[0.62rem] text-[#99988e] hover:text-[#c9b88e] disabled:opacity-25" onClick={(event) => { event.stopPropagation(); void saveCategoryOrder(moveItem(categories, index, index - 1)); }}>↑</button>
+                    <button type="button" aria-label="Move category down" disabled={index === categories.length - 1} className="text-[0.62rem] text-[#99988e] hover:text-[#c9b88e] disabled:opacity-25" onClick={(event) => { event.stopPropagation(); void saveCategoryOrder(moveItem(categories, index, index + 1)); }}>↓</button>
                   </div>
                   <button type="button" className="min-w-0 flex-1 text-left" onClick={(event) => { event.stopPropagation(); setSelectedCategoryId(category.id); }}>
-                    <span className="block truncate text-sm text-[#e7dadd]">{category.name}</span>
-                    <span className="mt-1 block truncate text-[0.68rem] text-[#85777b]">{category.slug}</span>
+                    <span className="block truncate text-sm text-[#e6e4dc]">{category.name}</span>
+                    <span className="mt-1 block truncate text-[0.68rem] text-[#929188]">{category.slug}</span>
                   </button>
-                  <button type="button" className="text-xs text-[#c9ad82] hover:text-white" onClick={(event) => { event.stopPropagation(); startCategoryEdit(category); }}>{text.edit}</button>
-                  <button type="button" className="text-xs text-[#b97888] hover:text-white" onClick={(event) => { event.stopPropagation(); void deleteCategory(category); }}>{text.delete}</button>
+                  <button type="button" className="text-xs text-[#c9b88e] hover:text-white" onClick={(event) => { event.stopPropagation(); startCategoryEdit(category); }}>{text.edit}</button>
+                  <button type="button" className="text-xs text-[#aaa99f] hover:text-white" onClick={(event) => { event.stopPropagation(); void deleteCategory(category); }}>{text.delete}</button>
                 </div>
               ))}
-              {categories.length === 0 && <p className="border border-dashed border-white/10 px-5 py-8 text-sm text-[#85777b]">{text.noCategories}</p>}
+              {categories.length === 0 && <p className="border border-dashed border-white/10 px-5 py-8 text-sm text-[#929188]">{text.noCategories}</p>}
             </div>
 
-            <form onSubmit={saveCategory} className="mt-7 space-y-4 border border-[#c9ad82]/15 bg-[#110d0f]/70 p-5">
-              <h3 className="font-serif text-xl text-[#eadfdf]">{editingCategoryId ? text.editCategory : text.addCategory}</h3>
+            <form onSubmit={saveCategory} className="mt-7 space-y-4 border border-[#c9b88e]/15 bg-[#151716]/70 p-5">
+              <h3 className="font-serif text-xl text-[#f1efe9]">{editingCategoryId ? text.editCategory : text.addCategory}</h3>
               <Field label={text.categoryName} value={categoryForm.name} onChange={(value) => setCategoryForm((form) => ({ ...form, name: value }))} required />
               <Field label={text.categorySlug} value={categoryForm.slug} onChange={(value) => setCategoryForm((form) => ({ ...form, slug: value.toLowerCase().replace(/\s+/g, "-") }))} required />
               <Field label={text.description} value={categoryForm.description} onChange={(value) => setCategoryForm((form) => ({ ...form, description: value }))} multiline />
               <Field label={text.themeKey} value={categoryForm.theme_key} onChange={(value) => setCategoryForm((form) => ({ ...form, theme_key: value }))} />
               <div className="flex gap-3">
                 <button disabled={saving} className="gold-outline px-5 py-3 text-xs tracking-widest uppercase disabled:opacity-50">{saving ? text.saving : text.saveCategory}</button>
-                {editingCategoryId && <button type="button" className="px-4 py-3 text-xs text-[#9b8b8f]" onClick={() => { setEditingCategoryId(null); setCategoryForm(emptyCategory); }}>{text.cancel}</button>}
+                {editingCategoryId && <button type="button" className="px-4 py-3 text-xs text-[#99988e]" onClick={() => { setEditingCategoryId(null); setCategoryForm(emptyCategory); }}>{text.cancel}</button>}
               </div>
             </form>
           </section>
 
           <section>
             <div className="mb-5 flex items-center justify-between gap-4">
-              <h2 className="font-serif text-2xl text-[#eadfdf]">{text.ranks}</h2>
-              <span className="truncate text-xs text-[#817377]">{categories.find((item) => item.id === selectedCategoryId)?.name ?? text.selectCategory}</span>
+              <h2 className="font-serif text-2xl text-[#f1efe9]">{text.ranks}</h2>
+              <span className="truncate text-xs text-[#929188]">{categories.find((item) => item.id === selectedCategoryId)?.name ?? text.selectCategory}</span>
             </div>
 
             <div className="space-y-2">
@@ -411,31 +411,31 @@ export function AdminWorkspace() {
                   onDragStart={() => { rankDragIndex.current = index; }}
                   onDragOver={(event) => event.preventDefault()}
                   onDrop={(event) => handleRankDrop(event, index)}
-                  className="flex items-center gap-3 border border-white/[0.07] bg-[#110d0f]/70 px-4 py-3"
+                  className="flex items-center gap-3 border border-white/[0.07] bg-[#151716]/70 px-4 py-3"
                 >
-                  <span className="text-xs text-[#7f6c72]" aria-hidden="true">⠿</span>
+                  <span className="text-xs text-[#929188]" aria-hidden="true">⠿</span>
                   <div className="flex flex-col gap-1">
-                    <button type="button" aria-label="Move rank up" disabled={index === 0} className="text-[0.62rem] text-[#9b8b8f] hover:text-[#c9ad82] disabled:opacity-25" onClick={() => void saveRankOrder(moveItem(ranks, index, index - 1))}>↑</button>
-                    <button type="button" aria-label="Move rank down" disabled={index === ranks.length - 1} className="text-[0.62rem] text-[#9b8b8f] hover:text-[#c9ad82] disabled:opacity-25" onClick={() => void saveRankOrder(moveItem(ranks, index, index + 1))}>↓</button>
+                    <button type="button" aria-label="Move rank up" disabled={index === 0} className="text-[0.62rem] text-[#99988e] hover:text-[#c9b88e] disabled:opacity-25" onClick={() => void saveRankOrder(moveItem(ranks, index, index - 1))}>↑</button>
+                    <button type="button" aria-label="Move rank down" disabled={index === ranks.length - 1} className="text-[0.62rem] text-[#99988e] hover:text-[#c9b88e] disabled:opacity-25" onClick={() => void saveRankOrder(moveItem(ranks, index, index + 1))}>↓</button>
                   </div>
                   {rank.icon_path ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={`/api/rank-icons?path=${encodeURIComponent(rank.icon_path)}`} alt="" className="h-9 w-9 rounded object-contain" />
                   ) : <span className="h-9 w-9 border border-white/10" />}
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm text-[#e7dadd]">{rank.name}</p>
-                    <p className="mt-1 text-[0.68rem] text-[#85777b]">{rank.price_amount.toLocaleString()} {rank.currency_code ?? ""}</p>
+                    <p className="truncate text-sm text-[#e6e4dc]">{rank.name}</p>
+                    <p className="mt-1 text-[0.68rem] text-[#929188]">{rank.price_amount.toLocaleString()} {rank.currency_code ?? ""}</p>
                   </div>
-                  <button type="button" className="text-xs text-[#c9ad82] hover:text-white" onClick={() => startRankEdit(rank)}>{text.edit}</button>
-                  <button type="button" className="text-xs text-[#b97888] hover:text-white" onClick={() => void deleteRank(rank)}>{text.delete}</button>
+                  <button type="button" className="text-xs text-[#c9b88e] hover:text-white" onClick={() => startRankEdit(rank)}>{text.edit}</button>
+                  <button type="button" className="text-xs text-[#aaa99f] hover:text-white" onClick={() => void deleteRank(rank)}>{text.delete}</button>
                 </div>
               ))}
-              {selectedCategoryId && ranks.length === 0 && <p className="border border-dashed border-white/10 px-5 py-8 text-sm text-[#85777b]">{text.noRanks}</p>}
-              {!selectedCategoryId && <p className="border border-dashed border-white/10 px-5 py-8 text-sm text-[#85777b]">{text.selectFirst}</p>}
+              {selectedCategoryId && ranks.length === 0 && <p className="border border-dashed border-white/10 px-5 py-8 text-sm text-[#929188]">{text.noRanks}</p>}
+              {!selectedCategoryId && <p className="border border-dashed border-white/10 px-5 py-8 text-sm text-[#929188]">{text.selectFirst}</p>}
             </div>
 
-            <form onSubmit={saveRank} className="mt-7 space-y-4 border border-[#c9ad82]/15 bg-[#110d0f]/70 p-5">
-              <h3 className="font-serif text-xl text-[#eadfdf]">{editingRankId ? text.editRank : text.addRank}</h3>
+            <form onSubmit={saveRank} className="mt-7 space-y-4 border border-[#c9b88e]/15 bg-[#151716]/70 p-5">
+              <h3 className="font-serif text-xl text-[#f1efe9]">{editingRankId ? text.editRank : text.addRank}</h3>
               <Field label={text.rankName} value={rankForm.name} onChange={(value) => setRankForm((form) => ({ ...form, name: value }))} required />
               <Field label={text.rankSlug} value={rankForm.slug} onChange={(value) => setRankForm((form) => ({ ...form, slug: value.toLowerCase().replace(/\s+/g, "-") }))} required />
               <div className="grid gap-4 sm:grid-cols-2">
@@ -445,14 +445,14 @@ export function AdminWorkspace() {
               <Field label={text.shortDescription} value={rankForm.short_description} onChange={(value) => setRankForm((form) => ({ ...form, short_description: value }))} />
               <Field label={text.fullDescription} value={rankForm.description} onChange={(value) => setRankForm((form) => ({ ...form, description: value }))} multiline />
               <Field label={text.perks} value={rankForm.perks} onChange={(value) => setRankForm((form) => ({ ...form, perks: value }))} multiline />
-              <label className="block text-xs tracking-wide text-[#b8a7ac]">
+              <label className="block text-xs tracking-wide text-[#b9b7ad]">
                 {text.icon}
-                <input type="file" accept="image/png,image/jpeg,image/webp" onChange={(event) => setIconFile(event.target.files?.[0] ?? null)} className="mt-2 block w-full text-xs text-[#9b8b8f] file:mr-3 file:border file:border-[#c9ad82]/30 file:bg-transparent file:px-3 file:py-2 file:text-[#c9ad82]" />
+                <input type="file" accept="image/png,image/jpeg,image/webp" onChange={(event) => setIconFile(event.target.files?.[0] ?? null)} className="mt-2 block w-full text-xs text-[#99988e] file:mr-3 file:border file:border-[#c9b88e]/30 file:bg-transparent file:px-3 file:py-2 file:text-[#c9b88e]" />
               </label>
-              {rankForm.icon_path && <p className="text-[0.68rem] text-[#817377]">{text.currentIcon}: {rankForm.icon_path}</p>}
+              {rankForm.icon_path && <p className="text-[0.68rem] text-[#929188]">{text.currentIcon}: {rankForm.icon_path}</p>}
               <div className="flex gap-3">
                 <button disabled={saving || !selectedCategoryId} className="gold-outline px-5 py-3 text-xs tracking-widest uppercase disabled:opacity-50">{saving ? text.saving : text.saveRank}</button>
-                {editingRankId && <button type="button" className="px-4 py-3 text-xs text-[#9b8b8f]" onClick={() => { setEditingRankId(null); setRankForm(emptyRank); setIconFile(null); }}>{text.cancel}</button>}
+                {editingRankId && <button type="button" className="px-4 py-3 text-xs text-[#99988e]" onClick={() => { setEditingRankId(null); setRankForm(emptyRank); setIconFile(null); }}>{text.cancel}</button>}
               </div>
             </form>
           </section>
@@ -477,9 +477,9 @@ function Field({
   multiline?: boolean;
   type?: string;
 }) {
-  const className = "mt-2 w-full border border-white/10 bg-[#090708] px-3 py-3 text-sm text-[#e7dadd] outline-none transition-colors placeholder:text-[#675b5e] focus:border-[#c9ad82]/50";
+  const className = "mt-2 w-full border border-white/10 bg-[#0b0d0c] px-3 py-3 text-sm text-[#e6e4dc] outline-none transition-colors placeholder:text-[#77786f] focus:border-[#c9b88e]/50";
   return (
-    <label className="block text-xs tracking-wide text-[#b8a7ac]">
+    <label className="block text-xs tracking-wide text-[#b9b7ad]">
       {label}
       {multiline ? (
         <textarea required={required} value={value} onChange={(event) => onChange(event.target.value)} rows={3} className={className + " resize-y"} />
