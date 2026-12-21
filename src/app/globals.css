@@ -250,3 +250,67 @@ main.site-shell {
 @media (prefers-reduced-motion: reduce) {
   .hero-cta, .hero-cta::before { transition: none; }
 }
+
+
+/* Flower visual refresh — charcoal, ivory and quiet champagne */
+:root {
+  --background: #0b0d0c;
+  --foreground: #f1efe9;
+  --muted: #aaa99f;
+  --champagne: #c9b88e;
+  --surface: #151716;
+  --line: rgba(201, 184, 142, .14);
+}
+body {
+  background: #0b0d0c;
+  color: #f1efe9;
+}
+.site-shell {
+  background:
+    radial-gradient(ellipse at 50% 8%, rgba(201,184,142,.055), transparent 38%),
+    linear-gradient(180deg, #0b0d0c 0%, #101211 58%, #0b0d0c 100%);
+}
+.nav-link { color: #b7b6ad; letter-spacing: .08em; }
+.nav-link:hover { color: #eee7d5; }
+.gold-outline {
+  border-color: rgba(201,184,142,.42);
+  border-radius: 999px;
+  color: #e0d3ae;
+  background: rgba(201,184,142,.035);
+}
+.gold-outline:hover {
+  border-color: rgba(226,213,176,.8);
+  background: rgba(201,184,142,.10);
+}
+.hero-glow {
+  background: radial-gradient(ellipse, rgba(201,184,142,.12), rgba(126,137,126,.045) 42%, transparent 74%);
+}
+.eyebrow { color: #c9b88e; letter-spacing: .2em; }
+.category-card {
+  border-radius: 18px;
+  border-color: rgba(255,255,255,.075);
+  background: linear-gradient(145deg, rgba(28,30,27,.96), rgba(17,19,18,.98));
+  box-shadow: 0 12px 38px rgba(0,0,0,.16);
+}
+.category-card:hover {
+  border-color: rgba(201,184,142,.32);
+  box-shadow: 0 24px 60px rgba(0,0,0,.32);
+}
+.category-art::before, .category-art::after { opacity: .7; }
+.rank-card {
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(27,29,26,.98), rgba(17,19,18,.98));
+  border-color: rgba(255,255,255,.075);
+  box-shadow: 0 10px 30px rgba(0,0,0,.12);
+}
+.rank-details { background: rgba(8,10,9,.26); }
+.fine-line { background: linear-gradient(90deg, transparent, rgba(201,184,142,.38), transparent); }
+footer { background: #090b0a !important; }
+input, textarea, select {
+  border-radius: 10px;
+}
+button, a { transition-timing-function: cubic-bezier(.2,.7,.2,1); }
+@media (max-width: 767px) {
+  .category-card { border-radius: 15px; }
+  .rank-card { border-radius: 13px; }
+}
