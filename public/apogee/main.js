@@ -11,9 +11,9 @@ import { GPUComputationRenderer } from "three/addons/misc/GPUComputationRenderer
 const mobile = matchMedia("(max-width: 700px)").matches;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const GRASS_COUNT = mobile ? 4200 : 15000;
-const FLOWER_COUNT = mobile ? 280 : 950;
-const FIREFLY_COUNT = mobile ? 38 : 110;
-const PARTICLE_COUNT = mobile ? 160 : 512;
+const FLOWER_COUNT = mobile ? 220 : 720;
+const FIREFLY_COUNT = mobile ? 30 : 85;
+const PARTICLE_COUNT = mobile ? 120 : 420;
 const canvas = document.querySelector("#c");
 const renderer = new THREE.WebGLRenderer({canvas, antialias: !mobile, powerPreference:"high-performance", alpha:false});
 renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.25 : 1.8));
@@ -106,39 +106,78 @@ for(let i=0;i<GRASS_COUNT;i++){
 }
 scene.add(grass);
 
-// A small sculpted petal, reused for every flower.
-const petalGeo=new THREE.SphereGeometry(1,9,6);
-petalGeo.scale(.115,.055,.28);
-const petalMat=windMaterial(new THREE.MeshStandardMaterial({color:0xffffff,roughness:.48,metalness:.02,side:THREE.DoubleSide}),.075);
-const petals=new THREE.InstancedMesh(petalGeo,petalMat,FLOWER_COUNT*8);
+// Layered botanical roses: curved petals, sepals, leaves and small thorns.
+function makePetalGeometry(length=.43,width=.19,cup=.075){
+ const positions=[],indices=[];
+ const along=12,across=8;
+ for(let i=0;i<=along;i++){
+  const t=i/along;
+  const spread=Math.pow(Math.sin(Math.PI*t),.72)*width;
+  for(let j=0;j<=across;j++){
+   const u=j/across,side=(u-.5)*2;
+   positions.push(side*spread,cup*Math.sin(Math.PI*t)+.028*(1-side*side)*Math.sin(Math.PI*t),t*length);
+  }
+ }
+ for(let i=0;i<along;i++)for(let j=0;j<across;j++){
+  const a=i*(across+1)+j,b=a+across+1;
+  indices.push(a,b,a+1,b,b+1,a+1);
+ }
+ const geo=new THREE.BufferGeometry();
+ geo.setAttribute("position",new THREE.Float32BufferAttribute(positions,3));
+ geo.setIndex(indices);geo.computeVertexNormals();return geo;
+}
+const petalGeo=makePetalGeometry();
+const petalMat=windMaterial(new THREE.MeshStandardMaterial({color:0xffffff,roughness:.39,metalness:.015,side:THREE.DoubleSide}),.075);
+const petals=new THREE.InstancedMesh(petalGeo,petalMat,FLOWER_COUNT*24);
 petals.frustumCulled=false;
-const stemGeo=new THREE.CylinderGeometry(.012,.024,1,5,1);
-const stemMat=windMaterial(new THREE.MeshStandardMaterial({color:0x315b37,roughness:.9}),.12);
+const stemGeo=new THREE.CylinderGeometry(.012,.024,1,7,2);
+const stemMat=windMaterial(new THREE.MeshStandardMaterial({color:0x315b37,roughness:.86}),.12);
 const stems=new THREE.InstancedMesh(stemGeo,stemMat,FLOWER_COUNT);
 stems.frustumCulled=false;
-const centerGeo=new THREE.SphereGeometry(.105,9,7);
-const centerMat=new THREE.MeshStandardMaterial({color:0xe6b75c,roughness:.65,emissive:0x392009,emissiveIntensity:.22});
+const centerGeo=new THREE.SphereGeometry(.065,12,9);
+const centerMat=new THREE.MeshStandardMaterial({color:0xdca64d,roughness:.52,metalness:.04,emissive:0x4a2108,emissiveIntensity:.28});
 const centers=new THREE.InstancedMesh(centerGeo,centerMat,FLOWER_COUNT);
 centers.frustumCulled=false;
-const palette=[0xe8a05e,0xf0b66c,0xc85c78,0xd879a0,0xb67cc5,0x8daee4,0x7fc2d0,0xe8d4b5];
-let petalIndex=0;
+const leafGeo=makePetalGeometry(.62,.2,.035);
+const leafMat=windMaterial(new THREE.MeshStandardMaterial({color:0x477a48,roughness:.82,side:THREE.DoubleSide}),.13);
+const leaves=new THREE.InstancedMesh(leafGeo,leafMat,FLOWER_COUNT*2);
+leaves.frustumCulled=false;
+const thornGeo=new THREE.ConeGeometry(.035,.16,5);
+const thornMat=new THREE.MeshStandardMaterial({color:0x78905a,roughness:.9});
+const thorns=new THREE.InstancedMesh(thornGeo,thornMat,FLOWER_COUNT*2);
+thorns.frustumCulled=false;
+const rosePalette=[0x8f1738,0xb51f43,0xd12d50,0x6f102b,0xe04a65,0x9f294c];
+let petalIndex=0,leafIndex=0,thornIndex=0;
 for(let i=0;i<FLOWER_COUNT;i++){
- const r=2.2+Math.sqrt(Math.random())*23, a=Math.random()*Math.PI*2;
+ const r=2.2+Math.sqrt(Math.random())*23,a=Math.random()*Math.PI*2;
  const x=Math.cos(a)*r,z=Math.sin(a)*r,h=.9+Math.random()*1.8;
- const patch=Math.sin(x*.19)+Math.cos(z*.16)+Math.sin((x+z)*.07);
- const color=new THREE.Color(patch>1.35?(Math.random()<.65?0x8daee4:0x7fc2d0):palette[Math.floor(Math.random()*6)]);
- dummy.position.set(x,h*.5,z); dummy.rotation.set(0,0,0); dummy.scale.set(1,h,1); dummy.updateMatrix(); stems.setMatrixAt(i,dummy.matrix);
- dummy.position.set(x,h,z); dummy.scale.setScalar(1); dummy.updateMatrix(); centers.setMatrixAt(i,dummy.matrix);
- for(let p=0;p<8;p++){
-  const angle=p*Math.PI/4+Math.random()*.07;
-  const radius=.15;
-  dummy.position.set(x+Math.cos(angle)*radius,h+Math.sin(angle)*radius*.24,z+Math.sin(angle)*radius);
-  dummy.rotation.set(-.15, -angle, .12+Math.random()*.15);
-  dummy.scale.set(1,1,.88+Math.random()*.3); dummy.updateMatrix();
-  petals.setMatrixAt(petalIndex,dummy.matrix); petals.setColorAt(petalIndex,color); petalIndex++;
+ const bloomColor=new THREE.Color(rosePalette[Math.floor(Math.random()*rosePalette.length)]);
+ dummy.position.set(x,h*.5,z);dummy.rotation.set(0,0,0);dummy.scale.set(1,h,1);dummy.updateMatrix();stems.setMatrixAt(i,dummy.matrix);
+ dummy.position.set(x,h+.075,z);dummy.scale.setScalar(1);dummy.updateMatrix();centers.setMatrixAt(i,dummy.matrix);
+ // Three rings of eight petals create a fuller rose instead of a flat daisy.
+ for(let ring=0;ring<3;ring++){
+  const count=8,ringRadius=[.035,.095,.15][ring],scale=[.82,.7,.55][ring];
+  for(let p=0;p<count;p++){
+   const angle=(p/count)*Math.PI*2+(ring%2)*Math.PI/8+(Math.random()-.5)*.09;
+   dummy.position.set(x+Math.cos(angle)*ringRadius,h+[.005,.055,.105][ring],z+Math.sin(angle)*ringRadius);
+   dummy.rotation.set(-.12-ring*.08,-angle,.08+Math.random()*.12);
+   dummy.scale.set(scale*(.9+Math.random()*.18),scale*(.94+Math.random()*.12),scale*(.92+Math.random()*.16));
+   dummy.updateMatrix();petals.setMatrixAt(petalIndex,dummy.matrix);
+   const shade=bloomColor.clone().multiplyScalar(.88+Math.random()*.24);
+   petals.setColorAt(petalIndex,shade);petalIndex++;
+  }
+ }
+ // Two veined leaves grow at alternating angles along each stem.
+ for(let side=0;side<2;side++){
+  const angle=a+side*Math.PI+.55;
+  dummy.position.set(x+Math.cos(angle)*.13,h*(side?.62:.38),z+Math.sin(angle)*.13);
+  dummy.rotation.set(-.16,-angle,.28*(side?1:-1));
+  dummy.scale.set(.72,.72,.9);dummy.updateMatrix();leaves.setMatrixAt(leafIndex++,dummy.matrix);
+  dummy.position.set(x+Math.cos(angle)*.045,h*(side?.72:.48),z+Math.sin(angle)*.045);
+  dummy.rotation.set(Math.PI/2,-angle,0);dummy.scale.setScalar(.7);dummy.updateMatrix();thorns.setMatrixAt(thornIndex++,dummy.matrix);
  }
 }
-scene.add(stems,petals,centers);
+scene.add(stems,leaves,thorns,petals,centers);
 
 // Fireflies and drifting pollen are point sprites with independent motion.
 function makeParticles(count,fireflies){
