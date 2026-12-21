@@ -35,10 +35,10 @@ export function SiteHeader({ minimal = false }: { minimal?: boolean }) {
   ];
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.06] bg-[#090708]/80 backdrop-blur-xl">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.06] bg-[#0b0d0c]/80 backdrop-blur-xl">
       <nav className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between px-6 md:px-12" aria-label="Main navigation">
-        <Link href="/" aria-label="Flower home" className="font-serif text-[1.7rem] tracking-[0.12em] text-[#c9ad82]">
-          Flower<span className="text-[#a32647]">.</span>
+        <Link href="/" aria-label="Flower home" className="font-serif text-[1.7rem] tracking-[0.12em] text-[#c9b88e]">
+          Flower<span className="text-[#c9b88e]">.</span>
         </Link>
 
         {!minimal && <div className="hidden items-center gap-10 md:flex">
@@ -64,7 +64,7 @@ export function SiteHeader({ minimal = false }: { minimal?: boolean }) {
           ))}
           {!minimal && <button
             type="button"
-            className="ml-1 rounded-sm p-2 text-[#c9ad82] transition-colors hover:bg-white/5 md:hidden"
+            className="ml-1 rounded-sm p-2 text-[#c9b88e] transition-colors hover:bg-white/5 md:hidden"
             onClick={() => setMenuOpen((open) => !open)}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
@@ -75,7 +75,7 @@ export function SiteHeader({ minimal = false }: { minimal?: boolean }) {
       </nav>
 
       {!minimal && menuOpen && (
-        <div className="border-t border-white/[0.06] bg-[#0b0809]/95 px-6 py-5 backdrop-blur-xl md:hidden">
+        <div className="border-t border-white/[0.06] bg-[#101211]/95 px-6 py-5 backdrop-blur-xl md:hidden">
           <div className="mx-auto flex max-w-[1440px] flex-col gap-5">
             {links.map((link) => (
               <Link className="nav-link py-1" href={link.href} key={link.href} onClick={() => setMenuOpen(false)}>
