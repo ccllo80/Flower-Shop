@@ -15,8 +15,8 @@ export default function NotFound() {
         <div aria-hidden="true" className="hero-glow pointer-events-none absolute left-1/2 top-1/2 h-[520px] w-full max-w-3xl -translate-x-1/2 -translate-y-1/2" />
         <div className="relative max-w-xl">
           <p className="eyebrow">404 / Flower</p>
-          <h1 className="mt-6 font-serif text-4xl font-normal text-[#f0e7e7] md:text-6xl">{t("notFoundTitle")}</h1>
-          <p className="mt-6 text-sm leading-8 text-[#a99a9d]">{t("notFoundDescription")}</p>
+          <h1 className="mt-6 font-serif text-4xl font-normal text-[#f1efe9] md:text-6xl">{t("notFoundTitle")}</h1>
+          <p className="mt-6 text-sm leading-8 text-[#aaa99f]">{t("notFoundDescription")}</p>
           <Link href="/shop" className="gold-outline mt-10 inline-flex px-7 py-3 text-xs tracking-[0.18em] uppercase">{t("goShop")}</Link>
         </div>
       </section>
