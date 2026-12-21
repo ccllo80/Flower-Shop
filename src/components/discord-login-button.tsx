@@ -46,7 +46,7 @@ export function DiscordLoginButton() {
       >
         {pending ? t("connecting") : t("continueDiscord")}
       </button>
-      {error && <p role="alert" className="mt-4 text-xs leading-6 text-[#d48b9c]">{error}</p>}
+      {error && <p role="alert" className="mt-4 text-xs leading-6 text-[#d8c9a7]">{error}</p>}
     </>
   );
 }
