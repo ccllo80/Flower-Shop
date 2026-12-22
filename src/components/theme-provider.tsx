@@ -21,12 +21,10 @@ export function ThemeProvider({
   const [theme, setTheme] = useState<Theme>(initialTheme);
 
   function toggleTheme() {
-    setTheme((current) => {
-      const next = current === "light" ? "dark" : "light";
-      document.documentElement.dataset.theme = next;
-      document.cookie = `flower-theme=${next}; Path=/; Max-Age=31536000; SameSite=Lax`;
-      return next;
-    });
+    const next = theme === "light" ? "dark" : "light";
+    setTheme(next);
+    document.documentElement.dataset.theme = next;
+    document.cookie = `flower-theme=${next}; Path=/; Max-Age=31536000; SameSite=Lax`;
   }
 
   const value = useMemo(() => ({ theme, toggleTheme }), [theme]);
