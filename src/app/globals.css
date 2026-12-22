@@ -314,3 +314,135 @@ button, a { transition-timing-function: cubic-bezier(.2,.7,.2,1); }
   .category-card { border-radius: 15px; }
   .rank-card { border-radius: 13px; }
 }
+
+
+/* Flower theme system */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: #f5f3ed;
+  --foreground: #292820;
+  --muted: #716f65;
+  --accent: #927b51;
+  --champagne: #927b51;
+  --surface: #fffefa;
+  --line: rgba(112, 94, 62, .18);
+}
+
+:root[data-theme="light"] body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+:root[data-theme="light"] .site-shell {
+  background:
+    radial-gradient(ellipse at 50% 8%, rgba(146,123,81,.075), transparent 38%),
+    linear-gradient(180deg, #f8f7f2 0%, #f1efe8 58%, #f8f7f2 100%);
+}
+
+:root[data-theme="light"] header {
+  border-color: rgba(73, 67, 53, .10) !important;
+  background: rgba(248, 247, 242, .88) !important;
+}
+
+:root[data-theme="light"] footer {
+  border-color: rgba(73, 67, 53, .12) !important;
+  background: #eeece5 !important;
+}
+
+:root[data-theme="light"] .nav-link { color: #625f55; }
+:root[data-theme="light"] .nav-link:hover { color: #927b51; }
+:root[data-theme="light"] .theme-toggle {
+  color: #716344;
+  border: 1px solid rgba(112, 94, 62, .2);
+  background: rgba(255, 255, 255, .62);
+}
+:root[data-theme="light"] .theme-toggle:hover {
+  background: #fffefa;
+  border-color: rgba(146, 123, 81, .5);
+}
+
+:root[data-theme="light"] .gold-outline {
+  color: #80683e;
+  border-color: rgba(128, 104, 62, .48);
+  background: rgba(146, 123, 81, .045);
+}
+:root[data-theme="light"] .gold-outline:hover {
+  color: #5d4928;
+  border-color: #927b51;
+  background: rgba(146, 123, 81, .11);
+}
+
+:root[data-theme="light"] .category-card {
+  color: #292820;
+  border-color: rgba(73, 67, 53, .13);
+  background: linear-gradient(145deg, rgba(255,254,250,.98), rgba(241,239,232,.98));
+  box-shadow: 0 12px 38px rgba(55, 48, 34, .055);
+}
+:root[data-theme="light"] .category-card:hover {
+  border-color: rgba(146,123,81,.42);
+  box-shadow: 0 24px 60px rgba(55,48,34,.11);
+}
+:root[data-theme="light"] .category-art::before {
+  border-color: rgba(146,123,81,.19);
+  box-shadow: 0 0 0 24px rgba(146,123,81,.035), 0 0 0 48px rgba(146,123,81,.025);
+}
+:root[data-theme="light"] .category-art::after { border-color: rgba(146,123,81,.2); }
+
+:root[data-theme="light"] .rank-card {
+  color: #292820;
+  border-color: rgba(73,67,53,.13);
+  background: linear-gradient(135deg, rgba(255,254,250,.99), rgba(242,240,233,.99));
+  box-shadow: 0 10px 30px rgba(55,48,34,.045);
+}
+:root[data-theme="light"] .rank-details {
+  background: rgba(146,123,81,.045);
+  border-color: rgba(146,123,81,.17);
+}
+
+:root[data-theme="light"] .hero-glow {
+  background: radial-gradient(ellipse, rgba(201,184,142,.2), rgba(180,164,126,.075) 42%, transparent 74%);
+}
+:root[data-theme="light"] .fine-line {
+  background: linear-gradient(90deg, transparent, rgba(146,123,81,.48), transparent);
+}
+:root[data-theme="light"] input,
+:root[data-theme="light"] textarea,
+:root[data-theme="light"] select {
+  color: #292820;
+  border-color: rgba(73,67,53,.2);
+  background: #fffefa;
+}
+
+/* Light-theme compatibility for existing utility classes across all routes. */
+:root[data-theme="light"] [class*="bg-[#0b0d0c]"],
+:root[data-theme="light"] [class*="bg-[#090b0a]"],
+:root[data-theme="light"] [class*="bg-[#101211]"] {
+  background-color: #f2f0e9 !important;
+}
+:root[data-theme="light"] [class*="bg-[#151716]"],
+:root[data-theme="light"] [class*="bg-[#1b1d1a]"] {
+  background-color: #fffefa !important;
+}
+:root[data-theme="light"] [class*="text-[#f1efe9]"],
+:root[data-theme="light"] [class*="text-[#e9e6dc]"],
+:root[data-theme="light"] [class*="text-[#e6e4dc]"] { color: #292820 !important; }
+:root[data-theme="light"] [class*="text-[#b8b5aa]"],
+:root[data-theme="light"] [class*="text-[#aaa99f]"],
+:root[data-theme="light"] [class*="text-[#96958b]"],
+:root[data-theme="light"] [class*="text-[#929188]"],
+:root[data-theme="light"] [class*="text-[#9b9b92]"],
+:root[data-theme="light"] [class*="text-[#93938a]"],
+:root[data-theme="light"] [class*="text-[#99988e]"],
+:root[data-theme="light"] [class*="text-[#b9b7ad]"] { color: #6d6a60 !important; }
+:root[data-theme="light"] [class*="text-[#77786f]"] { color: #817d72 !important; }
+:root[data-theme="light"] [class*="border-white/"] { border-color: rgba(73,67,53,.13) !important; }
+:root[data-theme="light"] [class*="bg-white/"] { background-color: rgba(255,254,250,.72) !important; }
+
+/* Arabic desktop layouts: align content to the right without changing mobile. */
+@media (min-width: 768px) {
+  [dir="rtl"] .content-section { text-align: right; }
+  [dir="rtl"] .content-section .rank-card > button { text-align: right; }
+  [dir="rtl"] .content-section .rank-details { text-align: right; }
+  [dir="rtl"] .content-section .rank-details ul { padding-right: 0; }
+  [dir="rtl"] .content-section .category-card { text-align: right; }
+}
