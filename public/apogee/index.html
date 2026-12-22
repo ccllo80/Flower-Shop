@@ -7,31 +7,45 @@
 <meta name="description" content="Flower — مجتمع متنوع يجمع الأشخاص حول اهتماماتهم وتجاربهم.">
 <title>Flower — مساحة تجمع اهتماماتك</title>
 <style>
-:root{color-scheme:light;--ink:#292a28;--muted:#777873;--ivory:#f1f0eb;--gold:#b99b70}
+:root{color-scheme:light;--ink:#292a28;--muted:#777873;--ivory:#f1f0eb;--gold:#b99b70;--page-bg:linear-gradient(115deg,#e7e6e1 0%,#f5f4ef 46%,#e9e8e3 100%);--veil-strong:rgba(245,244,239,.97);--veil-mid:rgba(245,244,239,.88);--veil-soft:rgba(245,244,239,.28);--header-line:rgba(57,57,52,.09);--nav:#64655f;--button-bg:#292a28;--button-text:#f5f4ef}
+:root[data-theme="dark"]{color-scheme:dark;--ink:#f1efe9;--muted:#aaa99f;--ivory:#0b0d0c;--gold:#c9b88e;--page-bg:linear-gradient(115deg,#090b0a 0%,#111412 48%,#0b0d0c 100%);--veil-strong:rgba(11,13,12,.97);--veil-mid:rgba(11,13,12,.88);--veil-soft:rgba(11,13,12,.28);--header-line:rgba(201,184,142,.12);--nav:#b7b6ad;--button-bg:#c9b88e;--button-text:#101211}
+:root[data-theme="dark"] body{background:#0b0d0c;color:var(--ink)}
+:root[data-theme="dark"] .architecture svg{filter:brightness(.27) saturate(.58) contrast(1.08)}
+:root[data-theme="dark"] .page:after{background:linear-gradient(270deg,var(--veil-strong) 0%,var(--veil-mid) 22%,var(--veil-soft) 49%,rgba(11,13,12,0) 76%),linear-gradient(0deg,rgba(11,13,12,.45),transparent 28%)}
+:root[data-theme="dark"] .nav .login{border-color:rgba(201,184,142,.42);color:#e0d3ae}
+:root[data-theme="dark"] .secondary{color:#aaa99f;border-color:rgba(201,184,142,.4)}
+:root[data-theme="dark"] .primary{box-shadow:0 10px 30px rgba(0,0,0,.22)}
+:root[data-theme="dark"] .signature{color:#aaa99f}
+:root[data-theme="dark"] .corner-note{color:rgba(201,184,142,.45)}
+:root[data-theme="dark"] .theme-toggle{color:#e0d3ae;border-color:rgba(201,184,142,.38);background:rgba(201,184,142,.06)}
+:root[data-theme="dark"] .theme-toggle:hover{background:rgba(201,184,142,.14)}
+
 *{box-sizing:border-box}
 html,body{width:100%;min-height:100%;margin:0}
-body{font-family:Arial,"Noto Sans Arabic",Tahoma,sans-serif;background:var(--ivory);color:var(--ink);-webkit-font-smoothing:antialiased}
+body{font-family:Arial,"Noto Sans Arabic",Tahoma,sans-serif;background:var(--ivory);color:var(--ink);-webkit-font-smoothing:antialiased;transition:background .35s ease,color .35s ease}
 a{color:inherit;text-decoration:none}
-.page{position:relative;min-height:100svh;overflow:hidden;isolation:isolate;background:linear-gradient(115deg,#e7e6e1 0%,#f5f4ef 46%,#e9e8e3 100%)}
+.page{position:relative;min-height:100svh;overflow:hidden;isolation:isolate;background:var(--page-bg);transition:background .4s ease}
 .architecture{position:absolute;inset:0;z-index:-2;width:100%;height:100%;min-height:700px}
 .architecture svg{width:100%;height:100%;display:block}
-.page:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(270deg,rgba(245,244,239,.97) 0%,rgba(245,244,239,.88) 22%,rgba(245,244,239,.28) 49%,rgba(245,244,239,0) 76%),linear-gradient(0deg,rgba(233,232,227,.45),transparent 28%)}
+.page:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(270deg,var(--veil-strong) 0%,var(--veil-mid) 22%,var(--veil-soft) 49%,rgba(245,244,239,0) 76%),linear-gradient(0deg,rgba(233,232,227,.45),transparent 28%)}
 .header{height:92px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(24px,7vw,112px);position:relative;z-index:2;border-bottom:1px solid rgba(57,57,52,.09)}
 .brand{font:32px Georgia,"Times New Roman",serif;letter-spacing:-.04em;direction:ltr;color:#282925}
 .brand span{color:var(--gold)}
-.nav{display:flex;align-items:center;gap:34px;font-size:12px;color:#64655f}
+.nav{display:flex;align-items:center;gap:34px;font-size:12px;color:var(--nav)}
 .nav a{transition:color .25s}
-.nav a:hover{color:#a1845b}
+.nav a:hover{color:var(--gold)}
+.theme-toggle{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(43,44,39,.2);border-radius:50%;background:rgba(255,255,255,.28);color:#806b4c;font-size:19px;line-height:1;cursor:pointer;transition:background .25s,border-color .25s,color .25s}
+.theme-toggle:hover{background:rgba(185,155,112,.12);border-color:var(--gold)}
 .nav .login{border:1px solid rgba(43,44,39,.25);padding:11px 19px;border-radius:999px;color:#363731}
 .hero{width:min(1240px,86vw);min-height:calc(100svh - 92px);margin:auto;display:flex;align-items:center;position:relative;padding:50px 0 100px}
-.copy{width:min(510px,48%);margin-right:auto;position:relative;z-index:1;padding-top:15px}
+.copy{width:min(510px,48%);margin-right:0;margin-left:auto;position:relative;z-index:1;padding-top:15px;text-align:right}
 .eyebrow{display:flex;align-items:center;gap:12px;color:#a1845b;font-size:10px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:25px}
 .eyebrow:before{content:"";width:34px;height:1px;background:#b99b70}
 h1{font:400 clamp(46px,6.4vw,82px)/1.15 Georgia,"Times New Roman",serif;letter-spacing:-.045em;margin:0;color:#292a28}
 .description{font-size:14px;line-height:2.05;color:#74756f;max-width:420px;margin:24px 0 0}
 .actions{display:flex;align-items:center;gap:22px;margin-top:34px}
-.primary{display:inline-flex;align-items:center;gap:30px;padding:15px 21px;background:#292a28;color:#f5f4ef;border:1px solid #292a28;border-radius:2px;font-size:12px;transition:background .25s,transform .25s}
-.primary:hover{background:#454640;transform:translateY(-2px)}
+.primary{display:inline-flex;align-items:center;gap:30px;padding:15px 21px;background:var(--button-bg);color:var(--button-text);border:1px solid var(--button-bg);border-radius:2px;font-size:12px;transition:background .25s,transform .25s}
+.primary:hover{filter:brightness(1.08);transform:translateY(-2px)}
 .primary b{font:16px Georgia,serif;font-weight:400}
 .secondary{font-size:11px;color:#6d6e67;border-bottom:1px solid rgba(109,110,103,.45);padding:0 0 5px}
 .signature{position:absolute;bottom:34px;right:0;display:flex;align-items:center;gap:12px;color:#8b8b83;font:9px/1.6 Arial,sans-serif;letter-spacing:.13em}
@@ -47,7 +61,7 @@ h1{font:400 clamp(46px,6.4vw,82px)/1.15 Georgia,"Times New Roman",serif;letter-s
  .nav a:not(.login){display:none}
  .nav .login{padding:9px 14px}
  .hero{width:auto;min-height:calc(100svh - 76px);padding:0 27px 100px;align-items:flex-end}
- .copy{width:100%;margin:0;padding:0 0 8vh}
+ .copy{width:100%;margin:0;padding:0 0 8vh;text-align:right}
  .eyebrow{font-size:9px;margin-bottom:18px}
  h1{font-size:clamp(45px,13vw,65px);line-height:1.12}
  .description{font-size:13px;max-width:340px;margin-top:17px}
@@ -100,6 +114,7 @@ h1{font:400 clamp(46px,6.4vw,82px)/1.15 Georgia,"Times New Roman",serif;letter-s
 <a href="/" target="_top">الرئيسية</a>
 <a href="/shop" target="_top">المتجر</a>
 <a href="/about" target="_top">عن Flower</a>
+<button class="theme-toggle" id="theme-toggle" type="button" aria-label="التبديل إلى الوضع الداكن" title="الوضع الداكن"><span aria-hidden="true">☾</span></button>
 <a class="login" href="/login" target="_top">تسجيل الدخول</a>
 </nav>
 </header>
@@ -117,5 +132,27 @@ h1{font:400 clamp(46px,6.4vw,82px)/1.15 Georgia,"Times New Roman",serif;letter-s
 <div class="corner-note">DESIGNED FOR CONNECTION</div>
 </section>
 </main>
+<script>
+(() => {
+  const root = document.documentElement;
+  const button = document.getElementById("theme-toggle");
+  const cookieTheme = document.cookie.split("; ").find((item) => item.startsWith("flower-theme="))?.split("=")[1];
+  let theme = cookieTheme === "dark" ? "dark" : "light";
+
+  function applyTheme(next) {
+    theme = next;
+    root.dataset.theme = theme;
+    document.cookie = "flower-theme=" + theme + "; Path=/; Max-Age=31536000; SameSite=Lax";
+    const dark = theme === "dark";
+    button.innerHTML = dark ? '<span aria-hidden="true">☀</span>' : '<span aria-hidden="true">☾</span>';
+    button.setAttribute("aria-label", dark ? "التبديل إلى الوضع الفاتح" : "التبديل إلى الوضع الداكن");
+    button.title = dark ? "الوضع الفاتح" : "الوضع الداكن";
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#0b0d0c" : "#efeee9");
+  }
+
+  applyTheme(theme);
+  button.addEventListener("click", () => applyTheme(theme === "light" ? "dark" : "light"));
+})();
+</script>
 </body>
 </html>
