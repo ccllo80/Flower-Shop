@@ -36,7 +36,7 @@ export function CategoryStorefront({
 
   return (
     <main className={`site-shell category-page category-${safeTheme(category.theme_key)} min-h-screen`}>
-      <section className="mx-auto max-w-6xl px-6 pb-28 pt-44 md:px-12">
+      <section className="content-section mx-auto max-w-6xl px-6 pb-28 pt-44 md:px-12">
         <Link href="/shop" className="mb-12 inline-block text-xs tracking-[0.16em] text-[#aaa99f] transition-colors hover:text-[#c9b88e]">← {t("backToShop")}</Link>
         <p className="eyebrow">{t("shopEyebrow")}</p>
         <h1 className="mt-5 font-serif text-5xl font-normal text-[#f1efe9] md:text-7xl">{category.name}</h1>
