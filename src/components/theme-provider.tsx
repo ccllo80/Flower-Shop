@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useMemo, useState } from "react";
+import { createContext, useContext, useState } from "react";
 
 export type Theme = "light" | "dark";
 
@@ -27,8 +27,7 @@ export function ThemeProvider({
     document.cookie = `flower-theme=${next}; Path=/; Max-Age=31536000; SameSite=Lax`;
   }
 
-  const value = useMemo(() => ({ theme, toggleTheme }), [theme]);
-  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
+  return <ThemeContext.Provider value={{ theme, toggleTheme }}>{children}</ThemeContext.Provider>;
 }
 
 export function useTheme() {
