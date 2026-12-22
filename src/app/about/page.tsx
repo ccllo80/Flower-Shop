@@ -10,7 +10,7 @@ export default function AboutPage() {
   return (
     <main className="site-shell flex min-h-screen flex-col">
       <SiteHeader />
-      <section className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-6 pb-28 pt-44 md:px-12">
+      <section className="content-section relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-6 pb-28 pt-44 md:px-12">
         <div aria-hidden="true" className="hero-glow pointer-events-none absolute left-1/2 top-1/2 h-[520px] w-full -translate-x-1/2 -translate-y-1/2" />
         <ScrollReveal className="relative max-w-3xl">
           <p className="eyebrow">{t("aboutEyebrow")}</p>
