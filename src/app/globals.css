@@ -426,6 +426,7 @@ button, a { transition-timing-function: cubic-bezier(.2,.7,.2,1); }
 :root[data-theme="light"] [class*="text-[#f1efe9]"],
 :root[data-theme="light"] [class*="text-[#e9e6dc]"],
 :root[data-theme="light"] [class*="text-[#e6e4dc]"] { color: #292820 !important; }
+:root[data-theme="light"] [class*="text-[#c9b88e]"] { color: #80683e !important; }
 :root[data-theme="light"] [class*="text-[#b8b5aa]"],
 :root[data-theme="light"] [class*="text-[#aaa99f]"],
 :root[data-theme="light"] [class*="text-[#96958b]"],
