@@ -18,7 +18,7 @@ export function ShopContent({ categories }: { categories: Category[] }) {
 
   return (
     <main className="site-shell flex min-h-screen flex-col">
-      <section className="mx-auto w-full max-w-6xl flex-1 px-6 pb-28 pt-44 md:px-12">
+      <section className="content-section mx-auto w-full max-w-6xl flex-1 px-6 pb-28 pt-44 md:px-12">
         <ScrollReveal><p className="eyebrow">{t("shopEyebrow")}</p></ScrollReveal>
         <ScrollReveal delay={120}><h1 className="mt-5 font-serif text-5xl font-normal text-[#f1efe9] md:text-7xl">{t("shopTitle")}</h1></ScrollReveal>
         <ScrollReveal delay={220}><p className="mt-6 max-w-2xl text-sm leading-8 text-[#aaa99f]">{t("shopDescription")}</p></ScrollReveal>
