@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLocale } from "./locale-provider";
+import { useTheme } from "./theme-provider";
 
 export function SiteHeader({ minimal = false }: { minimal?: boolean }) {
   const { locale, setLocale, t } = useLocale();
+  const { theme, toggleTheme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -47,6 +49,15 @@ export function SiteHeader({ minimal = false }: { minimal?: boolean }) {
         </div>}
 
         <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="theme-toggle rounded-full p-2 transition-colors"
+            aria-label={theme === "light" ? "Switch to dark theme" : "Switch to light theme"}
+            title={theme === "light" ? "Dark theme" : "Light theme"}
+          >
+            {theme === "light" ? <Moon size={17} /> : <Sun size={17} />}
+          </button>
           <button
             className="nav-link rounded-sm px-2 py-2 text-[0.68rem]"
             type="button"
