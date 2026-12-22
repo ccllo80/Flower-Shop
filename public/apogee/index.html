@@ -20,6 +20,11 @@
 :root[data-theme="dark"] body{background:#0b0d0c;color:var(--ink)}
 :root[data-theme="dark"] .architecture svg{filter:brightness(.27) saturate(.58) contrast(1.08)}
 :root[data-theme="dark"] .page:after{background:linear-gradient(270deg,var(--veil-strong) 0%,var(--veil-mid) 22%,var(--veil-soft) 49%,rgba(11,13,12,0) 76%),linear-gradient(0deg,rgba(11,13,12,.45),transparent 28%)}
+:root[data-theme="dark"] .brand{color:#f1efe9}
+:root[data-theme="dark"] h1{color:#f1efe9}
+:root[data-theme="dark"] .eyebrow{color:#c9b88e}
+:root[data-theme="dark"] .eyebrow:before{background:#c9b88e}
+:root[data-theme="dark"] .description{color:#aaa99f}
 :root[data-theme="dark"] .nav .login{border-color:rgba(201,184,142,.42);color:#e0d3ae}
 :root[data-theme="dark"] .secondary{color:#aaa99f;border-color:rgba(201,184,142,.4)}
 :root[data-theme="dark"] .primary{box-shadow:0 10px 30px rgba(0,0,0,.22)}
@@ -77,6 +82,7 @@ h1{font:400 clamp(46px,6.4vw,82px)/1.15 Georgia,"Times New Roman",serif;letter-s
  .primary{padding:14px 17px;gap:22px}
  .signature{bottom:25px;right:27px}
  .corner-note{bottom:25px;left:27px;font-size:8px}
+ :root[data-theme="dark"] .page:after{background:linear-gradient(0deg,rgba(11,13,12,.98) 0%,rgba(11,13,12,.91) 38%,rgba(11,13,12,.3) 72%,rgba(11,13,12,.08) 100%)}
 }
 @media(prefers-reduced-motion:no-preference){
  .copy{animation:reveal .9s cubic-bezier(.2,.7,.2,1) both}
