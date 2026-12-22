@@ -340,7 +340,7 @@ export function AdminWorkspace() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl">
+    <div className="content-section mx-auto max-w-6xl">
       <p className="eyebrow">{text.eyebrow}</p>
       <h1 className="mt-5 font-serif text-5xl text-[#f1efe9] md:text-7xl">{text.title}</h1>
       <p className="mt-6 max-w-2xl text-sm leading-8 text-[#aaa99f]">
