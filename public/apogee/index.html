@@ -6,6 +6,14 @@
 <meta name="theme-color" content="#efeee9">
 <meta name="description" content="Flower — مجتمع متنوع يجمع الأشخاص حول اهتماماتهم وتجاربهم.">
 <title>Flower — مساحة تجمع اهتماماتك</title>
+<script>
+  try {
+    const saved = document.cookie.split("; ").find((item) => item.startsWith("flower-theme="))?.split("=")[1];
+    document.documentElement.dataset.theme = saved === "dark" ? "dark" : "light";
+  } catch {
+    document.documentElement.dataset.theme = "light";
+  }
+</script>
 <style>
 :root{color-scheme:light;--ink:#292a28;--muted:#777873;--ivory:#f1f0eb;--gold:#b99b70;--page-bg:linear-gradient(115deg,#e7e6e1 0%,#f5f4ef 46%,#e9e8e3 100%);--veil-strong:rgba(245,244,239,.97);--veil-mid:rgba(245,244,239,.88);--veil-soft:rgba(245,244,239,.28);--header-line:rgba(57,57,52,.09);--nav:#64655f;--button-bg:#292a28;--button-text:#f5f4ef}
 :root[data-theme="dark"]{color-scheme:dark;--ink:#f1efe9;--muted:#aaa99f;--ivory:#0b0d0c;--gold:#c9b88e;--page-bg:linear-gradient(115deg,#090b0a 0%,#111412 48%,#0b0d0c 100%);--veil-strong:rgba(11,13,12,.97);--veil-mid:rgba(11,13,12,.88);--veil-soft:rgba(11,13,12,.28);--header-line:rgba(201,184,142,.12);--nav:#b7b6ad;--button-bg:#c9b88e;--button-text:#101211}
