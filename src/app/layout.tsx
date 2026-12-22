@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { LocaleProvider, type Locale } from "@/components/locale-provider";
+import { ThemeProvider, type Theme } from "@/components/theme-provider";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -15,11 +16,15 @@ export default async function RootLayout({
   const cookieStore = await cookies();
   const savedLocale = cookieStore.get("flower-locale")?.value;
   const initialLocale: Locale = savedLocale === "ar" ? "ar" : "en";
+  const savedTheme = cookieStore.get("flower-theme")?.value;
+  const initialTheme: Theme = savedTheme === "dark" ? "dark" : "light";
 
   return (
-    <html lang={initialLocale} dir={initialLocale === "ar" ? "rtl" : "ltr"}>
+    <html lang={initialLocale} dir={initialLocale === "ar" ? "rtl" : "ltr"} data-theme={initialTheme}>
       <body>
-        <LocaleProvider initialLocale={initialLocale}>{children}</LocaleProvider>
+        <ThemeProvider initialTheme={initialTheme}>
+          <LocaleProvider initialLocale={initialLocale}>{children}</LocaleProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
