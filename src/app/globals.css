@@ -447,3 +447,100 @@ button, a { transition-timing-function: cubic-bezier(.2,.7,.2,1); }
   [dir="rtl"] .content-section .rank-details ul { padding-right: 0; }
   [dir="rtl"] .content-section .category-card { text-align: right; }
 }
+
+
+/* Unified floating glass controls */
+:root {
+  --glass-button-bg: rgba(255, 255, 255, .055);
+  --glass-button-border: rgba(225, 215, 188, .24);
+  --glass-button-text: #eee7d5;
+  --glass-button-shadow: 0 8px 24px rgba(0, 0, 0, .18), inset 0 1px 0 rgba(255, 255, 255, .12);
+}
+
+:root[data-theme="light"] {
+  --glass-button-bg: rgba(255, 255, 255, .58);
+  --glass-button-border: rgba(112, 94, 62, .22);
+  --glass-button-text: #5d4928;
+  --glass-button-shadow: 0 7px 22px rgba(55, 48, 34, .09), inset 0 1px 0 rgba(255, 255, 255, .82);
+}
+
+button,
+a.gold-outline,
+a.hero-cta,
+a[role="button"],
+button.gold-outline,
+button.hero-cta,
+.theme-toggle {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--glass-button-border);
+  border-radius: 999px;
+  color: var(--glass-button-text);
+  background: var(--glass-button-bg);
+  box-shadow: var(--glass-button-shadow);
+  -webkit-backdrop-filter: blur(8px) saturate(125%);
+  backdrop-filter: blur(8px) saturate(125%);
+  transition:
+    transform 180ms cubic-bezier(.2,.7,.2,1),
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    color 180ms ease;
+}
+
+button:not(:disabled):hover,
+a.gold-outline:hover,
+a.hero-cta:hover,
+a[role="button"]:hover,
+button.gold-outline:hover,
+button.hero-cta:hover,
+.theme-toggle:hover {
+  transform: translateY(-2px);
+  border-color: rgba(220, 202, 158, .62);
+  background: rgba(201, 184, 142, .13);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .2), inset 0 1px 0 rgba(255, 255, 255, .2);
+}
+
+button:not(:disabled):active,
+a.gold-outline:active,
+a.hero-cta:active,
+a[role="button"]:active,
+button.gold-outline:active,
+button.hero-cta:active,
+.theme-toggle:active {
+  transform: translateY(0) scale(.975);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .16), inset 0 2px 5px rgba(0, 0, 0, .12);
+}
+
+button:focus-visible,
+a.gold-outline:focus-visible,
+a.hero-cta:focus-visible,
+a[role="button"]:focus-visible,
+.theme-toggle:focus-visible {
+  outline: 2px solid rgba(201, 184, 142, .85);
+  outline-offset: 3px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: .48;
+  transform: none;
+  box-shadow: none;
+}
+
+:root[data-theme="light"] button:not(:disabled):hover,
+:root[data-theme="light"] a.gold-outline:hover,
+:root[data-theme="light"] a.hero-cta:hover,
+:root[data-theme="light"] a[role="button"]:hover,
+:root[data-theme="light"] .theme-toggle:hover {
+  color: #4f3d20;
+  border-color: rgba(128, 104, 62, .48);
+  background: rgba(255, 255, 255, .82);
+  box-shadow: 0 11px 25px rgba(55, 48, 34, .12), inset 0 1px 0 #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button, a.gold-outline, a.hero-cta, a[role="button"], .theme-toggle {
+    transition: none;
+  }
+}
