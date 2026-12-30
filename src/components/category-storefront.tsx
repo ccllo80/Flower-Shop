@@ -1,5 +1,6 @@
 "use client";
 
+import { LineFlower } from "./line-flower";
 import { useState } from "react";
 import Link from "next/link";
 import { ChevronDown, ChevronUp } from "lucide-react";
@@ -36,8 +37,9 @@ export function CategoryStorefront({
 
   return (
     <main className={`site-shell category-page category-${safeTheme(category.theme_key)} min-h-screen`}>
-      <section className="content-section mx-auto max-w-6xl px-6 pb-28 pt-44 md:px-12">
+      <section className="content-section mx-auto max-w-6xl px-6 pb-28 pt-28 md:px-12">
         <Link href="/shop" className="mb-12 inline-block text-xs tracking-[0.16em] text-[#aaa99f] transition-colors hover:text-[#c9b88e]">← {t("backToShop")}</Link>
+        <LineFlower className="page-flower" />
         <p className="eyebrow">{t("shopEyebrow")}</p>
         <h1 className="mt-5 font-serif text-5xl font-normal text-[#f1efe9] md:text-7xl">{category.name}</h1>
         {category.description && <p className="mt-6 max-w-2xl text-sm leading-8 text-[#aaa99f]">{category.description}</p>}
@@ -47,12 +49,12 @@ export function CategoryStorefront({
             {ranks.map((rank, index) => {
               const expanded = expandedId === rank.id;
               return (
-                <article key={rank.id} className={`rank-card overflow-hidden border transition-colors duration-300 ${expanded ? "border-[#c9b88e]/40 bg-[#1b1d1a]" : "border-white/[0.08] bg-[#151716]/80 hover:border-[#aaa18d]/50"}`}>
+                <article key={rank.id} data-expanded={expanded} className="rank-card overflow-hidden transition-colors duration-300">
                   <button
                     type="button"
                     aria-expanded={expanded}
                     onClick={() => setExpandedId(expanded ? null : rank.id)}
-                    className="flex w-full items-center gap-4 px-5 py-5 text-left md:gap-6 md:px-8 md:py-6"
+                    className="flex w-full items-center gap-4 px-5 py-5 text-start md:gap-6 md:px-8 md:py-6"
                   >
                     <span className="text-[0.62rem] tracking-[0.18em] text-[#929188]">{String(index + 1).padStart(2, "0")}</span>
                     {rank.iconUrl ? (
@@ -69,7 +71,7 @@ export function CategoryStorefront({
                       <span className="block truncate font-serif text-xl text-[#f1efe9] md:text-2xl">{rank.name}</span>
                       {rank.short_description && <span className="mt-1 block truncate text-xs text-[#96958b]">{rank.short_description}</span>}
                     </span>
-                    <span className="shrink-0 text-right">
+                    <span className="shrink-0 text-end">
                       <span className="block text-sm text-[#c9b88e]">{formatPrice(rank.price_amount, rank.currency_code, locale)}</span>
                       <span className="mt-1 block text-[0.58rem] tracking-[0.15em] text-[#929188] uppercase">{expanded ? t("closeDetails") : t("showDetails")}</span>
                     </span>
@@ -98,7 +100,7 @@ export function CategoryStorefront({
                         )}
                       </div>
                       {ticketUrl ? (
-                        <a href={ticketUrl} target="_blank" rel="noreferrer" className="gold-outline mt-8 inline-flex items-center justify-center px-7 py-3 text-[0.65rem] tracking-[0.18em] uppercase">
+                        <a href={ticketUrl} target="_blank" rel="noreferrer" className="btn-primary mt-8 px-8 py-3.5 text-sm">
                           {t("requestDiscord")}
                         </a>
                       ) : (
@@ -111,7 +113,7 @@ export function CategoryStorefront({
             })}
           </div>
         ) : (
-          <div className="mt-16 border border-dashed border-white/10 bg-[#151716]/60 px-6 py-16 text-center">
+          <div className="mt-16 glass px-6 py-16 text-center">
             <h2 className="font-serif text-2xl text-[#f1efe9]">{t("emptyTitle")}</h2>
             <p className="mx-auto mt-4 max-w-lg text-sm leading-7 text-[#9b9b92]">{t("categoryDescription")}</p>
           </div>

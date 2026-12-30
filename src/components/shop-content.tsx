@@ -1,5 +1,6 @@
 "use client";
 
+import { LineFlower } from "./line-flower";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { useLocale } from "@/components/locale-provider";
@@ -18,7 +19,8 @@ export function ShopContent({ categories }: { categories: Category[] }) {
 
   return (
     <main className="site-shell flex min-h-screen flex-col">
-      <section className="content-section mx-auto w-full max-w-6xl flex-1 px-6 pb-28 pt-44 md:px-12">
+      <section className="content-section mx-auto w-full max-w-6xl flex-1 px-6 pb-28 pt-28 md:px-12">
+        <LineFlower className="page-flower" />
         <ScrollReveal><p className="eyebrow">{t("shopEyebrow")}</p></ScrollReveal>
         <ScrollReveal delay={120}><h1 className="mt-5 font-serif text-5xl font-normal text-[#f1efe9] md:text-7xl">{t("shopTitle")}</h1></ScrollReveal>
         <ScrollReveal delay={220}><p className="mt-6 max-w-2xl text-sm leading-8 text-[#aaa99f]">{t("shopDescription")}</p></ScrollReveal>
@@ -30,7 +32,7 @@ export function ShopContent({ categories }: { categories: Category[] }) {
               <Link
                 href={`/shop/${category.slug}`}
                 aria-label={category.name}
-                className={`category-card group category-${safeTheme(category.theme_key)} relative flex min-h-[280px] flex-col justify-between overflow-hidden border border-white/[0.08] bg-[#151716] p-7 transition-all duration-500 hover:-translate-y-1 hover:border-[#c9b88e]/40 md:min-h-[320px] md:p-9`}
+                className={`category-card group category-${safeTheme(category.theme_key)} relative flex min-h-[280px] flex-col justify-between overflow-hidden p-7 transition-all duration-500 hover:-translate-y-1 md:min-h-[320px] md:p-9`}
               >
                 <div aria-hidden="true" className="category-art pointer-events-none absolute inset-0" />
                 <div className="relative z-10 flex items-start justify-between">
@@ -48,7 +50,7 @@ export function ShopContent({ categories }: { categories: Category[] }) {
             ))}
           </div>
         ) : (
-          <ScrollReveal><div className="relative mt-16 flex min-h-[300px] items-center justify-center overflow-hidden border border-[#c9b88e]/10 bg-[#151716]/70 px-6 text-center">
+          <ScrollReveal><div className="relative mt-16 flex min-h-[300px] items-center justify-center overflow-hidden glass px-6 text-center">
             <div aria-hidden="true" className="hero-glow absolute inset-0 opacity-50" />
             <div className="relative max-w-lg">
               <span className="mx-auto mb-6 block h-px w-20 bg-gradient-to-r from-transparent via-[#c9b88e]/60 to-transparent" />
