@@ -19,6 +19,7 @@ export function SiteFooter({ minimal = false }: { minimal?: boolean }) {
           <Link className="transition-colors hover:text-[#c9b88e]" href="/shop">{t("shop")}</Link>
           <Link className="transition-colors hover:text-[#c9b88e]" href="/about">{t("about")}</Link>
           <Link className="transition-colors hover:text-[#c9b88e]" href="/safety">Safety</Link>
+          <Link className="transition-colors hover:text-[#c9b88e]" href="/security">Security</Link>
           <Link className="transition-colors hover:text-[#c9b88e]" href="/terms">Terms</Link>
           <Link className="transition-colors hover:text-[#c9b88e]" href="/privacy">Privacy</Link>
           {process.env.NEXT_PUBLIC_DISCORD_INVITE_URL ? (
