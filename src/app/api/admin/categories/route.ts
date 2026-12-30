@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { getAdminClient } from "@/lib/admin-context";
 
-export async function GET() {
-  const supabase = await getAdminClient();
+export async function GET(request: Request) {
+  const supabase = await getAdminClient(request);
   if (!supabase) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
   const { data, error } = await supabase
@@ -16,7 +16,7 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  const supabase = await getAdminClient();
+  const supabase = await getAdminClient(request);
   if (!supabase) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
   const body = await request.json().catch(() => null);
@@ -26,7 +26,7 @@ export async function POST(request: Request) {
 
   const name = body.name.trim();
   const slug = body.slug.trim().toLowerCase();
-  if (!name || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+  if (!name || name.length > 100 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || slug.length > 100) {
     return NextResponse.json({ error: "Enter a valid name and URL slug." }, { status: 400 });
   }
 
@@ -34,12 +34,12 @@ export async function POST(request: Request) {
   const { data, error } = await supabase.from("categories").insert({
     name,
     slug,
-    description: typeof body.description === "string" ? body.description.trim() : "",
-    theme_key: typeof body.theme_key === "string" ? body.theme_key : "crimson",
+    description: typeof body.description === "string" ? body.description.trim().slice(0, 1000) : "",
+    theme_key: typeof body.theme_key === "string" ? body.theme_key.slice(0, 40) : "neutral",
     sort_order: Number.isInteger(body.sort_order) ? body.sort_order : count ?? 0,
     is_active: body.is_active !== false,
   }).select("*").single();
 
   if (error) return NextResponse.json({ error: "Unable to create category. The slug may already exist." }, { status: 400 });
-  return NextResponse.json({ category: data }, { status: 201 });
+  return NextResponse.json({ category: data }, { status: 201, headers: { "Cache-Control": "no-store" } });
 }
