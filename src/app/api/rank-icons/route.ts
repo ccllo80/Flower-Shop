@@ -2,11 +2,11 @@ import { NextResponse } from "next/server";
 import { getAdminClient } from "@/lib/admin-context";
 
 export async function GET(request: Request) {
-  const supabase = await getAdminClient();
+  const supabase = await getAdminClient(request);
   if (!supabase) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
   const path = new URL(request.url).searchParams.get("path");
-  if (!path || !/^ranks\/[a-zA-Z0-9-]+\.(?:png|jpg|webp)$/.test(path)) {
+  if (!path || path.length > 200 || !/^ranks\/[a-zA-Z0-9-]+\.(?:png|jpg|webp)$/.test(path)) {
     return NextResponse.json({ error: "Invalid image path." }, { status: 400 });
   }
 
