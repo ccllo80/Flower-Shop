@@ -1,13 +1,14 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { getDiscordProfile, getDiscordUserId, isFlowerAdmin } from "@/lib/auth";
+import { getDiscordUserId, isFlowerAdmin } from "@/lib/auth";
+import { getLiveDiscordProfile } from "@/lib/discord-profile";
 
 export async function GET() {
   const supabase = await createClient();
   const { data } = await supabase.auth.getUser();
   const user = data.user;
   const isDiscordUser = Boolean(user && getDiscordUserId(user));
-  const profile = isDiscordUser && user ? getDiscordProfile(user) : null;
+  const profile = isDiscordUser && user ? await getLiveDiscordProfile(user) : null;
 
   return NextResponse.json(
     {

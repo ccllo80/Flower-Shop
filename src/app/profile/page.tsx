@@ -5,7 +5,8 @@ import { DiscordAvatar } from "@/components/discord-avatar";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { createClient } from "@/lib/supabase/server";
-import { getDiscordProfile, getDiscordUserId } from "@/lib/auth";
+import { getDiscordUserId } from "@/lib/auth";
+import { getLiveDiscordProfile } from "@/lib/discord-profile";
 
 export const metadata = { robots: { index: false, follow: false } };
 
@@ -14,7 +15,7 @@ export default async function ProfilePage() {
   const { data } = await supabase.auth.getUser();
   if (!data.user || !getDiscordUserId(data.user)) redirect("/login?next=/profile");
 
-  const profile = getDiscordProfile(data.user);
+  const profile = await getLiveDiscordProfile(data.user);
   const cookieStore = await cookies();
   const isArabic = cookieStore.get("flower-locale")?.value === "ar";
 

@@ -31,7 +31,7 @@ Remaining Supabase/Auth setup:
 2. Add the Discord application's Client ID and Client Secret in Supabase. Supabase displays the provider callback URL; add that exact URL to the Discord application's OAuth2 redirect list.
 3. Add the deployed website's `/auth/callback` URL to Supabase's redirect URL allowlist.
 4. Configure the project URL and publishable key as public build-time variables.
-5. Configure the server-only Supabase secret key, the owner's Discord numeric user ID, and the Flower ticket URL as server-side secrets. Never expose the secret key or admin ID in client-side code.
+5. Configure the server-only Supabase secret key, the owner's Discord numeric user ID, the Flower ticket URL, and a Discord bot token (`DISCORD_BOT_TOKEN`, keeps profiles current) as server-side secrets. Never expose the secret key or admin ID in client-side code.
 
 Do not reuse the unrelated Lk Up project.
 
