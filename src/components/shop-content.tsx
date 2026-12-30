@@ -34,7 +34,7 @@ export function ShopContent({ categories }: { categories: Category[] }) {
               >
                 <div aria-hidden="true" className="category-art pointer-events-none absolute inset-0" />
                 <div className="relative z-10 flex items-start justify-between">
-                  <span className="category-index">0{index + 1}<span className="category-index-line" /></span>
+                  <span className="category-index">{String(index + 1).padStart(2, "0")}<span className="category-index-line" /></span>
                   <span className="category-arrow"><ArrowUpRight size={19} /></span>
                 </div>
                 <div className="relative z-10">

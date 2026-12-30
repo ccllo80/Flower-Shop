@@ -11,7 +11,7 @@ export function SiteFooter({ minimal = false }: { minimal?: boolean }) {
     <footer className="border-t border-white/[0.07] bg-[#090b0a]">
       <div className="mx-auto flex max-w-[1440px] flex-col gap-8 px-6 py-10 md:flex-row md:items-center md:justify-between md:px-12">
         <div>
-          <Link href="/" className="font-serif text-2xl tracking-[0.12em] text-[#c9b88e]">Flower</Link>
+          <Link href="/" dir="ltr" className="font-serif text-2xl tracking-[0.12em] text-[#c9b88e]">Flower</Link>
           <p className="mt-2 text-xs text-[#929188]">{t("tagline")}</p>
         </div>
         {!minimal && <div className="flex flex-wrap gap-x-7 gap-y-3 text-xs text-[#aaa99f]">

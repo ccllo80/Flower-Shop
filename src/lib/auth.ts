@@ -33,22 +33,16 @@ export function getDiscordProfile(user: User): DiscordProfile {
   const identity = user.identities?.find((item) => item.provider === "discord");
   const identityData = (identity?.identity_data ?? {}) as Record<string, unknown>;
   const metadata = user.user_metadata ?? {};
+  // Supabase's Discord provider stores the handle in full_name, "handle#0" in name,
+  // and the chosen display name in custom_claims.global_name.
+  const customClaims = (identityData.custom_claims ?? metadata.custom_claims ?? {}) as Record<string, unknown>;
   const username = firstText(
-    identityData.username,
-    identityData.user_name,
-    identityData.preferred_username,
-    metadata.user_name,
-    metadata.preferred_username,
-    metadata.username,
-  ) ?? "Discord user";
-  const displayName = firstText(
-    identityData.global_name,
     identityData.full_name,
-    identityData.name,
     metadata.full_name,
+    identityData.name,
     metadata.name,
-    metadata.global_name,
-  ) ?? username;
+  )?.replace(/#\d+$/, "") ?? "Discord user";
+  const displayName = firstText(customClaims.global_name) ?? username;
   const rawAvatar = firstText(
     identityData.avatar_url,
     identityData.picture,

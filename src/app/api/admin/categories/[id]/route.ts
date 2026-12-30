@@ -3,6 +3,8 @@ import { getAdminClient } from "@/lib/admin-context";
 
 type RouteContext = { params: Promise<{ id: string }> };
 
+const editableFields = new Set(["name", "slug", "description", "theme_key", "is_active", "sort_order"]);
+
 export async function PATCH(request: Request, context: RouteContext) {
   const supabase = await getAdminClient(request);
   if (!supabase) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
@@ -19,6 +21,8 @@ export async function PATCH(request: Request, context: RouteContext) {
   if (typeof body.is_active === "boolean") updates.is_active = body.is_active;
   if (Number.isInteger(body.sort_order)) updates.sort_order = body.sort_order;
 
+  const rejected = Object.keys(body).filter((key) => editableFields.has(key) && !(key in updates));
+  if (rejected.length > 0) return NextResponse.json({ error: `Invalid value for: ${rejected.join(", ")}.` }, { status: 400 });
   if (Object.keys(updates).length === 0) return NextResponse.json({ error: "No valid changes were provided." }, { status: 400 });
 
   const { data, error } = await supabase.from("categories").update(updates).eq("id", id).select("*").single();

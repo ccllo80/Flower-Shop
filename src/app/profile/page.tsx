@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
 import Link from "next/link";
-import { UserRound } from "lucide-react";
+import { DiscordAvatar } from "@/components/discord-avatar";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { createClient } from "@/lib/supabase/server";
@@ -28,23 +28,19 @@ export default async function ProfilePage() {
         </h1>
         <div className="profile-panel mt-12 w-full max-w-3xl overflow-hidden border px-7 py-10 text-center md:px-14 md:py-14">
           <div className="profile-portrait mx-auto">
-            {profile.avatarUrl ? (
-              <img src={profile.avatarUrl} alt={profile.displayName} referrerPolicy="no-referrer" />
-            ) : (
-              <UserRound size={72} strokeWidth={1.1} aria-hidden="true" />
-            )}
+            <DiscordAvatar src={profile.avatarUrl} alt={profile.displayName} size={56} />
           </div>
           <h2 className="mt-8 font-serif text-3xl text-[#f1efe9] md:text-4xl">{profile.displayName}</h2>
-          <p className="mt-3 text-sm tracking-[.08em] text-[#aaa99f]">@{profile.username}</p>
+          <p className="mt-3 text-sm tracking-[.08em] text-[#aaa99f]"><bdi dir="ltr">@{profile.username}</bdi></p>
           <div className="fine-line mx-auto my-9 max-w-xs" />
           <div className="profile-meta mx-auto grid max-w-xl gap-4 text-start sm:grid-cols-2">
             <div className="profile-meta-item">
               <span>{isArabic ? "الاسم الظاهر" : "Display name"}</span>
-              <strong>{profile.displayName}</strong>
+              <strong><bdi>{profile.displayName}</bdi></strong>
             </div>
             <div className="profile-meta-item">
               <span>{isArabic ? "اسم المستخدم" : "Username"}</span>
-              <strong>@{profile.username}</strong>
+              <strong><bdi dir="ltr">@{profile.username}</bdi></strong>
             </div>
           </div>
           <Link href="/shop" className="gold-outline mt-10 inline-flex px-7 py-3 text-xs">{isArabic ? "العودة إلى المتجر" : "Back to shop"}</Link>

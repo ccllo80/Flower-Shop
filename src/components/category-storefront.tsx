@@ -54,7 +54,7 @@ export function CategoryStorefront({
                     onClick={() => setExpandedId(expanded ? null : rank.id)}
                     className="flex w-full items-center gap-4 px-5 py-5 text-left md:gap-6 md:px-8 md:py-6"
                   >
-                    <span className="text-[0.62rem] tracking-[0.18em] text-[#929188]">0{index + 1}</span>
+                    <span className="text-[0.62rem] tracking-[0.18em] text-[#929188]">{String(index + 1).padStart(2, "0")}</span>
                     {rank.iconUrl ? (
                       <span
                         role="img"
