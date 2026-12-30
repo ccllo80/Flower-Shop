@@ -1,16 +1,17 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { isFlowerAdmin } from "@/lib/auth";
+import { getDiscordUserId, isFlowerAdmin } from "@/lib/auth";
 
 export async function updateSession(request: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   const pathname = request.nextUrl.pathname;
   const isAdminRoute = pathname === "/admin" || pathname.startsWith("/admin/");
+  const isShopRoute = pathname === "/shop" || pathname.startsWith("/shop/");
+  const requiresDiscord = isAdminRoute || isShopRoute;
 
   if (!url || !key) {
-    if (!isAdminRoute) return NextResponse.next({ request });
-
+    if (!requiresDiscord) return NextResponse.next({ request });
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = "/login";
     loginUrl.searchParams.set("next", pathname + request.nextUrl.search);
@@ -39,7 +40,24 @@ export async function updateSession(request: NextRequest) {
   const { data } = await supabase.auth.getClaims();
   const claims = data?.claims;
 
-  if (!claims && isAdminRoute) {
+  if (requiresDiscord && claims) {
+    const { data: userData } = await supabase.auth.getUser();
+    if (!userData.user || !getDiscordUserId(userData.user)) {
+      const loginUrl = request.nextUrl.clone();
+      loginUrl.pathname = "/login";
+      loginUrl.searchParams.set("next", pathname + request.nextUrl.search);
+      return NextResponse.redirect(loginUrl);
+    }
+
+    if (isAdminRoute && !isFlowerAdmin(userData.user)) {
+      const shopUrl = request.nextUrl.clone();
+      shopUrl.pathname = "/shop";
+      shopUrl.search = "";
+      return NextResponse.redirect(shopUrl);
+    }
+  }
+
+  if (requiresDiscord && !claims) {
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = "/login";
     loginUrl.searchParams.set("next", pathname + request.nextUrl.search);
@@ -47,15 +65,8 @@ export async function updateSession(request: NextRequest) {
   }
 
   if (claims && pathname === "/login") {
-    const shopUrl = request.nextUrl.clone();
-    shopUrl.pathname = "/shop";
-    shopUrl.search = "";
-    return NextResponse.redirect(shopUrl);
-  }
-
-  if (claims && pathname.startsWith("/admin")) {
     const { data: userData } = await supabase.auth.getUser();
-    if (!userData.user || !isFlowerAdmin(userData.user)) {
+    if (userData.user && getDiscordUserId(userData.user)) {
       const shopUrl = request.nextUrl.clone();
       shopUrl.pathname = "/shop";
       shopUrl.search = "";

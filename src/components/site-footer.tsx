@@ -18,8 +18,12 @@ export function SiteFooter({ minimal = false }: { minimal?: boolean }) {
           <Link className="transition-colors hover:text-[#c9b88e]" href="/">{t("home")}</Link>
           <Link className="transition-colors hover:text-[#c9b88e]" href="/shop">{t("shop")}</Link>
           <Link className="transition-colors hover:text-[#c9b88e]" href="/about">{t("about")}</Link>
+          <Link className="transition-colors hover:text-[#c9b88e]" href="/safety">Safety</Link>
+          <Link className="transition-colors hover:text-[#c9b88e]" href="/security">Security</Link>
+          <Link className="transition-colors hover:text-[#c9b88e]" href="/terms">Terms</Link>
+          <Link className="transition-colors hover:text-[#c9b88e]" href="/privacy">Privacy</Link>
           {process.env.NEXT_PUBLIC_DISCORD_INVITE_URL ? (
-            <a className="transition-colors hover:text-[#c9b88e]" href={process.env.NEXT_PUBLIC_DISCORD_INVITE_URL} target="_blank" rel="noreferrer" aria-label={t("discord")}>{t("discord")}</a>
+            <a className="transition-colors hover:text-[#c9b88e]" href={process.env.NEXT_PUBLIC_DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer" aria-label={t("discord")}>{t("discord")}</a>
           ) : (
             <span className="text-[#77786f]" aria-disabled="true">{t("discord")}</span>
           )}
