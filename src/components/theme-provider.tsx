@@ -24,7 +24,7 @@ export function ThemeProvider({
     const next = theme === "light" ? "dark" : "light";
     setTheme(next);
     document.documentElement.dataset.theme = next;
-    document.cookie = `flower-theme=${next}; Path=/; Max-Age=31536000; SameSite=Lax`;
+    document.cookie = `flower-theme=${next}; Path=/; Max-Age=31536000; SameSite=Lax; Secure`;
   }
 
   return <ThemeContext.Provider value={{ theme, toggleTheme }}>{children}</ThemeContext.Provider>;
