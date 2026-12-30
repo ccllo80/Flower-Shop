@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Menu, Moon, Sun, X } from "lucide-react";
+import { Menu, Moon, Sun, UserRound, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLocale } from "./locale-provider";
 import { useTheme } from "./theme-provider";
@@ -12,19 +12,25 @@ export function SiteHeader({ minimal = false }: { minimal?: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [profile, setProfile] = useState<{ displayName: string | null; username: string | null; avatarUrl: string | null }>({ displayName: null, username: null, avatarUrl: null });
 
   useEffect(() => {
     let active = true;
     fetch("/api/auth/me", { cache: "no-store" })
-      .then((response) => response.ok ? response.json() as Promise<{ isAdmin?: boolean; isAuthenticated?: boolean }> : { isAdmin: false, isAuthenticated: false })
+      .then((response) => response.ok ? response.json() as Promise<{ isAdmin?: boolean; isAuthenticated?: boolean; displayName?: string | null; username?: string | null; avatarUrl?: string | null }> : { isAdmin: false, isAuthenticated: false })
       .then((result) => {
         if (active) {
           setIsAdmin(result.isAdmin === true);
           setIsAuthenticated(result.isAuthenticated === true);
+          setProfile({ displayName: result.displayName ?? null, username: result.username ?? null, avatarUrl: result.avatarUrl ?? null });
         }
       })
       .catch(() => {
-        if (active) setIsAdmin(false);
+        if (active) {
+          setIsAdmin(false);
+          setIsAuthenticated(false);
+          setProfile({ displayName: null, username: null, avatarUrl: null });
+        }
       });
 
     return () => { active = false; };
@@ -67,9 +73,18 @@ export function SiteHeader({ minimal = false }: { minimal?: boolean }) {
             {locale === "en" ? "AR" : "EN"}
           </button>
           {!minimal && (isAuthenticated ? (
-            <form action="/auth/signout" method="post">
-              <button className="gold-outline rounded-sm px-5 py-2.5 text-[0.68rem] tracking-[0.16em] uppercase">{t("logout")}</button>
-            </form>
+            <Link
+              href="/profile"
+              className="profile-avatar"
+              aria-label={t("profile")}
+              title={profile.displayName ?? t("profile")}
+            >
+              {profile.avatarUrl ? (
+                <img src={profile.avatarUrl} alt="" referrerPolicy="no-referrer" />
+              ) : (
+                <UserRound size={19} aria-hidden="true" />
+              )}
+            </Link>
           ) : (
             <Link href="/login" className="gold-outline rounded-sm px-5 py-2.5 text-[0.68rem] tracking-[0.2em] uppercase">{t("login")}</Link>
           ))}
@@ -94,7 +109,7 @@ export function SiteHeader({ minimal = false }: { minimal?: boolean }) {
               </Link>
             ))}
             {isAdmin && <Link className="nav-link py-1" href="/admin" onClick={() => setMenuOpen(false)}>{t("admin")}</Link>}
-            {isAuthenticated && <form action="/auth/signout" method="post"><button className="nav-link py-1">{t("logout")}</button></form>}
+            {isAuthenticated && <Link className="nav-link py-1" href="/profile" onClick={() => setMenuOpen(false)}>{t("profile")}</Link>}
             {!isAuthenticated && <Link className="nav-link py-1" href="/login" onClick={() => setMenuOpen(false)}>{t("login")}</Link>}
           </div>
         </div>
