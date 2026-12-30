@@ -6,7 +6,7 @@ export type Locale = "en" | "ar";
 
 const messages = {
   en: {
-    home: "Home", shop: "Shop", about: "About", login: "Login", logout: "Sign out", admin: "Admin", connecting: "Connecting…",
+    home: "Home", shop: "Shop", about: "About", login: "Login", logout: "Sign out", profile: "Profile", profileEyebrow: "YOUR FLOWER IDENTITY", profileTitle: "Your profile", displayName: "Display name", username: "Username", admin: "Admin", connecting: "Connecting…",
     tagline: "A community for every interest, and a place for everyone.",
     eyebrow: "One community, countless interests",
     heroDescription: "Flower is a diverse community that brings people and interests together. From conversations and games to entertainment, events, and shared experiences, there is always something new to discover.",
@@ -53,7 +53,7 @@ const messages = {
     backToShop: "Back to shop", rankDetails: "Rank details", perksPermissions: "Perks & permissions", closeDetails: "Close", showDetails: "Details", requestDiscord: "Request through Discord", ticketNotConfigured: "The Discord ticket destination will be added later.",
   },
   ar: {
-    home: "الرئيسية", shop: "المتجر", about: "عن Flower", login: "تسجيل الدخول", logout: "تسجيل الخروج", admin: "الإدارة", connecting: "جارٍ الاتصال...",
+    home: "الرئيسية", shop: "المتجر", about: "عن Flower", login: "تسجيل الدخول", logout: "تسجيل الخروج", profile: "الملف الشخصي", profileEyebrow: "هويتك في FLOWER", profileTitle: "ملفك الشخصي", displayName: "الاسم الظاهر", username: "اسم المستخدم", admin: "الإدارة", connecting: "جارٍ الاتصال...",
     tagline: "مجتمع يجمع الاهتمامات، ويتّسع للجميع.",
     eyebrow: "مجتمع واحد، واهتمامات لا تُحصى",
     heroDescription: "Flower مجتمع متنوع يجمع الأشخاص واهتماماتهم في مكان واحد؛ من النقاشات والألعاب إلى الترفيه والفعاليات والتجارب المشتركة. هنا ستجد دائماً ما يستحق اكتشافه، وأشخاصاً تشاركهم اهتماماتك.",
