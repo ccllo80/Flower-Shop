@@ -26,7 +26,11 @@ export function SiteHeader({ minimal = false }: { minimal?: boolean }) {
         }
       })
       .catch(() => {
-        if (active) setIsAdmin(false);
+        if (active) {
+          setIsAdmin(false);
+          setIsAuthenticated(false);
+          setProfile({ displayName: null, username: null, avatarUrl: null });
+        }
       });
 
     return () => { active = false; };
