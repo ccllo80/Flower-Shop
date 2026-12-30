@@ -1,0 +1,47 @@
+.page { position: relative; isolation: isolate; overflow: hidden; min-height: 100svh; padding-top: 76px; background: linear-gradient(115deg, #e7e6e1 0%, #f5f4ef 46%, #e9e8e3 100%); color: #292a28; }
+.architecture { position: absolute; inset: 0; z-index: -2; }
+.architecture svg { width: 100%; height: 100%; display: block; }
+.page::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(270deg, rgba(245,244,239,.97) 0%, rgba(245,244,239,.88) 22%, rgba(245,244,239,.28) 49%, transparent 76%); }
+.hero { width: min(1240px, 86vw); min-height: calc(100svh - 76px); margin: auto; display: flex; align-items: center; position: relative; padding: 50px 0 100px; }
+.copy { width: min(510px, 48%); margin-inline-end: auto; text-align: start; }
+:global([dir="ltr"]) .copy { margin-inline: 0 auto; }
+.eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 25px; color: #a1845b; font-size: 10px; letter-spacing: .2em; }
+.eyebrow::before { content: ""; width: 34px; height: 1px; background: #b99b70; }
+.copy h1 { margin: 0; font: 400 clamp(46px, 6.4vw, 82px)/1.15 Georgia, "Times New Roman", serif; letter-spacing: -.02em; }
+.description { max-width: 420px; margin: 24px 0 0; color: #74756f; font-size: 14px; line-height: 2.05; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 34px; }
+.primary { display: inline-flex; align-items: center; gap: 30px; padding: 15px 21px; border-radius: 2px; background: #292a28; color: #f5f4ef; font-size: 12px; transition: transform .25s, filter .25s; }
+.primary:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.primary b { font: 400 16px Georgia, serif; }
+.secondary { padding-bottom: 5px; border-bottom: 1px solid rgba(109,110,103,.45); color: #6d6e67; font-size: 11px; }
+.signature { position: absolute; bottom: 34px; inset-inline-start: 0; display: flex; align-items: center; gap: 12px; color: #8b8b83; font-size: 9px; letter-spacing: .05em; }
+:global([dir="ltr"]) .cornerNote { left: auto; right: 0; }
+.signature::before { content: ""; width: 25px; height: 1px; background: #b99b70; }
+.cornerNote { position: absolute; bottom: 35px; left: 0; direction: ltr; color: rgba(58,59,54,.45); font-size: 9px; letter-spacing: .16em; }
+
+:global(:root[data-theme="dark"]) .page { background: linear-gradient(115deg, #090b0a 0%, #111412 48%, #0b0d0c 100%); color: #f1efe9; }
+:global(:root[data-theme="dark"]) .architecture svg { filter: brightness(.27) saturate(.58) contrast(1.08); }
+:global(:root[data-theme="dark"]) .page::after { background: linear-gradient(270deg, rgba(11,13,12,.97) 0%, rgba(11,13,12,.88) 22%, rgba(11,13,12,.28) 49%, transparent 76%); }
+:global(:root[data-theme="dark"]) .eyebrow { color: #c9b88e; }
+:global(:root[data-theme="dark"]) .description, :global(:root[data-theme="dark"]) .secondary, :global(:root[data-theme="dark"]) .signature { color: #aaa99f; }
+:global(:root[data-theme="dark"]) .primary { background: #c9b88e; color: #101211; }
+:global(:root[data-theme="dark"]) .cornerNote { color: rgba(201,184,142,.45); }
+
+@media (max-width: 760px) {
+  .architecture { width: 150%; left: -28%; right: auto; opacity: .88; }
+  .page::after, :global(:root[data-theme="dark"]) .page::after { background: linear-gradient(0deg, rgba(245,244,239,.98) 0%, rgba(245,244,239,.91) 38%, rgba(245,244,239,.28) 72%, rgba(245,244,239,.08) 100%); }
+  :global(:root[data-theme="dark"]) .page::after { background: linear-gradient(0deg, rgba(11,13,12,.98) 0%, rgba(11,13,12,.91) 38%, rgba(11,13,12,.3) 72%, rgba(11,13,12,.08) 100%); }
+  .hero { width: auto; align-items: flex-end; padding: 0 27px 100px; }
+  .copy { width: 100%; padding-bottom: 8vh; }
+  .copy h1 { font-size: clamp(42px, 12vw, 65px); line-height: 1.12; }
+  .description { max-width: 340px; margin-top: 17px; font-size: 13px; }
+  .actions { margin-top: 25px; gap: 17px; }
+  .signature { bottom: 25px; inset-inline-start: 27px; }
+  .cornerNote { bottom: 25px; left: 27px; font-size: 8px; }
+  :global([dir="ltr"]) .cornerNote { left: auto; right: 27px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .copy { animation: reveal .9s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes reveal { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+}

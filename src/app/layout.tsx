@@ -15,7 +15,7 @@ export default async function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   const cookieStore = await cookies();
   const savedLocale = cookieStore.get("flower-locale")?.value;
-  const initialLocale: Locale = savedLocale === "ar" ? "ar" : "en";
+  const initialLocale: Locale = savedLocale === "en" ? "en" : "ar";
   const savedTheme = cookieStore.get("flower-theme")?.value;
   const initialTheme: Theme = savedTheme === "dark" ? "dark" : "light";
 

@@ -83,7 +83,7 @@ export function SiteHeader({ minimal = false }: { minimal?: boolean }) {
               <DiscordAvatar src={profile.avatarUrl} alt="" size={19} />
             </Link>
           ) : (
-            <Link href="/login" className="gold-outline rounded-sm px-5 py-2.5 text-[0.68rem] tracking-[0.2em] uppercase">{t("login")}</Link>
+            <Link href="/login" className="gold-outline whitespace-nowrap rounded-sm px-4 py-2.5 text-[0.68rem] tracking-[0.2em] uppercase">{t("login")}</Link>
           ))}
           {!minimal && <button
             type="button"

@@ -1,5 +1,11 @@
-import { redirect } from "next/navigation";
+import { HomeContent } from "@/components/home-content";
+import { SiteHeader } from "@/components/site-header";
 
 export default function HomePage() {
-  redirect("/apogee/");
+  return (
+    <>
+      <SiteHeader />
+      <HomeContent />
+    </>
+  );
 }

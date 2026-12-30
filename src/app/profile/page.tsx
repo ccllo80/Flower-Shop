@@ -17,7 +17,7 @@ export default async function ProfilePage() {
 
   const profile = await getLiveDiscordProfile(data.user);
   const cookieStore = await cookies();
-  const isArabic = cookieStore.get("flower-locale")?.value === "ar";
+  const isArabic = cookieStore.get("flower-locale")?.value !== "en";
 
   return (
     <main className="site-shell flex min-h-screen flex-col">
