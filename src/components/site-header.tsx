@@ -45,7 +45,7 @@ export function SiteHeader({ minimal = false }: { minimal?: boolean }) {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.06] bg-[#0b0d0c]/80 backdrop-blur-xl">
       <nav className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between px-6 md:px-12" aria-label="Main navigation">
-        <Link href="/" aria-label="Flower home" className="font-serif text-[1.7rem] tracking-[0.12em] text-[#c9b88e]">
+        <Link href="/" aria-label="Flower home" className="brand-link font-serif text-[1.7rem] tracking-[0.12em] text-[#c9b88e]">
           Flower<span className="text-[#c9b88e]">.</span>
         </Link>
 
