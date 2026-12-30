@@ -2,6 +2,12 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { LocaleProvider, type Locale } from "@/components/locale-provider";
 import { ThemeProvider, type Theme } from "@/components/theme-provider";
+import "@fontsource/el-messiri/arabic-600.css";
+import "@fontsource/el-messiri/latin-600.css";
+import "@fontsource/ibm-plex-sans-arabic/arabic-400.css";
+import "@fontsource/ibm-plex-sans-arabic/latin-400.css";
+import "@fontsource/ibm-plex-sans-arabic/arabic-600.css";
+import "@fontsource/ibm-plex-sans-arabic/latin-600.css";
 import "./globals.css";
 
 export const metadata: Metadata = {

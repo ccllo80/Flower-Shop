@@ -15,15 +15,17 @@
     "cf-build": "opennextjs-cloudflare build"
   },
   "dependencies": {
+    "@fontsource/el-messiri": "^6.0.0",
+    "@fontsource/ibm-plex-sans-arabic": "^6.0.0",
+    "@opennextjs/cloudflare": "1.20.20",
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.120.0",
+    "gsap": "^3.15.1",
     "lucide-react": "^0.468.0",
     "motion": "^12.0.0",
     "next": "^16.0.0",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "@supabase/ssr": "0.12.7",
-    "@supabase/supabase-js": "2.120.0",
-    "@opennextjs/cloudflare": "1.20.20",
-    "gsap": "^3.15.1"
+    "react-dom": "^19.2.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.0",
