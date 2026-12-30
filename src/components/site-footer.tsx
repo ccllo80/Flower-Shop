@@ -18,10 +18,10 @@ export function SiteFooter({ minimal = false }: { minimal?: boolean }) {
           <Link className="transition-colors hover:text-[#c9b88e]" href="/">{t("home")}</Link>
           <Link className="transition-colors hover:text-[#c9b88e]" href="/shop">{t("shop")}</Link>
           <Link className="transition-colors hover:text-[#c9b88e]" href="/about">{t("about")}</Link>
-          <Link className="transition-colors hover:text-[#c9b88e]" href="/safety">Safety</Link>
-          <Link className="transition-colors hover:text-[#c9b88e]" href="/security">Security</Link>
-          <Link className="transition-colors hover:text-[#c9b88e]" href="/terms">Terms</Link>
-          <Link className="transition-colors hover:text-[#c9b88e]" href="/privacy">Privacy</Link>
+          <Link className="transition-colors hover:text-[#c9b88e]" href="/safety">{t("safety")}</Link>
+          <Link className="transition-colors hover:text-[#c9b88e]" href="/security">{t("security")}</Link>
+          <Link className="transition-colors hover:text-[#c9b88e]" href="/terms">{t("terms")}</Link>
+          <Link className="transition-colors hover:text-[#c9b88e]" href="/privacy">{t("privacy")}</Link>
           {process.env.NEXT_PUBLIC_DISCORD_INVITE_URL ? (
             <a className="transition-colors hover:text-[#c9b88e]" href={process.env.NEXT_PUBLIC_DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer" aria-label={t("discord")}>{t("discord")}</a>
           ) : (
