@@ -664,3 +664,57 @@ button:disabled { cursor: not-allowed; opacity: .48; transform: none; }
   background: linear-gradient(145deg, rgba(255,255,255,.88), rgba(255,255,255,.52)) !important;
   box-shadow: inset 0 1px 0 #fff, 0 8px 24px rgba(56,49,35,.07);
 }
+
+
+/* Final glass highlight pass: visible reflected light, not a flat tinted fill. */
+button,
+a:not(.brand):not(.category-card),
+[role="button"] {
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.25) 0%, rgba(255,255,255,.075) 34%, transparent 58%),
+    linear-gradient(145deg, rgba(255,255,255,.13), var(--liquid-bg) 42%, rgba(255,255,255,.025));
+}
+button::before,
+a:not(.brand):not(.category-card)::before,
+[role="button"]::before { display: none; }
+button:not(:disabled):hover,
+a:not(.brand):not(.category-card):hover,
+[role="button"]:hover {
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.38) 0%, rgba(255,255,255,.11) 38%, transparent 62%),
+    linear-gradient(145deg, rgba(255,255,255,.2), rgba(255,255,255,.085) 48%, rgba(255,255,255,.04));
+}
+:root[data-theme="light"] button,
+:root[data-theme="light"] a:not(.brand):not(.category-card),
+:root[data-theme="light"] [role="button"] {
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.82) 0%, rgba(255,255,255,.28) 38%, transparent 62%),
+    linear-gradient(145deg, rgba(255,255,255,.8), rgba(255,255,255,.34) 48%, rgba(255,255,255,.2));
+}
+:root[data-theme="light"] button:not(:disabled):hover,
+:root[data-theme="light"] a:not(.brand):not(.category-card):hover,
+:root[data-theme="light"] [role="button"]:hover {
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.98) 0%, rgba(255,255,255,.48) 42%, transparent 66%),
+    linear-gradient(145deg, rgba(255,255,255,.98), rgba(255,255,255,.62));
+}
+.category-card {
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.025) 36%, transparent 60%),
+    linear-gradient(145deg, rgba(255,255,255,.095), rgba(255,255,255,.025) 52%, rgba(255,255,255,.055));
+}
+:root[data-theme="light"] .category-card {
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.88), rgba(255,255,255,.2) 38%, transparent 62%),
+    linear-gradient(145deg, rgba(255,255,255,.82), rgba(255,255,255,.42) 55%, rgba(255,255,255,.3));
+}
+.cursor-grab {
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,.035) 45%, transparent 65%),
+    linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.025)) !important;
+}
+:root[data-theme="light"] .cursor-grab {
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,.22) 44%, transparent 66%),
+    linear-gradient(145deg, rgba(255,255,255,.88), rgba(255,255,255,.52)) !important;
+}
