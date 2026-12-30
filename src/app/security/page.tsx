@@ -26,7 +26,7 @@ export default function SecurityPage() {
             <ol className="mt-5 list-decimal space-y-3 ps-5">
               <li>Contact the team through the official Flower Discord invite linked below. Ask for the designated private security-report channel or ticket.</li>
               <li>Include the affected page or feature, a concise description, the potential impact, and the steps needed for the team to reproduce the issue safely.</li>
-              <li>Share only the minimum evidence needed. Remove passwords, session cookies, access tokens, authentication codes, personal details, and other members' data.</li>
+              <li>Share only the minimum evidence needed. Remove passwords, session cookies, access tokens, authentication codes, personal details, and other members&apos; data.</li>
               <li>Allow the team reasonable time to investigate and address the report before sharing technical details publicly.</li>
             </ol>
           </section>
@@ -35,7 +35,7 @@ export default function SecurityPage() {
             <h2 className="font-serif text-2xl text-[#e9e6dc]">Testing boundaries</h2>
             <ul className="mt-5 list-disc space-y-3 ps-5">
               <li>Only test systems and accounts that you own or have explicit permission to assess.</li>
-              <li>Do not access, change, download, or disclose another person's information or account.</li>
+              <li>Do not access, change, download, or disclose another person&apos;s information or account.</li>
               <li>Do not disrupt availability, send bulk traffic, perform denial-of-service testing, or attempt persistence or privilege escalation against live services.</li>
               <li>Do not use phishing, impersonation, social engineering, or deception against members or staff.</li>
               <li>Stop testing and report the issue if you encounter information that does not belong to you.</li>
@@ -48,7 +48,7 @@ export default function SecurityPage() {
             <Link href={invite} target="_blank" rel="noopener noreferrer" className="gold-outline mt-6 inline-flex px-6 py-3 text-xs tracking-[0.12em]">Open official Flower Discord</Link>
           </section>
         </div>
-        <p className="mt-10 border-t border-white/10 pt-6 text-xs leading-6 text-[#77786f]">This policy describes Flower's preferred reporting process. It is not a contract, a promise of legal immunity, or authorization to test any system. Obtain written permission before conducting security testing.</p>
+        <p className="mt-10 border-t border-white/10 pt-6 text-xs leading-6 text-[#77786f]">This policy describes Flower&apos;s preferred reporting process. It is not a contract, a promise of legal immunity, or authorization to test any system. Obtain written permission before conducting security testing.</p>
       </section>
       <SiteFooter />
     </main>
