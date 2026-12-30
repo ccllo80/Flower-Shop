@@ -29,14 +29,16 @@ export function ShopContent({ categories }: { categories: Category[] }) {
               <ScrollReveal key={category.id} delay={index * 100}>
               <Link
                 href={`/shop/${category.slug}`}
+                aria-label={category.name}
                 className={`category-card group category-${safeTheme(category.theme_key)} relative flex min-h-[280px] flex-col justify-between overflow-hidden border border-white/[0.08] bg-[#151716] p-7 transition-all duration-500 hover:-translate-y-1 hover:border-[#c9b88e]/40 md:min-h-[320px] md:p-9`}
               >
                 <div aria-hidden="true" className="category-art pointer-events-none absolute inset-0" />
                 <div className="relative z-10 flex items-start justify-between">
-                  <span className="text-[0.62rem] tracking-[0.22em] text-[#c9b88e]/70">0{index + 1}</span>
-                  <ArrowUpRight size={17} className="text-[#c9b88e]/70 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
+                  <span className="category-index">0{index + 1}<span className="category-index-line" /></span>
+                  <span className="category-arrow"><ArrowUpRight size={19} /></span>
                 </div>
                 <div className="relative z-10">
+                  <span className="category-divider" aria-hidden="true" />
                   <h2 className="font-serif text-3xl font-normal text-[#f1efe9] md:text-4xl">{category.name}</h2>
                   {category.description && <p className="mt-4 max-w-sm text-sm leading-7 text-[#aaa99f]">{category.description}</p>}
                   <span className="mt-7 block text-[0.62rem] tracking-[0.2em] text-[#c9b88e] uppercase">{t("explore")}</span>
