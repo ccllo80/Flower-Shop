@@ -90,6 +90,10 @@ h1{font:400 clamp(46px,6.4vw,82px)/1.15 Georgia,"Times New Roman",serif;letter-s
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
  
+.nav .login.pending{visibility:hidden}
+.nav .login.is-avatar{width:36px;height:36px;padding:0;overflow:hidden;display:inline-flex;align-items:center;justify-content:center}
+.nav .login.is-avatar img{width:100%;height:100%;object-fit:cover}
+.nav .login.is-avatar svg{width:19px;height:19px}
 </style>
 </head>
 <body>
@@ -130,7 +134,7 @@ h1{font:400 clamp(46px,6.4vw,82px)/1.15 Georgia,"Times New Roman",serif;letter-s
 <a href="/shop" target="_top">المتجر</a>
 <a href="/about" target="_top">عن Flower</a>
 <button class="theme-toggle" id="theme-toggle" type="button" aria-label="التبديل إلى الوضع الداكن" title="الوضع الداكن"><span aria-hidden="true">☾</span></button>
-<a class="login" href="/login" target="_top">تسجيل الدخول</a>
+<a class="login pending" id="account-link" href="/login" target="_top">تسجيل الدخول</a>
 </nav>
 </header>
 <section class="hero">
@@ -167,6 +171,33 @@ h1{font:400 clamp(46px,6.4vw,82px)/1.15 Georgia,"Times New Roman",serif;letter-s
 
   applyTheme(theme);
   button.addEventListener("click", () => applyTheme(theme === "light" ? "dark" : "light"));
+})();
+</script>
+<script>
+(async () => {
+  const link = document.getElementById("account-link");
+  const icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>';
+  try {
+    const response = await fetch("/api/auth/me", { cache: "no-store", signal: AbortSignal.timeout(5000) });
+    const me = response.ok ? await response.json() : null;
+    if (me?.isAuthenticated) {
+      link.href = "/profile";
+      link.classList.add("is-avatar");
+      link.setAttribute("aria-label", "الملف الشخصي");
+      link.innerHTML = icon;
+      if (me.avatarUrl) {
+        const image = new Image();
+        image.alt = "";
+        image.referrerPolicy = "no-referrer";
+        image.onload = () => link.replaceChildren(image);
+        image.src = me.avatarUrl;
+      }
+    }
+  } catch {
+    // Keep the sign-in link if the session cannot be checked.
+  } finally {
+    link.classList.remove("pending");
+  }
 })();
 </script>
 </body>
