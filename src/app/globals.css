@@ -466,6 +466,12 @@ button,
 a:not(.brand):not(.category-card),
 [role="button"] {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding-inline: .85rem;
+  text-align: center;
   isolation: isolate;
   border: 1px solid var(--liquid-edge);
   border-radius: 999px;
