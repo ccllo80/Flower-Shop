@@ -11,7 +11,6 @@ type Category = {
   name: string;
   slug: string;
   description: string;
-  theme_key: string;
 };
 
 export function ShopContent({ categories }: { categories: Category[] }) {
@@ -32,7 +31,7 @@ export function ShopContent({ categories }: { categories: Category[] }) {
               <Link
                 href={`/shop/${category.slug}`}
                 aria-label={category.name}
-                className={`category-card group category-${safeTheme(category.theme_key)} relative flex min-h-[280px] flex-col justify-between overflow-hidden p-7 transition-all duration-500 hover:-translate-y-1 md:min-h-[320px] md:p-9`}
+                className={`category-card group relative flex min-h-[280px] flex-col justify-between overflow-hidden p-7 transition-all duration-500 hover:-translate-y-1 md:min-h-[320px] md:p-9`}
               >
                 <div aria-hidden="true" className="category-art pointer-events-none absolute inset-0" />
                 <div className="relative z-10 flex items-start justify-between">
@@ -62,8 +61,4 @@ export function ShopContent({ categories }: { categories: Category[] }) {
       </section>
     </main>
   );
-}
-
-function safeTheme(value: string) {
-  return "neutral";
 }

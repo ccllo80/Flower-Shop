@@ -11,7 +11,7 @@ export async function GET(request: Request) {
     .order("sort_order", { ascending: true })
     .order("created_at", { ascending: true });
 
-  if (error) return NextResponse.json({ error: "Unable to load categories." }, { status: 500 });
+  if (error) return NextResponse.json({ error: `Unable to load categories (database code ${error.code || "unknown"}).` }, { status: 500 });
   return NextResponse.json({ categories: data }, { headers: { "Cache-Control": "private, no-store" } });
 }
 
@@ -40,6 +40,6 @@ export async function POST(request: Request) {
     is_active: body.is_active !== false,
   }).select("*").single();
 
-  if (error) return NextResponse.json({ error: "Unable to create category. The slug may already exist." }, { status: 400 });
+  if (error) return NextResponse.json({ error: error.code === "23505" ? "This URL slug is already used." : `Unable to create category (database code ${error.code || "unknown"}).` }, { status: 400 });
   return NextResponse.json({ category: data }, { status: 201, headers: { "Cache-Control": "no-store" } });
 }

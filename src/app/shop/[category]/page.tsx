@@ -15,7 +15,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
 
   const { data: category } = await supabase
     .from("categories")
-    .select("id, name, description, theme_key")
+    .select("id, name, description")
     .eq("slug", slug)
     .eq("is_active", true)
     .maybeSingle();

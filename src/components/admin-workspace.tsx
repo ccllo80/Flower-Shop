@@ -8,7 +8,6 @@ type Category = {
   name: string;
   slug: string;
   description: string;
-  theme_key: string;
   sort_order: number;
   is_active: boolean;
 };
@@ -28,7 +27,7 @@ type Rank = {
   is_active: boolean;
 };
 
-const emptyCategory = { name: "", slug: "", description: "", theme_key: "neutral" };
+const emptyCategory = { name: "", slug: "", description: "" };
 const emptyRank = {
   name: "", slug: "", price_amount: "", currency_code: "", short_description: "",
   description: "", perks: "", icon_path: "",
@@ -56,9 +55,8 @@ export function AdminWorkspace() {
     editCategory: locale === "ar" ? "تعديل التصنيف" : "Edit category",
     addCategory: locale === "ar" ? "إضافة تصنيف" : "Add category",
     categoryName: locale === "ar" ? "اسم التصنيف" : "Category name",
-    categorySlug: locale === "ar" ? "الرابط المختصر (مثال: crimson)" : "URL slug (e.g. crimson)",
+    categorySlug: locale === "ar" ? "الرابط المختصر (اختياري، مثال: vip)" : "URL slug (optional, e.g. vip)",
     description: locale === "ar" ? "الوصف" : "Description",
-    themeKey: locale === "ar" ? "مفتاح اللون" : "Theme key",
     saving: locale === "ar" ? "جارٍ الحفظ..." : "Saving…",
     saveCategory: locale === "ar" ? "حفظ التصنيف" : "Save category",
     cancel: locale === "ar" ? "إلغاء" : "Cancel",
@@ -166,7 +164,7 @@ export function AdminWorkspace() {
       const response = await fetch(endpoint, {
         method: editingCategoryId ? "PATCH" : "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(categoryForm),
+        body: JSON.stringify({ ...categoryForm, slug: finalSlug(categoryForm.slug, categoryForm.name, "category") }),
       });
       if (!response.ok) throw new Error(await readError(response));
       const result = await response.json() as { category: Category };
@@ -188,7 +186,6 @@ export function AdminWorkspace() {
       name: category.name,
       slug: category.slug,
       description: category.description,
-      theme_key: category.theme_key,
     });
     setSelectedCategoryId(category.id);
   }
@@ -230,7 +227,7 @@ export function AdminWorkspace() {
       const payload = {
         category_id: selectedCategoryId,
         name: rankForm.name,
-        slug: rankForm.slug,
+        slug: finalSlug(rankForm.slug, rankForm.name, "rank"),
         price_amount: Number(rankForm.price_amount),
         currency_code: rankForm.currency_code.trim().toUpperCase() || null,
         short_description: rankForm.short_description,
@@ -347,8 +344,11 @@ export function AdminWorkspace() {
         {text.intro}
       </p>
 
-      {error && <p role="alert" className="mt-8 border border-[#aaa18d]/40 bg-[#b9aa87]/15 px-5 py-3 text-sm text-[#ddd2b8]">{error}</p>}
-      {notice && <p role="status" className="mt-8 border border-[#c9b88e]/20 bg-[#c9b88e]/[0.05] px-5 py-3 text-sm text-[#c9b88e]">{notice}</p>}
+      {(error || notice) && (
+        <button type="button" className="toast glass" data-kind={error ? "error" : "success"} role={error ? "alert" : "status"} onClick={() => { setError(""); setNotice(""); }}>
+          {error || notice}
+        </button>
+      )}
       {loading ? <p className="mt-12 text-sm text-[#99988e]">{text.loading}</p> : (
         <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
           <section>
@@ -387,9 +387,8 @@ export function AdminWorkspace() {
             <form onSubmit={saveCategory} className="mt-7 space-y-4 glass p-5">
               <h3 className="font-serif text-xl text-[#f1efe9]">{editingCategoryId ? text.editCategory : text.addCategory}</h3>
               <Field label={text.categoryName} value={categoryForm.name} onChange={(value) => setCategoryForm((form) => ({ ...form, name: value }))} required />
-              <Field label={text.categorySlug} value={categoryForm.slug} onChange={(value) => setCategoryForm((form) => ({ ...form, slug: value.toLowerCase().replace(/\s+/g, "-") }))} required />
+              <Field label={text.categorySlug} value={categoryForm.slug} onChange={(value) => setCategoryForm((form) => ({ ...form, slug: cleanSlug(value) }))} />
               <Field label={text.description} value={categoryForm.description} onChange={(value) => setCategoryForm((form) => ({ ...form, description: value }))} multiline />
-              <Field label={text.themeKey} value={categoryForm.theme_key} onChange={(value) => setCategoryForm((form) => ({ ...form, theme_key: value }))} />
               <div className="flex gap-3">
                 <button disabled={saving} className="btn-primary px-6 py-3 text-sm">{saving ? text.saving : text.saveCategory}</button>
                 {editingCategoryId && <button type="button" className="px-4 py-3 text-xs text-[#99988e]" onClick={() => { setEditingCategoryId(null); setCategoryForm(emptyCategory); }}>{text.cancel}</button>}
@@ -437,7 +436,7 @@ export function AdminWorkspace() {
             <form onSubmit={saveRank} className="mt-7 space-y-4 glass p-5">
               <h3 className="font-serif text-xl text-[#f1efe9]">{editingRankId ? text.editRank : text.addRank}</h3>
               <Field label={text.rankName} value={rankForm.name} onChange={(value) => setRankForm((form) => ({ ...form, name: value }))} required />
-              <Field label={text.rankSlug} value={rankForm.slug} onChange={(value) => setRankForm((form) => ({ ...form, slug: value.toLowerCase().replace(/\s+/g, "-") }))} required />
+              <Field label={text.rankSlug} value={rankForm.slug} onChange={(value) => setRankForm((form) => ({ ...form, slug: cleanSlug(value) }))} />
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field label={text.price} type="number" value={rankForm.price_amount} onChange={(value) => setRankForm((form) => ({ ...form, price_amount: value }))} required />
                 <Field label={text.currency} value={rankForm.currency_code} onChange={(value) => setRankForm((form) => ({ ...form, currency_code: value.toUpperCase().slice(0, 3) }))} />
@@ -460,6 +459,16 @@ export function AdminWorkspace() {
       )}
     </div>
   );
+}
+
+// Addresses allow only a-z, 0-9 and single hyphens (the database enforces it).
+function cleanSlug(value: string) {
+  return value.toLowerCase().replace(/[\s_]+/g, "-").replace(/[^a-z0-9-]/g, "").replace(/-{2,}/g, "-").slice(0, 100);
+}
+
+function finalSlug(slug: string, name: string, prefix: string) {
+  const trim = (value: string) => cleanSlug(value).replace(/^-+|-+$/g, "");
+  return trim(slug) || trim(name) || `${prefix}-${Date.now().toString(36)}`;
 }
 
 function Field({

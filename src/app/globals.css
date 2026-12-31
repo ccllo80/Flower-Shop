@@ -156,26 +156,8 @@ main.site-shell {
   opacity: 1;
   transform: scale(1.045);
 }
-.category-crimson .category-art, .category-neutral .category-art {
+.category-art {
   background: radial-gradient(ellipse at 82% 18%, rgba(201, 184, 142, .12), transparent 62%);
-}
-.category-burgundy .category-art {
-  background: radial-gradient(ellipse at 82% 18%, rgba(151, 153, 137, .12), transparent 62%);
-}
-.category-wine .category-art {
-  background: radial-gradient(ellipse at 82% 18%, rgba(177, 164, 129, .11), transparent 62%);
-}
-.category-dark-rose .category-art {
-  background: radial-gradient(ellipse at 82% 18%, rgba(125, 139, 128, .10), transparent 62%);
-}
-.category-page.category-burgundy {
-  background-image: radial-gradient(ellipse at 82% 16%, rgba(151, 153, 137, .07), transparent 48%);
-}
-.category-page.category-wine {
-  background-image: radial-gradient(ellipse at 82% 16%, rgba(177, 164, 129, .07), transparent 48%);
-}
-.category-page.category-dark-rose {
-  background-image: radial-gradient(ellipse at 82% 16%, rgba(125, 139, 128, .07), transparent 48%);
 }
 
 .fine-line {
@@ -499,3 +481,8 @@ h1.font-serif, h2.font-serif, .font-serif { font-family: "El Messiri", Georgia, 
 :root[data-theme="light"] .menu-panel { background: rgba(250,249,244,.95); }
 .profile-avatar, .profile-portrait { color: var(--flower); }
 :root[data-theme="light"] .eyebrow { color: #80683e; }
+
+.toast { position: fixed; z-index: 60; bottom: 16px; left: 16px; right: 16px; max-width: 440px; margin-inline: auto; padding: 14px 18px; font-size: .86rem; line-height: 1.7; text-align: center; }
+.toast.glass { background: var(--bar-bg); backdrop-filter: blur(18px); }
+.toast[data-kind="error"] { border-color: #b4545f; }
+.toast[data-kind="success"] { border-color: var(--flower); }

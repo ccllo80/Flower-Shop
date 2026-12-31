@@ -12,7 +12,7 @@ export default async function ShopPage() {
   const supabase = await createClient();
   const { data } = await supabase
     .from("categories")
-    .select("id, name, slug, description, theme_key")
+    .select("id, name, slug, description")
     .eq("is_active", true)
     .order("sort_order", { ascending: true });
 

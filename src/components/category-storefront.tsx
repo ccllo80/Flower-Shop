@@ -20,7 +20,6 @@ type Rank = {
 type Category = {
   name: string;
   description: string;
-  theme_key: string;
 };
 
 export function CategoryStorefront({
@@ -36,7 +35,7 @@ export function CategoryStorefront({
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
   return (
-    <main className={`site-shell category-page category-${safeTheme(category.theme_key)} min-h-screen`}>
+    <main className={`site-shell min-h-screen`}>
       <section className="content-section mx-auto max-w-6xl px-6 pb-28 pt-28 md:px-12">
         <Link href="/shop" className="mb-12 inline-block text-xs tracking-[0.16em] text-[#aaa99f] transition-colors hover:text-[#c9b88e]">← {t("backToShop")}</Link>
         <LineFlower className="page-flower" />
@@ -128,8 +127,4 @@ function formatPrice(amount: number, currency: string | null, locale: string) {
     maximumFractionDigits: 2,
   }).format(amount);
   return currency ? `${formatted} ${currency}` : formatted;
-}
-
-function safeTheme(value: string) {
-  return "neutral";
 }
