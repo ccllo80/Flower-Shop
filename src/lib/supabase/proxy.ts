@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { getDiscordUserId, isFlowerAdmin } from "@/lib/auth";
+import { isFlowerAdmin } from "@/lib/admins";
+import { getDiscordUserId } from "@/lib/auth";
 
 export async function updateSession(request: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -49,7 +50,7 @@ export async function updateSession(request: NextRequest) {
       return NextResponse.redirect(loginUrl);
     }
 
-    if (isAdminRoute && !isFlowerAdmin(userData.user)) {
+    if (isAdminRoute && !(await isFlowerAdmin(userData.user))) {
       const shopUrl = request.nextUrl.clone();
       shopUrl.pathname = "/shop";
       shopUrl.search = "";

@@ -6,13 +6,10 @@ import { getDiscordProfile, getDiscordUserId, type DiscordProfile } from "@/lib/
 const CACHE_MS = 5 * 60 * 1000;
 const cache = new Map<string, { profile: DiscordProfile; expiresAt: number }>();
 
-// The session only holds what Discord returned at the last sign-in, so read the
-// current name and avatar with the bot token. Falls back to the stored values.
-export async function getLiveDiscordProfile(user: User): Promise<DiscordProfile> {
-  const stored = getDiscordProfile(user);
-  const id = getDiscordUserId(user);
+// Current name and avatar for any Discord ID, or null if it cannot be read.
+export async function getDiscordProfileById(id: string): Promise<DiscordProfile | null> {
   const token = process.env.DISCORD_BOT_TOKEN;
-  if (!token || !id || !/^\d+$/.test(id)) return stored;
+  if (!token || !/^\d+$/.test(id)) return null;
 
   const cached = cache.get(id);
   if (cached && cached.expiresAt > Date.now()) return cached.profile;
@@ -28,7 +25,7 @@ export async function getLiveDiscordProfile(user: User): Promise<DiscordProfile>
     });
     if (!response.ok) {
       console.warn(`Discord profile request failed with status ${response.status}.`);
-      return cached?.profile ?? stored;
+      return cached?.profile ?? null;
     }
 
     const data = (await response.json()) as { username: string; global_name: string | null; avatar: string | null };
@@ -42,6 +39,13 @@ export async function getLiveDiscordProfile(user: User): Promise<DiscordProfile>
     cache.set(id, { profile, expiresAt: Date.now() + CACHE_MS });
     return profile;
   } catch {
-    return cached?.profile ?? stored;
+    return cached?.profile ?? null;
   }
+}
+
+// The session only holds what Discord returned at the last sign-in, so read the
+// current name and avatar with the bot token. Falls back to the stored values.
+export async function getLiveDiscordProfile(user: User): Promise<DiscordProfile> {
+  const id = getDiscordUserId(user);
+  return (id ? await getDiscordProfileById(id) : null) ?? getDiscordProfile(user);
 }

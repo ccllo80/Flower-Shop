@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { getDiscordUserId, isFlowerAdmin } from "@/lib/auth";
+import { getDiscordUserId } from "@/lib/auth";
+import { isFlowerAdmin } from "@/lib/admins";
 import { getLiveDiscordProfile } from "@/lib/discord-profile";
 
 export async function GET() {
@@ -13,7 +14,7 @@ export async function GET() {
   return NextResponse.json(
     {
       isAuthenticated: isDiscordUser,
-      isAdmin: Boolean(isDiscordUser && user && isFlowerAdmin(user)),
+      isAdmin: Boolean(isDiscordUser && user && await isFlowerAdmin(user)),
       displayName: profile?.displayName ?? null,
       username: profile?.username ?? null,
       avatarUrl: profile?.avatarUrl ?? null,

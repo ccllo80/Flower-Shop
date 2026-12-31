@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type DragEvent, type FormEvent } from "react";
+import { AdminTeam } from "@/components/admin-team";
 import { useLocale } from "@/components/locale-provider";
 
 type Category = {
@@ -457,6 +458,7 @@ export function AdminWorkspace() {
           </section>
         </div>
       )}
+      <AdminTeam />
     </div>
   );
 }

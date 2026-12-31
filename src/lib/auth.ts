@@ -8,7 +8,8 @@ export function getDiscordUserId(user: User): string | null {
   return typeof id === "string" || typeof id === "number" ? String(id) : null;
 }
 
-export function isFlowerAdmin(user: User): boolean {
+// The owner is fixed by configuration; other admins are stored in public.admins.
+export function isFlowerOwner(user: User): boolean {
   const configuredAdminId = process.env.DISCORD_ADMIN_USER_ID;
   if (!configuredAdminId) return false;
 

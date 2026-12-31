@@ -50,7 +50,7 @@ No R2 bucket is configured, avoiding an extra paid resource. The storefront uses
 - Every storefront route requires a valid Supabase session established through Discord OAuth.
 - Catalog reads are restricted to authenticated users by RLS.
 - Database writes and Storage uploads are server-side only.
-- Admin routes verify the authenticated Discord identity against `DISCORD_ADMIN_USER_ID` on the server. Hiding admin controls in the browser is not authorization.
+- Admin routes verify the authenticated Discord identity on the server: the owner (`DISCORD_ADMIN_USER_ID`) or an ID in `public.admins`. Only the owner can change that list. Hiding admin controls in the browser is not authorization.
 - Never commit `.env.local`, OAuth secrets, service-role keys, or other credentials.
 
 ## Catalog model
