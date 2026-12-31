@@ -50,7 +50,7 @@ const messages = {
     thirdPartyServices: "Third-party services", thirdPartyServicesText: "Sign-in and community features may rely on Discord and infrastructure providers. Their services are governed by their own terms and privacy policies. Flower does not control third-party services or messages sent outside its official channels.",
     changesContact: "Changes and contact", changesContactText: "These terms may be updated when the service changes. The version published on this page is the current website version. For questions, use the official Flower Discord server linked from the website.",
     termsLegalNote: "Important: this is a baseline operational policy, not a legal opinion. Before accepting public orders, the operator should add the legally responsible business/person name, applicable jurisdiction, contact details, exact refund/cancellation rules, and any mandatory consumer disclosures after local legal review.",
-    backToShop: "Back to shop", rankDetails: "Rank details", perksPermissions: "Perks & permissions", closeDetails: "Close", showDetails: "Details", requestDiscord: "Request through Discord", ticketNotConfigured: "The Discord ticket destination will be added later.",
+    backToShop: "Back to shop", rankDetails: "Rank details", perksPermissions: "Perks & permissions", closeDetails: "Close", showDetails: "Details", requestDiscord: "Go to purchase ticket", ticketNotConfigured: "The Discord ticket destination will be added later.",
   },
   ar: {
     home: "الرئيسية", shop: "المتجر", about: "عن Flower", login: "تسجيل الدخول", logout: "تسجيل الخروج", profile: "الملف الشخصي", profileEyebrow: "هويتك في FLOWER", profileTitle: "ملفك الشخصي", displayName: "الاسم الظاهر", username: "اسم المستخدم", admin: "الإدارة", connecting: "جارٍ الاتصال...",
@@ -97,7 +97,7 @@ const messages = {
     thirdPartyServices: "خدمات الجهات الخارجية", thirdPartyServicesText: "قد تعتمد ميزات تسجيل الدخول والمجتمع على Discord ومزودي البنية التحتية. وتخضع خدماتهم لشروط الاستخدام وسياسات الخصوصية الخاصة بهم. لا يتحكم Flower بالخدمات الخارجية أو الرسائل المرسلة خارج قنواته الرسمية.",
     changesContact: "التعديلات والتواصل", changesContactText: "قد تُحدّث هذه الشروط عند تغيير الخدمة. النسخة المنشورة في هذه الصفحة هي النسخة الحالية لشروط الموقع. للاستفسارات، استخدم سيرفر Flower الرسمي المرتبط من الموقع.",
     termsLegalNote: "تنبيه مهم: هذه سياسة تشغيلية أساسية وليست رأياً قانونياً. قبل قبول الطلبات العامة، ينبغي للمسؤول إضافة اسم الشخص أو الجهة المسؤولة قانونياً والاختصاص القضائي وبيانات التواصل وشروط الاسترداد والإلغاء الدقيقة وأي إفصاحات إلزامية للمستهلك، بعد مراجعة قانونية محلية.",
-    backToShop: "العودة إلى المتجر", rankDetails: "تفاصيل الرتبة", perksPermissions: "المميزات والصلاحيات", closeDetails: "إغلاق", showDetails: "التفاصيل", requestDiscord: "اطلب عبر تذكرة Discord", ticketNotConfigured: "سيُضاف رابط تذكرة Discord لاحقاً.",
+    backToShop: "العودة إلى المتجر", rankDetails: "تفاصيل الرتبة", perksPermissions: "المميزات والصلاحيات", closeDetails: "إغلاق", showDetails: "التفاصيل", requestDiscord: "انتقل إلى تذكرة الشراء", ticketNotConfigured: "سيُضاف رابط تذكرة Discord لاحقاً.",
   },
 } as const;
 
