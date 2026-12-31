@@ -67,7 +67,7 @@ export function AdminWorkspace() {
     editRank: locale === "ar" ? "تعديل الرتبة" : "Edit rank",
     addRank: locale === "ar" ? "إضافة رتبة" : "Add rank",
     rankName: locale === "ar" ? "اسم الرتبة" : "Rank name",
-    rankSlug: locale === "ar" ? "الرابط المختصر" : "URL slug",
+    rankSlug: locale === "ar" ? "الرابط المختصر (اختياري)" : "URL slug (optional)",
     price: locale === "ar" ? "السعر" : "Price amount",
     currency: locale === "ar" ? "رمز العملة (اختياري)" : "Currency code (optional)",
     shortDescription: locale === "ar" ? "وصف مختصر" : "Short description",
