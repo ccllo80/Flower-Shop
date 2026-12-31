@@ -53,15 +53,13 @@ export function CategoryStorefront({
                     className="flex w-full items-center gap-4 px-5 py-5 text-start md:gap-6 md:px-8 md:py-6"
                   >
                     <span className="text-[0.62rem] tracking-[0.18em] text-[#929188]">{String(index + 1).padStart(2, "0")}</span>
-                    {rank.iconUrl ? (
+                    {rank.iconUrl && (
                       <span
                         role="img"
                         aria-label={`${rank.name} icon`}
                         className="h-11 w-11 shrink-0 bg-center bg-no-repeat"
                         style={{ backgroundImage: `url("${rank.iconUrl}")`, backgroundSize: "contain" }}
                       />
-                    ) : (
-                      <span aria-hidden="true" className="h-11 w-11 shrink-0 border border-[#c9b88e]/20 bg-[#b9aa87]/10" />
                     )}
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-serif text-xl text-[#f1efe9] md:text-2xl">{rank.name}</span>
