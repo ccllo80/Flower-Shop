@@ -24,7 +24,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
 
   const { data: ranks } = await supabase
     .from("ranks")
-    .select("id, name, price_amount, currency_code, short_description, description, perks, icon_path")
+    .select("id, name, short_description, description, icon_path")
     .eq("category_id", category.id)
     .eq("is_active", true)
     .order("sort_order", { ascending: true });

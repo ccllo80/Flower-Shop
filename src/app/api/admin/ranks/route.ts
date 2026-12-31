@@ -20,9 +20,8 @@ export async function POST(request: Request) {
   if (!supabase) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
   const body = await request.json().catch(() => null);
-  if (!body || typeof body.category_id !== "string" || typeof body.name !== "string" || typeof body.slug !== "string" ||
-      typeof body.price_amount !== "number" || !Number.isFinite(body.price_amount) || body.price_amount < 0 || body.price_amount > 100000000) {
-    return NextResponse.json({ error: "Category, name, slug, and a valid price are required." }, { status: 400 });
+  if (!body || typeof body.category_id !== "string" || typeof body.name !== "string" || typeof body.slug !== "string") {
+    return NextResponse.json({ error: "Category, name, and slug are required." }, { status: 400 });
   }
 
   const slug = body.slug.trim().toLowerCase();
@@ -37,7 +36,7 @@ export async function POST(request: Request) {
     category_id: body.category_id,
     name,
     slug,
-    price_amount: body.price_amount,
+    price_amount: typeof body.price_amount === "number" && body.price_amount >= 0 && body.price_amount <= 100000000 ? body.price_amount : 0,
     currency_code: typeof body.currency_code === "string" && /^[A-Z]{3}$/.test(body.currency_code) ? body.currency_code : null,
     icon_path: typeof body.icon_path === "string" && body.icon_path.startsWith("ranks/") ? body.icon_path : null,
     short_description: typeof body.short_description === "string" ? body.short_description.trim().slice(0, 300) : "",

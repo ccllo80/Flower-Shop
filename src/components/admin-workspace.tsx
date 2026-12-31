@@ -29,10 +29,7 @@ type Rank = {
 };
 
 const emptyCategory = { name: "", slug: "", description: "" };
-const emptyRank = {
-  name: "", slug: "", price_amount: "", currency_code: "", short_description: "",
-  description: "", perks: "", icon_path: "",
-};
+const emptyRank = { name: "", slug: "", description: "", icon_path: "" };
 
 async function readError(response: Response) {
   const body = await response.json().catch(() => ({}));
@@ -69,11 +66,6 @@ export function AdminWorkspace() {
     addRank: locale === "ar" ? "إضافة رتبة" : "Add rank",
     rankName: locale === "ar" ? "اسم الرتبة" : "Rank name",
     rankSlug: locale === "ar" ? "الرابط المختصر (اختياري)" : "URL slug (optional)",
-    price: locale === "ar" ? "السعر" : "Price amount",
-    currency: locale === "ar" ? "رمز العملة (اختياري)" : "Currency code (optional)",
-    shortDescription: locale === "ar" ? "وصف مختصر" : "Short description",
-    fullDescription: locale === "ar" ? "الوصف الكامل" : "Full description",
-    perks: locale === "ar" ? "المميزات والصلاحيات (ميزة في كل سطر)" : "Perks / permissions (one per line)",
     icon: locale === "ar" ? "أيقونة الرتبة (PNG أو JPG أو WebP · حد 5 MB)" : "Rank icon (PNG, JPG, WebP · max 5 MB)",
     currentIcon: locale === "ar" ? "الأيقونة الحالية" : "Current icon",
     saveRank: locale === "ar" ? "حفظ الرتبة" : "Save rank",
@@ -229,11 +221,7 @@ export function AdminWorkspace() {
         category_id: selectedCategoryId,
         name: rankForm.name,
         slug: finalSlug(rankForm.slug, rankForm.name, "rank"),
-        price_amount: Number(rankForm.price_amount),
-        currency_code: rankForm.currency_code.trim().toUpperCase() || null,
-        short_description: rankForm.short_description,
         description: rankForm.description,
-        perks: rankForm.perks.split("\n").map((item) => item.trim()).filter(Boolean),
         icon_path: iconPath,
       };
       const endpoint = editingRankId ? `/api/admin/ranks/${editingRankId}` : "/api/admin/ranks";
@@ -260,11 +248,7 @@ export function AdminWorkspace() {
     setRankForm({
       name: rank.name,
       slug: rank.slug,
-      price_amount: String(rank.price_amount),
-      currency_code: rank.currency_code ?? "",
-      short_description: rank.short_description,
-      description: rank.description,
-      perks: rank.perks.join("\n"),
+      description: rank.description || rank.short_description,
       icon_path: rank.icon_path ?? "",
     });
     setIconFile(null);
@@ -424,7 +408,6 @@ export function AdminWorkspace() {
                   ) : <span className="h-9 w-9 border border-white/10" />}
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm text-[#e6e4dc]">{rank.name}</p>
-                    <p className="mt-1 text-[0.68rem] text-[#929188]">{rank.price_amount.toLocaleString()} {rank.currency_code ?? ""}</p>
                   </div>
                   <button type="button" className="text-xs text-[#c9b88e] hover:text-white" onClick={() => startRankEdit(rank)}>{text.edit}</button>
                   <button type="button" className="text-xs text-[#aaa99f] hover:text-white" onClick={() => void deleteRank(rank)}>{text.delete}</button>
@@ -438,13 +421,7 @@ export function AdminWorkspace() {
               <h3 className="font-serif text-xl text-[#f1efe9]">{editingRankId ? text.editRank : text.addRank}</h3>
               <Field label={text.rankName} value={rankForm.name} onChange={(value) => setRankForm((form) => ({ ...form, name: value }))} required />
               <Field label={text.rankSlug} value={rankForm.slug} onChange={(value) => setRankForm((form) => ({ ...form, slug: cleanSlug(value) }))} />
-              <div className="grid gap-4 sm:grid-cols-2">
-                <Field label={text.price} type="number" value={rankForm.price_amount} onChange={(value) => setRankForm((form) => ({ ...form, price_amount: value }))} required />
-                <Field label={text.currency} value={rankForm.currency_code} onChange={(value) => setRankForm((form) => ({ ...form, currency_code: value.toUpperCase().slice(0, 3) }))} />
-              </div>
-              <Field label={text.shortDescription} value={rankForm.short_description} onChange={(value) => setRankForm((form) => ({ ...form, short_description: value }))} />
-              <Field label={text.fullDescription} value={rankForm.description} onChange={(value) => setRankForm((form) => ({ ...form, description: value }))} multiline />
-              <Field label={text.perks} value={rankForm.perks} onChange={(value) => setRankForm((form) => ({ ...form, perks: value }))} multiline />
+              <Field label={text.description} value={rankForm.description} onChange={(value) => setRankForm((form) => ({ ...form, description: value }))} multiline />
               <label className="block text-xs tracking-wide text-[#b9b7ad]">
                 {text.icon}
                 <input type="file" accept="image/png,image/jpeg,image/webp" onChange={(event) => setIconFile(event.target.files?.[0] ?? null)} className="mt-2 block w-full text-xs text-[#99988e] file:mr-3 file:border file:border-[#c9b88e]/30 file:bg-transparent file:px-3 file:py-2 file:text-[#c9b88e]" />

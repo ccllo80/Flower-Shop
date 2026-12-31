@@ -9,11 +9,8 @@ import { useLocale } from "@/components/locale-provider";
 type Rank = {
   id: string;
   name: string;
-  price_amount: number;
-  currency_code: string | null;
-  short_description: string;
   description: string;
-  perks: string[];
+  short_description: string;
   iconUrl: string | null;
 };
 
@@ -31,7 +28,7 @@ export function CategoryStorefront({
   ranks: Rank[];
   ticketUrl: string;
 }) {
-  const { locale, t } = useLocale();
+  const { t } = useLocale();
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
   return (
@@ -68,10 +65,8 @@ export function CategoryStorefront({
                     )}
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-serif text-xl text-[#f1efe9] md:text-2xl">{rank.name}</span>
-                      {rank.short_description && <span className="mt-1 block truncate text-xs text-[#96958b]">{rank.short_description}</span>}
                     </span>
                     <span className="shrink-0 text-end">
-                      <span className="block text-sm text-[#c9b88e]">{formatPrice(rank.price_amount, rank.currency_code, locale)}</span>
                       <span className="mt-1 block text-[0.58rem] tracking-[0.15em] text-[#929188] uppercase">{expanded ? t("closeDetails") : t("showDetails")}</span>
                     </span>
                     {expanded ? <ChevronUp size={17} className="shrink-0 text-[#c9b88e]" /> : <ChevronDown size={17} className="shrink-0 text-[#96958b]" />}
@@ -79,24 +74,9 @@ export function CategoryStorefront({
 
                   {expanded && (
                     <div className="rank-details border-t border-[#c9b88e]/10 px-6 py-7 md:px-8 md:py-8">
-                      <div className="grid gap-8 md:grid-cols-[1fr_0.8fr]">
-                        <div>
-                          <p className="eyebrow mb-4">{t("rankDetails")}</p>
-                          <p className="whitespace-pre-line text-sm leading-8 text-[#b8b5aa]">{rank.description || rank.short_description}</p>
-                        </div>
-                        {rank.perks.length > 0 && (
-                          <div>
-                            <p className="eyebrow mb-4">{t("perksPermissions")}</p>
-                            <ul className="space-y-3">
-                              {rank.perks.map((perk, perkIndex) => (
-                                <li key={perkIndex} className="flex gap-3 text-sm leading-6 text-[#b8b5aa]">
-                                  <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#c9b88e]" />
-                                  {perk}
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        )}
+                      <div>
+                        <p className="eyebrow mb-4">{t("rankDetails")}</p>
+                        <p className="whitespace-pre-line text-sm leading-8 text-[#b8b5aa]">{rank.description || rank.short_description}</p>
                       </div>
                       {ticketUrl ? (
                         <a href={ticketUrl} target="_blank" rel="noreferrer" className="btn-primary mt-8 px-8 py-3.5 text-sm">
@@ -120,11 +100,4 @@ export function CategoryStorefront({
       </section>
     </main>
   );
-}
-
-function formatPrice(amount: number, currency: string | null, locale: string) {
-  const formatted = new Intl.NumberFormat(locale === "ar" ? "ar-IQ" : "en-US", {
-    maximumFractionDigits: 2,
-  }).format(amount);
-  return currency ? `${formatted} ${currency}` : formatted;
 }
